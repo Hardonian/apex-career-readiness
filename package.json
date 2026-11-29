@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "export:content": "node scripts/export-content.mjs",
     "sync:evidence": "node scripts/sync-evidence-receipt.mjs"
   },
   "dependencies": {

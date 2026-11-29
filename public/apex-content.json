@@ -1,0 +1,2926 @@
+{
+  "schemaVersion": "1.0.0",
+  "sourceRepository": "Hardonian/apex-career-readiness",
+  "generatedBy": "scripts/export-content.mjs",
+  "rule": "Single source of truth. A Next.js or any other build must consume this, not duplicate claims.",
+  "evidence": [
+    {
+      "id": "EV-001",
+      "claim": "The Fieldwork campus experience is live and reachable.",
+      "state": "verified",
+      "source": "https://hct-ametros-readiness.hardonia.chatgpt.site/campus/",
+      "detail": "Direct HTTP fetch and browser inspection on 2026-11-28 returned the campus page with six numbered stations, presenter controls, film room and facilitator desk.",
+      "verifiedOn": "2026-11-28"
+    },
+    {
+      "id": "EV-002",
+      "claim": "The live pilot workspace reports 0 of 9 required pilot gates verified.",
+      "state": "verified",
+      "source": "https://hct-ametros-readiness.hardonia.chatgpt.site/workspace",
+      "detail": "Workspace header reads \"0 / 9 — Readiness not established; Required pilot gates verified\". Preserved as the baseline; no gate is silently promoted.",
+      "verifiedOn": "2026-11-28"
+    },
+    {
+      "id": "EV-003",
+      "claim": "The live workspace reports 0 of 21 evidence records verified, with 21 awaiting evidence or review.",
+      "state": "verified",
+      "source": "https://hct-ametros-readiness.hardonia.chatgpt.site/workspace",
+      "detail": "Workspace counter reads \"0 / 21 Verified records\" and \"21 awaiting evidence or review\".",
+      "verifiedOn": "2026-11-28"
+    },
+    {
+      "id": "EV-004",
+      "claim": "Delivery sequencing is LMS-first; CONNECT is evaluated separately.",
+      "state": "verified",
+      "source": "https://hct-ametros-readiness.hardonia.chatgpt.site/workspace",
+      "detail": "Workspace guidance: \"Keep the next decision grounded in evidence. LMS delivery first. CONNECT evaluated separately.\"",
+      "verifiedOn": "2026-11-28"
+    },
+    {
+      "id": "EV-005",
+      "claim": "The fit of CONNECT (inside, adjacent or standalone) remains an open decision.",
+      "state": "verified",
+      "source": "https://hct-ametros-readiness.hardonia.chatgpt.site/workspace",
+      "detail": "Workspace states: \"Keep the decision open until pilot evidence supports it.\"",
+      "verifiedOn": "2026-11-28"
+    },
+    {
+      "id": "EV-006",
+      "claim": "Demonstration outcomes cannot automatically satisfy pilot gates.",
+      "state": "verified",
+      "source": "https://hct-ametros-readiness.hardonia.chatgpt.site/workspace",
+      "detail": "Workspace states: \"Demo outcomes cannot automatically pass these gates.\"",
+      "verifiedOn": "2026-11-28"
+    },
+    {
+      "id": "EV-007",
+      "claim": "Six named HCT source documents exist in the originating request.",
+      "state": "blocked",
+      "source": "Shared ChatGPT conversation request text (visible portion) and private vault Hardonian/apex-readiness-evidence",
+      "detail": "01_Pre_Job_Description.pdf, 02_Pre_Resume.pdf, 03_Post_Resume.pdf, 04_Post_Placement_Report.pdf, 05_Presenter_Cue_Card.pdf, 06_Facilitator_Run_Sheet.pdf. Tracked via SHA-256 manifest in the private vault (0 of 6 present in receipt); no content is derived here. The Fieldwork mirror recovered 2026-11-29 contains omar-* / marian-* scenario PDFs; those are not these six documents and do not satisfy these slots."
+    },
+    {
+      "id": "EV-008",
+      "claim": "Authentic Yuta demonstration footage is referenced by the live site.",
+      "state": "available-unvalidated",
+      "source": "https://hct-ametros-readiness.hardonia.chatgpt.site/campus/ (Film room)",
+      "detail": "The film room exposes three recordings: an English narrated rehearsal, an illustrated Ahmed & Mariam archive, and presentation cutaways. Exact original files were recovered in the public Fieldwork mirror with per-file SHA-256; this app still links to the hosted experience, does not re-encode footage and does not treat a recording as validation.",
+      "verifiedOn": "2026-11-29"
+    },
+    {
+      "id": "EV-009",
+      "claim": "A live Yuta login was referenced in the originating request.",
+      "state": "blocked",
+      "source": "Shared ChatGPT conversation request text (visible portion)",
+      "detail": "The request mentions live login test credentials. No credentials are present in this repository and no live API integration is implemented. Credentials must never be embedded in client-side code."
+    },
+    {
+      "id": "EV-010",
+      "claim": "No validated competency score or improvement percentage is available.",
+      "state": "blocked",
+      "source": "Absence of source documents EV-007 and of any verified assessment record in the live workspace",
+      "detail": "The originating request asks for a \"really good score based on HCT competency Omar\", but no scoring rubric or validated result was recoverable. This application therefore shows the assessment workflow and marks every score as source-required."
+    },
+    {
+      "id": "EV-011",
+      "claim": "Commercial model inputs are assumptions, not verified market research.",
+      "state": "proposed",
+      "source": "Master directive section 8 and 9",
+      "detail": "Institution counts, eligible populations, adoption, active participation, pricing, revenue share and costs are user-editable assumptions. The simulator displays formulas and an explicit unresolved-terms list."
+    },
+    {
+      "id": "EV-012",
+      "claim": "LTI 1.3 Advantage, Blackboard, AGS and NRPS are relevant integration capabilities.",
+      "state": "vendor-reported",
+      "source": "Master directive section 11",
+      "detail": "Listed as capabilities to investigate and test. No institutional test result is available; all integration items are shown as requiring HCT validation."
+    },
+    {
+      "id": "EV-013",
+      "claim": "Historical readiness reports require original source verification.",
+      "state": "blocked",
+      "source": "https://hct-ametros-readiness.hardonia.chatgpt.site/workspace",
+      "detail": "Workspace states: \"Historical reports are awaiting original source verification\" and \"No review yet / Save reviews to build a baseline\".",
+      "verifiedOn": "2026-11-28"
+    },
+    {
+      "id": "EV-014",
+      "claim": "Production readiness has not been assessed.",
+      "state": "blocked",
+      "source": "https://hct-ametros-readiness.hardonia.chatgpt.site/workspace",
+      "detail": "Workspace status line reads \"Production readiness not assessed\".",
+      "verifiedOn": "2026-11-28"
+    },
+    {
+      "id": "EV-015",
+      "claim": "A recoverable source mirror of the Fieldwork campus and workspace exists with per-file hashes.",
+      "state": "verified",
+      "source": "https://github.com/Hardonian/hct-ametros-fieldwork",
+      "detail": "Mirrored 2026-11-29: live campus/workspace, three captioned recordings, the portable presentation pack and a SHA-256 manifest. Browser check: six stations, 21 film-room elements, zero failed subresources.",
+      "verifiedOn": "2026-11-29"
+    },
+    {
+      "id": "EV-016",
+      "claim": "Live deployment remains out of sync with the repaired source mirror.",
+      "state": "blocked",
+      "source": "https://github.com/Hardonian/hct-ametros-fieldwork#evidence-gaps-honest-baseline",
+      "detail": "Twelve /campus/downloads/* paths plus simulator.js and world.js return 404 on the ChatGPT-hosted site. Exact copies exist in the mirror, but the live host has no reachable deploy path from these repos; republish is an external action and does not promote a gate."
+    },
+    {
+      "id": "EV-017",
+      "claim": "An illustrative worked score of 24 of 28 (85.7%) exists for Omar.",
+      "state": "verified",
+      "source": "Hardonian/apex-fieldwork-mirror, omar-07-scorecard.pdf and START_HERE.txt",
+      "detail": "A documented fictional faculty rehearsal on one sampled criterion in each of seven HCT suggested domains, equally weighted. The source states no Yuta or HCT grade was generated, band decisions are teaching examples, faculty retain assessment authority, and no independent supervisor record exists. This is an illustrative artifact, not an institutional outcome. It does not pass gate G-05.",
+      "verifiedOn": "2026-11-29"
+    },
+    {
+      "id": "EV-018",
+      "claim": "The recovered pack explicitly labels its people and figures as fictional.",
+      "state": "verified",
+      "source": "Hardonian/apex-fieldwork-mirror, START_HERE.txt",
+      "detail": "Verbatim: all learner names, employers, assignments, figures and responses in the pack are fictional. No platform-issued score appears in the archive concept.",
+      "verifiedOn": "2026-11-29"
+    },
+    {
+      "id": "EV-019",
+      "claim": "Marian Mansour is the adapted learner; Mariam is the archive avatar guide.",
+      "state": "verified",
+      "source": "Hardonian/apex-fieldwork-mirror, START_HERE.txt source crosswalk",
+      "detail": "The crosswalk states that in the earlier logistics concept Mariam guides and Ahmed is the learner, while Marian is the newly adapted learner in the pack. The identities must not be merged.",
+      "verifiedOn": "2026-11-29"
+    },
+    {
+      "id": "EV-020",
+      "claim": "No independent supervisor record is included in the supplied evidence.",
+      "state": "verified",
+      "source": "Hardonian/apex-fieldwork-mirror, START_HERE.txt and omar-07-scorecard.pdf",
+      "detail": "Both sources state the absence of an independent supervisor report, so the illustrative score cannot close gate G-05.",
+      "verifiedOn": "2026-11-29"
+    },
+    {
+      "id": "EV-021",
+      "claim": "The six placeholder filenames in the master directive were not shipped.",
+      "state": "blocked",
+      "source": "Master directive section 5 versus recovered pack inventory",
+      "detail": "01_Pre_Job_Description.pdf and its five siblings do not appear in the shipped ZIP. The recovered omar-* and marian-* documents are equivalent demonstration exhibits, not those six named slots.",
+      "verifiedOn": "2026-11-29"
+    },
+    {
+      "id": "EV-022",
+      "claim": "NACE publishes eight career readiness competencies and is the most widely used framework in US higher education career services.",
+      "state": "verified",
+      "source": "https://www.naceweb.org/career-readiness/competencies/career-readiness-defined/ and https://www.naceweb.org/career-readiness/competencies/nace-quick-poll-more-than-83-percent-of-respondents-implementing-career-readiness-competencies",
+      "detail": "Primary pages accessed 2026-11-29. Eight competencies confirmed. NACE reports 83.3% of 448 responding colleges implementing competencies in the 2025 poll. NACE materials are noncommercial use only; no NACE document is bundled here.",
+      "verifiedOn": "2026-11-29"
+    },
+    {
+      "id": "EV-023",
+      "claim": "AAC&U VALUE rubrics are open educational resources licensed CC BY-NC-SA 4.0 for authentic assessment.",
+      "state": "verified",
+      "source": "https://www.aacu.org/value/rubrics and https://www.aacu.org/value/how-to-cite",
+      "detail": "Primary pages accessed 2026-11-29. AAC&U reports 875,000+ downloads, 3,000+ institutions and 160+ countries; field-tested on 150+ campuses. The collection is described as 16 rubrics while the current page lists 17 named entries including Quantitative Literacy 2.0.",
+      "verifiedOn": "2026-11-29"
+    },
+    {
+      "id": "EV-024",
+      "claim": "QFEmirates is the UAE national qualification reference and HCT reports program alignment to it.",
+      "state": "verified",
+      "source": "https://www.uaelegislation.gov.ae/en/legislations/2615/download and https://hctcatalog.hct.ac.ae/overview/academic-framework/",
+      "detail": "Cabinet Resolution No. (106) of 2024 establishes an eight-level national framework. HCT states bachelor programs are aligned to QFE levels. Neither source supplies a competency assessment rubric for this pilot.",
+      "verifiedOn": "2026-11-29"
+    }
+  ],
+  "evidenceLabels": {
+    "verified": "Verified",
+    "vendor-reported": "Vendor-reported",
+    "available-unvalidated": "Available · unvalidated",
+    "proposed": "Proposed",
+    "planned": "Planned",
+    "illustrative": "Illustrative concept",
+    "blocked": "Blocked · needs evidence"
+  },
+  "currentEvidenceStates": [
+    "verified",
+    "vendor-reported",
+    "available-unvalidated",
+    "blocked"
+  ],
+  "zones": [
+    {
+      "id": "arrival",
+      "index": 1,
+      "code": "Z-01",
+      "title": "Arrival & orientation",
+      "shortTitle": "Arrival",
+      "station": "Briefing dock",
+      "summary": "Establishes the career-readiness problem, the HCT context, the Ametros role and what a visitor can verify here. A repeat visitor can bypass the sequence; an executive can jump directly to the decision.",
+      "reality": "current",
+      "accent": "#E0A458",
+      "position": [
+        -18,
+        -14
+      ],
+      "capabilities": [
+        {
+          "label": "Six-station campus route",
+          "state": "verified",
+          "note": "Observed on the live Fieldwork site."
+        },
+        {
+          "label": "Presenter shortcut to decision",
+          "state": "planned",
+          "note": "Executive mode is implemented here; live-site parity not yet confirmed."
+        },
+        {
+          "label": "Cinematic opening sequence",
+          "state": "illustrative",
+          "note": "Camera move and narration are design intent, not a shipped asset."
+        }
+      ],
+      "evidenceIds": [
+        "EV-001",
+        "EV-004"
+      ],
+      "question": "Why should leadership spend time here?",
+      "answer": "Because the decision is already framed: LMS delivery first, CONNECT evaluated separately, and nine named gates are still unverified. A leader can inspect that framing instead of accepting a narrative."
+    },
+    {
+      "id": "learner",
+      "index": 2,
+      "code": "Z-02",
+      "title": "University & learner district",
+      "shortTitle": "Learner district",
+      "station": "Interview studio",
+      "summary": "The higher-education setting: career services, faculty preparation, student onboarding, apprenticeship readiness, competency assessment, employer engagement and international learner support. Each item is marked by what is demonstrated versus proposed.",
+      "reality": "current",
+      "accent": "#C8C2B6",
+      "position": [
+        -6,
+        -18
+      ],
+      "capabilities": [
+        {
+          "label": "Role pack and pre-interview preparation",
+          "state": "verified",
+          "note": "Live site exposes \"Open role pack\" at the briefing dock."
+        },
+        {
+          "label": "Pre/post coaching journey",
+          "state": "available-unvalidated",
+          "note": "Omar and Marian document sets were recovered from the shipped pack; no validated outcome is claimed."
+        },
+        {
+          "label": "Faculty preparation environment",
+          "state": "proposed",
+          "note": "Proposed for pilot evaluation."
+        },
+        {
+          "label": "International learner support",
+          "state": "available-unvalidated",
+          "note": "Draft Arabic exchange recovered; bilingual review and HCT staging tests remain open."
+        }
+      ],
+      "evidenceIds": [
+        "EV-001",
+        "EV-007",
+        "EV-010"
+      ],
+      "question": "What does a learner actually do?",
+      "answer": "The demonstrable path is: open the role pack, compare a resume against the role, rehearse a coaching conversation, then review a revised document. Scores are deliberately absent until an approved rubric and source result exist."
+    },
+    {
+      "id": "yuta-lab",
+      "index": 3,
+      "code": "Z-03",
+      "title": "Yuta simulation laboratory",
+      "shortTitle": "Yuta lab",
+      "station": "Debrief lab",
+      "summary": "The centrepiece. Authentic recording is preferred over speculative effect: preparation, role interpretation, resume evaluation, adaptive conversational coaching, targeted feedback, post-session improvement and placement readiness are shown as a sequence with evidence state attached to each step.",
+      "reality": "current",
+      "accent": "#4FB8B0",
+      "position": [
+        6,
+        -18
+      ],
+      "capabilities": [
+        {
+          "label": "Film room with three recordings",
+          "state": "verified",
+          "note": "Observed on the live site: narrated rehearsal, illustrated archive, presentation cutaways."
+        },
+        {
+          "label": "Original video files",
+          "state": "verified",
+          "note": "MP4, VTT captions, chapter maps and transcripts recovered and mirrored; this app links to the authoritative film room and re-encodes nothing."
+        },
+        {
+          "label": "Live adaptive API integration",
+          "state": "blocked",
+          "note": "No authorized API integration or credentials available."
+        },
+        {
+          "label": "Local scripted simulation",
+          "state": "illustrative",
+          "note": "Not implemented; scripted replies must never be presented as live AI."
+        }
+      ],
+      "evidenceIds": [
+        "EV-008",
+        "EV-009",
+        "EV-010"
+      ],
+      "question": "Is the coaching capability real?",
+      "answer": "Recorded demonstration material is real and reachable. Independent validation of adaptive behaviour, scoring consistency and live operation is not available, so those claims stay qualified and linked to the film room rather than presented as product performance."
+    },
+    {
+      "id": "workplace",
+      "index": 4,
+      "code": "Z-04",
+      "title": "Workplace simulation district",
+      "shortTitle": "Workplace",
+      "station": "Placement quay",
+      "summary": "Potential settings: business administration, international business, economics and development, healthcare administration, hospitality, customer service, financial services, industrial and technical workplaces, and professional communication. Only evidence-backed scenarios are presented as available.",
+      "reality": "current",
+      "accent": "#8FA6B8",
+      "position": [
+        18,
+        -14
+      ],
+      "capabilities": [
+        {
+          "label": "Placement quay station",
+          "state": "verified",
+          "note": "Observed on the live site."
+        },
+        {
+          "label": "Omar co-op debrief recording",
+          "state": "verified",
+          "note": "omar.mp4 recovered with VTT captions, chapter markers and a full transcript; demonstration material only."
+        },
+        {
+          "label": "Sector scenarios beyond demonstrated material",
+          "state": "illustrative",
+          "note": "Future application, not a shipped scenario library."
+        }
+      ],
+      "evidenceIds": [
+        "EV-001",
+        "EV-008"
+      ],
+      "question": "Which workplace scenarios exist today?",
+      "answer": "Only scenarios visible in the authentic demonstration material are treated as existing. Everything else in this district is explicitly a proposed application of the same coaching pattern."
+    },
+    {
+      "id": "enterprise",
+      "index": 5,
+      "code": "Z-05",
+      "title": "Enterprise strategy centre",
+      "shortTitle": "Enterprise",
+      "station": "Faculty desk · Council hall",
+      "summary": "A decision environment for strategic fit, partnership structure, commercial opportunity, pilot economics, adoption, integration, operational readiness, risk, differentiation, market expansion and corporate development. It is fully usable without rendering the 3D world.",
+      "reality": "current",
+      "accent": "#D4C9A8",
+      "position": [
+        12,
+        12
+      ],
+      "capabilities": [
+        {
+          "label": "Faculty desk and Council hall stations",
+          "state": "verified",
+          "note": "Observed on the live site."
+        },
+        {
+          "label": "Portable presentation ZIP",
+          "state": "verified",
+          "note": "Download link observed: Fieldwork-Presentation.zip."
+        },
+        {
+          "label": "Budget, delivery and leadership decision sheet",
+          "state": "verified",
+          "note": "Observed in the facilitator desk of the live site."
+        },
+        {
+          "label": "Commercial model",
+          "state": "proposed",
+          "note": "Implemented as an explicit assumption model, not market research."
+        }
+      ],
+      "evidenceIds": [
+        "EV-001",
+        "EV-002",
+        "EV-011"
+      ],
+      "question": "What decision is being asked for?",
+      "answer": "Whether to proceed with an appropriately approved faculty-led rehearsal, hold live student enrolment until critical gates close, and defer unsupported claims and premature expansion decisions."
+    },
+    {
+      "id": "future",
+      "index": 6,
+      "code": "Z-06",
+      "title": "Future innovation district",
+      "shortTitle": "Future",
+      "station": "New · labelled horizon",
+      "summary": "Adjacent possibilities: AI-assisted apprenticeship preparation, adaptive professional coaching, global communication skills, digital human interfaces, multilingual learning, workforce readiness intelligence, simulation-driven development, employer competency alignment and McGraw Hill product integration. Every item is illustrative.",
+      "reality": "horizon",
+      "accent": "#7FB8D4",
+      "position": [
+        -12,
+        12
+      ],
+      "capabilities": [
+        {
+          "label": "Apprenticeship preparation extension",
+          "state": "illustrative",
+          "note": "Concept only."
+        },
+        {
+          "label": "Multilingual coaching parity",
+          "state": "illustrative",
+          "note": "Concept only; language parity is an open pilot requirement."
+        },
+        {
+          "label": "McGraw Hill product integration",
+          "state": "illustrative",
+          "note": "Adjacent option, not an approved initiative."
+        },
+        {
+          "label": "Workforce readiness intelligence",
+          "state": "illustrative",
+          "note": "Concept only."
+        }
+      ],
+      "evidenceIds": [
+        "EV-011",
+        "EV-012"
+      ],
+      "question": "What could reasonably come next?",
+      "answer": "Extensions of the demonstrated coaching pattern into adjacent readiness workflows. They are shown in a distinct visual and evidence state so they cannot be mistaken for currently functioning product."
+    }
+  ],
+  "modes": [
+    {
+      "id": "executive",
+      "label": "Executive",
+      "code": "01",
+      "purpose": "The decision, the evidence and the gates in one guided read."
+    },
+    {
+      "id": "demo",
+      "label": "Live demo",
+      "code": "02",
+      "purpose": "Presenter-led route through the six verified stations."
+    },
+    {
+      "id": "explore",
+      "label": "Explore",
+      "code": "03",
+      "purpose": "Free navigation of the campus with contextual evidence."
+    },
+    {
+      "id": "technical",
+      "label": "Technical",
+      "code": "04",
+      "purpose": "Integration boundaries, evidence states and gate criteria."
+    },
+    {
+      "id": "learner",
+      "label": "Learner",
+      "code": "05",
+      "purpose": "Omar and Mariam preparation, coaching and outcome journeys."
+    },
+    {
+      "id": "future",
+      "label": "Future horizon",
+      "code": "06",
+      "purpose": "Explicitly labelled adjacent possibilities, not shipped capability."
+    }
+  ],
+  "gates": [
+    {
+      "id": "G-01",
+      "title": "Pilot scope and measurable outcomes approved",
+      "status": "not-verified",
+      "owner": null,
+      "evidenceRef": "EV-002",
+      "dependencies": [
+        "G-02"
+      ],
+      "acceptanceCriteria": "Written approval naming the cohort, the duration, the outcomes to be measured and the decision rule for success or stop.",
+      "outstandingAction": "Obtain signed scope and outcome definition from HCT decision owners.",
+      "decisionImplication": "Without an approved scope, no enrolment decision can be made.",
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "G-02",
+      "title": "Named delivery owners and decision rights accepted",
+      "status": "not-verified",
+      "owner": null,
+      "evidenceRef": "EV-013",
+      "dependencies": [],
+      "acceptanceCriteria": "Named individuals accepted for delivery, assessment, support and escalation, with explicit decision rights recorded.",
+      "outstandingAction": "Confirm owners with HCT and Ametros; leave unassigned until confirmed.",
+      "decisionImplication": "Unnamed ownership blocks every downstream operational gate.",
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "G-03",
+      "title": "LMS launch and learner access tested",
+      "status": "not-verified",
+      "owner": null,
+      "evidenceRef": "EV-004",
+      "dependencies": [
+        "G-02"
+      ],
+      "acceptanceCriteria": "A recorded test of course provisioning, learner enrolment, deep link entry and access recovery in the HCT LMS.",
+      "outstandingAction": "Run and document the LMS launch test; LMS delivery is the first sequencing priority.",
+      "decisionImplication": "Learner access failure prevents any cohort from starting.",
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "G-04",
+      "title": "Pre- and post-coaching journey tested",
+      "status": "not-verified",
+      "owner": null,
+      "evidenceRef": "EV-007",
+      "dependencies": [
+        "G-03"
+      ],
+      "acceptanceCriteria": "A documented rehearsal covering resume and role inputs, coaching interaction, revised output and supervisor review.",
+      "outstandingAction": "Attach the original demonstration, transcript and feedback to the pilot record.",
+      "decisionImplication": "The learner journey cannot be evaluated from demonstration material alone.",
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "G-05",
+      "title": "Assessment rubric and scoring consistency validated",
+      "status": "not-verified",
+      "owner": null,
+      "evidenceRef": "EV-010",
+      "dependencies": [
+        "G-04"
+      ],
+      "acceptanceCriteria": "Approved rubric, calibration evidence across assessors, and a recorded scoring consistency check.",
+      "outstandingAction": "Supply the HCT competency rubric and a calibration result; no score is inferred from the demo.",
+      "decisionImplication": "No outcome claim is permissible until scoring consistency is established.",
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "G-06",
+      "title": "Instructor reporting and supervisor review validated",
+      "status": "not-verified",
+      "owner": null,
+      "evidenceRef": "EV-013",
+      "dependencies": [
+        "G-05"
+      ],
+      "acceptanceCriteria": "Instructor-facing reporting and supervisor review steps tested with the intended users and feedback recorded.",
+      "outstandingAction": "Refine the complete learner and instructor journey and capture review evidence.",
+      "decisionImplication": "Faculty-led rehearsal remains unapproved without instructor validation.",
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "G-07",
+      "title": "Privacy, hosting and retention approved",
+      "status": "not-verified",
+      "owner": null,
+      "evidenceRef": "EV-009",
+      "dependencies": [
+        "G-02"
+      ],
+      "acceptanceCriteria": "Approved data handling record covering hosting region, retention, access control and learner information boundaries.",
+      "outstandingAction": "Complete privacy and hosting review; do not expose live credentials in client code.",
+      "decisionImplication": "Learner data cannot be processed until approval is recorded.",
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "G-08",
+      "title": "Accessibility and language support tested",
+      "status": "not-verified",
+      "owner": null,
+      "evidenceRef": "EV-008",
+      "dependencies": [
+        "G-04"
+      ],
+      "acceptanceCriteria": "Keyboard-operable core paths, reduced-motion support, transcripts and a documented language-parity check.",
+      "outstandingAction": "Run accessibility and language-parity testing with the target learner cohort.",
+      "decisionImplication": "Equitable participation is unproven; non-3D access is provided here as a baseline.",
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "G-09",
+      "title": "Support, delivery cost and exit criteria agreed",
+      "status": "not-verified",
+      "owner": null,
+      "evidenceRef": "EV-011",
+      "dependencies": [
+        "G-01",
+        "G-02"
+      ],
+      "acceptanceCriteria": "Agreed support ownership, delivery cost envelope and explicit exit criteria for the pilot.",
+      "outstandingAction": "Agree support model, costs and exit criteria; keep commercial inputs visibly unresolved until supplied.",
+      "decisionImplication": "Without exit criteria the pilot cannot be evaluated or closed.",
+      "lastVerified": "2026-11-28"
+    }
+  ],
+  "gateBaseline": {
+    "verified": 0,
+    "total": 9,
+    "recordsVerified": 0,
+    "recordsTotal": 21,
+    "asOf": "2026-11-28",
+    "source": "https://hct-ametros-readiness.hardonia.chatgpt.site/workspace",
+    "productionReadiness": "Not assessed"
+  },
+  "frameworks": {
+    "list": [
+      {
+        "id": "nace",
+        "name": "NACE Career Readiness Competencies",
+        "owner": "National Association of Colleges and Employers (NACE)",
+        "version": "Eight competencies; official PDF revised October 2026",
+        "sourceUrl": "https://www.naceweb.org/career-readiness/competencies/career-readiness-defined/",
+        "accessedOn": "2026-11-29",
+        "licence": "NACE materials are for noncommercial use only; reprint credit required. No NACE PDF is bundled here.",
+        "adoption": "83.3% of 448 responding colleges were implementing career readiness competencies (NACE Career Services Benchmarks Quick Poll, fielded 12 Aug–6 Sep 2025, published 30 Sep 2025).",
+        "purpose": "Employer-facing common language for eight transferable competencies across industries and job levels.",
+        "state": "verified"
+      },
+      {
+        "id": "aacu-value",
+        "name": "AAC&U VALUE Rubrics",
+        "owner": "American Association of Colleges and Universities (AAC&U)",
+        "version": "16 rubrics; most published 2009, Global Learning 2014",
+        "sourceUrl": "https://www.aacu.org/value/rubrics",
+        "accessedOn": "2026-11-29",
+        "licence": "CC BY-NC-SA 4.0. Adaptations require attribution, licence link and notice of changes; noncommercial use only without written permission.",
+        "adoption": "AAC&U reports 875,000+ downloads, 3,000+ institutions and 160+ countries; rubrics were field-tested on 150+ campuses.",
+        "purpose": "Faculty-developed rubrics for authentic assessment of cross-cutting undergraduate learning outcomes.",
+        "state": "verified"
+      },
+      {
+        "id": "qfe",
+        "name": "Qualifications Framework for the Emirates (QFEmirates)",
+        "owner": "United Arab Emirates Cabinet",
+        "version": "Cabinet Resolution No. (106) of 2024; eight levels",
+        "sourceUrl": "https://www.uaelegislation.gov.ae/en/legislations/2615/download",
+        "accessedOn": "2026-11-29",
+        "licence": "Official government instrument. HCT states its bachelor programs are aligned to QFE levels.",
+        "adoption": "National reference for general, higher, technical, vocational and professional education in the UAE.",
+        "purpose": "Jurisdictional qualification levels defining knowledge, skills and competencies at each level.",
+        "state": "verified"
+      }
+    ],
+    "naceCompetencies": [
+      {
+        "id": "N1",
+        "name": "Career + Self-Development",
+        "summary": "Continual learning, self-awareness, career planning and professional networking."
+      },
+      {
+        "id": "N2",
+        "name": "Communication",
+        "summary": "Clear exchange of information, ideas and perspectives across modes and audiences."
+      },
+      {
+        "id": "N3",
+        "name": "Critical Thinking",
+        "summary": "Logical analysis of context and information to make decisions and solve problems."
+      },
+      {
+        "id": "N4",
+        "name": "Equity + Inclusion",
+        "summary": "Awareness and skills for equitable engagement across cultures and backgrounds.",
+        "underReview": true
+      },
+      {
+        "id": "N5",
+        "name": "Leadership",
+        "summary": "Using personal and team strengths to achieve shared organisational goals."
+      },
+      {
+        "id": "N6",
+        "name": "Professionalism",
+        "summary": "Effective work habits, integrity and accountability in differing work environments."
+      },
+      {
+        "id": "N7",
+        "name": "Teamwork",
+        "summary": "Collaborative relationships, shared responsibility and respect for diverse viewpoints."
+      },
+      {
+        "id": "N8",
+        "name": "Technology",
+        "summary": "Ethical and effective use of technology to complete tasks and support decisions."
+      }
+    ],
+    "valueRubrics": [
+      "Creative Thinking",
+      "Critical Thinking",
+      "Inquiry and Analysis",
+      "Problem Solving",
+      "Oral Communication",
+      "Reading",
+      "Written Communication",
+      "Information Literacy",
+      "Integrative Learning",
+      "Quantitative Literacy",
+      "Quantitative Literacy 2.0",
+      "Civic Engagement (Local and Global)",
+      "Ethical Reasoning",
+      "Global Learning",
+      "Intercultural Knowledge and Competence",
+      "Foundations and Skills for Lifelong Learning",
+      "Teamwork"
+    ],
+    "crosswalk": [
+      {
+        "domain": "Professional Communication & Collaboration",
+        "nace": [
+          "N2 Communication",
+          "N7 Teamwork"
+        ],
+        "value": [
+          "Written Communication",
+          "Oral Communication",
+          "Teamwork"
+        ],
+        "note": "Written evidence is present; oral presentation and networking require separate evidence in the source scorecard."
+      },
+      {
+        "domain": "Critical Thinking & Problem-Solving",
+        "nace": [
+          "N3 Critical Thinking"
+        ],
+        "value": [
+          "Critical Thinking",
+          "Problem Solving",
+          "Inquiry and Analysis"
+        ],
+        "note": "Denominator correction is evidenced; consistency across placements is not."
+      },
+      {
+        "domain": "Technology & Digital Literacy",
+        "nace": [
+          "N8 Technology"
+        ],
+        "value": [
+          "Information Literacy",
+          "Quantitative Literacy"
+        ],
+        "note": "Source scorecard uses a reconstructed sheet, not independently observed learner performance."
+      },
+      {
+        "domain": "Teamwork & Collaboration",
+        "nace": [
+          "N7 Teamwork"
+        ],
+        "value": [
+          "Teamwork"
+        ],
+        "note": "A single work episode; sustained consensus-building is not evidenced."
+      },
+      {
+        "domain": "Leadership",
+        "nace": [
+          "N5 Leadership"
+        ],
+        "value": [
+          "Foundations and Skills for Lifelong Learning"
+        ],
+        "note": "One decision is documented; a second decision under pressure is not."
+      },
+      {
+        "domain": "Professionalism",
+        "nace": [
+          "N6 Professionalism"
+        ],
+        "value": [
+          "Ethical Reasoning"
+        ],
+        "note": "Mapper treats Ethical Reasoning as partial alignment only; the source does not claim it."
+      },
+      {
+        "domain": "Career Development & Self- Awareness",
+        "nace": [
+          "N1 Career + Self-Development"
+        ],
+        "value": [
+          "Foundations and Skills for Lifelong Learning"
+        ],
+        "note": "Reflection is evidenced; repeated use of the learning is not."
+      }
+    ],
+    "unmappedNace": {
+      "competency": "N4 Equity + Inclusion",
+      "reason": "No sampled criterion in the recovered illustrative scorecard addresses this competency. NACE marks it as under review. Absence of a criterion is not a score of zero."
+    },
+    "levelNote": {
+      "illustrative": "HCT suggested rubric: 4 Proficient, 3 Competent, 2 Progressing, 1 Needs Improvement, 0 Not Evident.",
+      "recognised": "AAC&U VALUE uses benchmark / milestone / capstone performance levels.",
+      "guard": "The scales are structurally comparable but not equivalent. No score conversion is performed and no band is transferred between frameworks."
+    }
+  },
+  "learners": {
+    "documents": [
+      {
+        "id": "DOC-01",
+        "file": "01_Pre_Job_Description.pdf",
+        "label": "Pre · job description",
+        "status": "required",
+        "vaultStatus": "missing",
+        "sha256": null,
+        "bytes": null,
+        "hashLocked": false,
+        "use": "Defines the target role and competency demand."
+      },
+      {
+        "id": "DOC-02",
+        "file": "02_Pre_Resume.pdf",
+        "label": "Pre · resume",
+        "status": "required",
+        "vaultStatus": "missing",
+        "sha256": null,
+        "bytes": null,
+        "hashLocked": false,
+        "use": "Baseline learner document before coaching."
+      },
+      {
+        "id": "DOC-03",
+        "file": "03_Post_Resume.pdf",
+        "label": "Post · resume",
+        "status": "required",
+        "vaultStatus": "missing",
+        "sha256": null,
+        "bytes": null,
+        "hashLocked": false,
+        "use": "Revised document for documented comparison."
+      },
+      {
+        "id": "DOC-04",
+        "file": "04_Post_Placement_Report.pdf",
+        "label": "Post · placement report",
+        "status": "required",
+        "vaultStatus": "missing",
+        "sha256": null,
+        "bytes": null,
+        "hashLocked": false,
+        "use": "Documented outcome of the placement process."
+      },
+      {
+        "id": "DOC-05",
+        "file": "05_Presenter_Cue_Card.pdf",
+        "label": "Presenter cue card",
+        "status": "required",
+        "vaultStatus": "missing",
+        "sha256": null,
+        "bytes": null,
+        "hashLocked": false,
+        "use": "Authorised presenter talking points."
+      },
+      {
+        "id": "DOC-06",
+        "file": "06_Facilitator_Run_Sheet.pdf",
+        "label": "Facilitator run sheet",
+        "status": "required",
+        "vaultStatus": "missing",
+        "sha256": null,
+        "bytes": null,
+        "hashLocked": false,
+        "use": "Session procedure and facilitation controls."
+      }
+    ],
+    "recoveredDocuments": [
+      {
+        "file": "omar-01-role.pdf",
+        "label": "Omar · role description"
+      },
+      {
+        "file": "omar-02-pre-resume.pdf",
+        "label": "Omar · pre-placement resume"
+      },
+      {
+        "file": "omar-03-post-resume.pdf",
+        "label": "Omar · post-placement resume"
+      },
+      {
+        "file": "omar-04-placement-report.pdf",
+        "label": "Omar · placement report"
+      },
+      {
+        "file": "omar-05-partner-brief.pdf",
+        "label": "Omar · partner brief"
+      },
+      {
+        "file": "omar-06-counts.csv",
+        "label": "Omar · aggregate counts"
+      },
+      {
+        "file": "omar-07-scorecard.pdf",
+        "label": "Omar · worked scorecard"
+      },
+      {
+        "file": "scott-demo-guide.pdf",
+        "label": "Presenter guide"
+      },
+      {
+        "file": "marian-01-role.pdf",
+        "label": "Marian · role description"
+      },
+      {
+        "file": "marian-02-pre-resume.pdf",
+        "label": "Marian · pre-placement resume"
+      },
+      {
+        "file": "marian-03-post-resume.pdf",
+        "label": "Marian · post-placement resume"
+      },
+      {
+        "file": "marian-04-placement-report.pdf",
+        "label": "Marian · placement report"
+      }
+    ],
+    "journeys": [
+      {
+        "id": "omar",
+        "name": "Omar",
+        "context": "English-speaking co-op preparation demonstration. The reference recording is the narrated rehearsal in the live film room.",
+        "language": "English",
+        "source": "Live film room + six named vault slots (unverified in private vault; fictional omar-* rehearsal exhibits recovered separately in Fieldwork mirror).",
+        "stages": [
+          {
+            "id": "o1",
+            "step": 1,
+            "title": "Role input",
+            "state": "blocked",
+            "description": "Open the target job description and identify the role requirements. The workflow is observable; the source document is not available here.",
+            "evidenceIds": [
+              "EV-007"
+            ],
+            "documents": [
+              "01_Pre_Job_Description.pdf"
+            ]
+          },
+          {
+            "id": "o2",
+            "step": 2,
+            "title": "Baseline resume",
+            "state": "blocked",
+            "description": "Review the initial resume against the role. No gap is asserted without the document.",
+            "evidenceIds": [
+              "EV-007"
+            ],
+            "documents": [
+              "02_Pre_Resume.pdf"
+            ]
+          },
+          {
+            "id": "o3",
+            "step": 3,
+            "title": "Coaching rehearsal",
+            "state": "available-unvalidated",
+            "description": "The narrated rehearsal demonstrates adaptive conversational coaching. It is demonstration material, not independent validation.",
+            "evidenceIds": [
+              "EV-008",
+              "EV-009"
+            ],
+            "documents": [
+              "06_Facilitator_Run_Sheet.pdf"
+            ]
+          },
+          {
+            "id": "o4",
+            "step": 4,
+            "title": "Revised resume",
+            "state": "blocked",
+            "description": "Compare the revised document with the baseline. Differences are shown as a workflow, not as a measured improvement.",
+            "evidenceIds": [
+              "EV-007"
+            ],
+            "documents": [
+              "03_Post_Resume.pdf"
+            ]
+          },
+          {
+            "id": "o5",
+            "step": 5,
+            "title": "Placement outcome",
+            "state": "blocked",
+            "description": "Inspect the documented placement report when the original is supplied.",
+            "evidenceIds": [
+              "EV-007",
+              "EV-010"
+            ],
+            "documents": [
+              "04_Post_Placement_Report.pdf"
+            ]
+          },
+          {
+            "id": "o6",
+            "step": 6,
+            "title": "Assessment",
+            "state": "blocked",
+            "description": "A validated score requires the HCT rubric and a calibration result. Neither is available; no percentage is displayed.",
+            "evidenceIds": [
+              "EV-010"
+            ],
+            "documents": []
+          }
+        ]
+      },
+      {
+        "id": "mariam",
+        "name": "Mariam",
+        "context": "Illustrated archive journey referenced in the live film room alongside Ahmed (archive.mp4, mirrored in hct-ametros-fieldwork). Distinct from Marian Mansour, the fictional Dubai logistics rehearsal learner in the offline portable pack. Structured here as a workflow only; no claim is made about documented outcomes.",
+        "language": "Source language to be confirmed",
+        "source": "Live film room & Fieldwork mirror listing \"Ahmed & Mariam · Illustrated archive\" (rehearsal pack separately adapts Marian Mansour).",
+        "stages": [
+          {
+            "id": "m1",
+            "step": 1,
+            "title": "Context and role",
+            "state": "available-unvalidated",
+            "description": "Archive recording (archive.mp4, captions and transcript) recovered in the Fieldwork mirror establishes context; remains demonstration material, not independent validation.",
+            "evidenceIds": [
+              "EV-008"
+            ],
+            "documents": []
+          },
+          {
+            "id": "m2",
+            "step": 2,
+            "title": "Preparation",
+            "state": "blocked",
+            "description": "Preparation materials require source confirmation; no documents are assumed.",
+            "evidenceIds": [
+              "EV-007"
+            ],
+            "documents": []
+          },
+          {
+            "id": "m3",
+            "step": 3,
+            "title": "Coaching interaction",
+            "state": "available-unvalidated",
+            "description": "Illustrated archive is demonstration material. Language parity remains an open gate.",
+            "evidenceIds": [
+              "EV-008"
+            ],
+            "documents": []
+          },
+          {
+            "id": "m4",
+            "step": 4,
+            "title": "Language parity check",
+            "state": "blocked",
+            "description": "Gate G-08 requires documented accessibility and language support testing.",
+            "evidenceIds": [
+              "EV-008"
+            ],
+            "documents": []
+          },
+          {
+            "id": "m5",
+            "step": 5,
+            "title": "Outcome evidence",
+            "state": "blocked",
+            "description": "No validated outcome is available. The journey stops at evidence request rather than inventing a result.",
+            "evidenceIds": [
+              "EV-010"
+            ],
+            "documents": []
+          }
+        ]
+      },
+      {
+        "id": "marian",
+        "name": "Marian Mansour",
+        "context": "The newly adapted learner in the shipped pack, working a Dubai logistics case. Distinct from Mariam, the avatar guide in the Ahmed archive.",
+        "language": "English, with a draft Arabic text exchange",
+        "source": "Hardonian/apex-fieldwork-mirror: marian document set and START_HERE.txt source crosswalk.",
+        "stages": [
+          {
+            "id": "ma1",
+            "step": 1,
+            "title": "Role and inputs",
+            "state": "verified",
+            "description": "marian-01-role.pdf and marian-02-pre-resume.pdf were recovered from the shipped pack.",
+            "evidenceIds": [
+              "EV-018",
+              "EV-019"
+            ],
+            "documents": [
+              "marian-01-role.pdf",
+              "marian-02-pre-resume.pdf"
+            ]
+          },
+          {
+            "id": "ma2",
+            "step": 2,
+            "title": "Workplace challenge",
+            "state": "available-unvalidated",
+            "description": "The presenter guide describes a delivery where the warehouse record and shipment tracker disagree and the supervisor is unavailable.",
+            "evidenceIds": [
+              "EV-018"
+            ],
+            "documents": [
+              "scott-demo-guide.pdf"
+            ]
+          },
+          {
+            "id": "ma3",
+            "step": 3,
+            "title": "Language access",
+            "state": "blocked",
+            "description": "A draft Arabic prompt and response are supplied. The source states a bilingual reviewer and HCT staging tests are still needed for official parity; gate G-08 stays open.",
+            "evidenceIds": [
+              "EV-019"
+            ],
+            "documents": []
+          },
+          {
+            "id": "ma4",
+            "step": 4,
+            "title": "Revised resume and report",
+            "state": "verified",
+            "description": "marian-03-post-resume.pdf and marian-04-placement-report.pdf were recovered.",
+            "evidenceIds": [
+              "EV-018"
+            ],
+            "documents": [
+              "marian-03-post-resume.pdf",
+              "marian-04-placement-report.pdf"
+            ]
+          },
+          {
+            "id": "ma5",
+            "step": 5,
+            "title": "Outcome evidence",
+            "state": "blocked",
+            "description": "No platform-issued score or independent supervisor record exists for this learner. The journey stops at the evidence request.",
+            "evidenceIds": [
+              "EV-020"
+            ],
+            "documents": []
+          }
+        ]
+      }
+    ],
+    "illustrativeAssessment": {
+      "learner": "Omar Haddad",
+      "label": "Illustrative worked faculty rehearsal",
+      "score": "24 of 28",
+      "percentage": "85.7%",
+      "basis": "One sampled criterion in each of seven HCT suggested domains, equally weighted.",
+      "caveats": [
+        "Fictional performance provided for teaching; all names, figures and responses in the pack are fictional.",
+        "No Yuta grade and no HCT assessment of a learner was generated.",
+        "Band decisions are teaching examples; faculty retain assessment authority.",
+        "No independent supervisor record is included in the supplied evidence.",
+        "Gate G-05 remains unverified until an approved rubric and calibration evidence exist."
+      ],
+      "evidenceIds": [
+        "EV-017",
+        "EV-018",
+        "EV-020"
+      ]
+    },
+    "demoCounts": [
+      {
+        "site": "Toronto",
+        "period": "2026-04",
+        "group": "starters",
+        "completed": 24,
+        "denominator": 30,
+        "percent": "80%",
+        "comparable": true
+      },
+      {
+        "site": "Amman",
+        "period": "2026-04",
+        "group": "finishers",
+        "completed": 18,
+        "denominator": 20,
+        "percent": "90%",
+        "comparable": false
+      },
+      {
+        "site": "Amman",
+        "period": "2026-04",
+        "group": "starters",
+        "completed": 18,
+        "denominator": 25,
+        "percent": "72%",
+        "comparable": true
+      }
+    ],
+    "vaultReceipt": {
+      "repo": "Hardonian/apex-readiness-evidence",
+      "verifiedAt": "2026-11-29T02:17:57.633972+00:00",
+      "present": 0,
+      "required": 6,
+      "unexpectedFiles": [],
+      "note": "Presence and hash only. Does not establish assessment validity or pass pilot gate G-05."
+    }
+  },
+  "strategy": {
+    "questions": [
+      {
+        "id": "why-mgh",
+        "question": "Why McGraw Hill?",
+        "answer": "Career readiness and employability extend beyond courseware into an area with institutional demand. Distribution leverage, integration opportunities and recurring commercial potential are plausible but unquantified here. The evidence needed is a defined institution pipeline, a validated adoption path and agreed commercial terms.",
+        "evidenceIds": [
+          "EV-011",
+          "EV-012"
+        ]
+      },
+      {
+        "id": "why-ametros",
+        "question": "Why Ametros Learning and Yuta?",
+        "answer": "The observed capability is an authentic conversational coaching demonstration with resume and role inputs. Product maturity, adaptive behaviour, integration maturity and vendor concentration risk remain unvalidated. No technical differentiation claim is made without a comparative test.",
+        "evidenceIds": [
+          "EV-008",
+          "EV-009",
+          "EV-012"
+        ]
+      },
+      {
+        "id": "why-hct",
+        "question": "Why HCT?",
+        "answer": "The institution context is apprenticeship and employability, with faculty and employer engagement. Total institutional enrolment is not treated as confirmed addressable pilot participation; the eligible cohort is an unresolved input in the commercial model.",
+        "evidenceIds": [
+          "EV-002",
+          "EV-004"
+        ]
+      },
+      {
+        "id": "why-now",
+        "question": "Why now?",
+        "answer": "The decision point is a controlled pilot: nine named gates are open and delivery is sequenced LMS-first. Timing is driven by the availability of evidence and the opportunity cost of delaying a decision, not by a generic claim about AI transformation.",
+        "evidenceIds": [
+          "EV-002",
+          "EV-004",
+          "EV-005"
+        ]
+      }
+    ],
+    "decision": {
+      "recommendation": "Proceed with an appropriately approved faculty-led rehearsal.",
+      "hold": "Hold live student enrolment until the critical gates are met.",
+      "defer": "Defer unsupported claims, CONNECT placement decisions and premature expansion.",
+      "basis": "0 of 9 gates verified; 0 of 21 evidence records verified; LMS delivery first; CONNECT evaluated separately.",
+      "source": "https://hct-ametros-readiness.hardonia.chatgpt.site/workspace"
+    },
+    "pathways": [
+      {
+        "id": "p1",
+        "name": "Limited educational pilot",
+        "nature": "operational",
+        "benefit": "Controlled evidence generation with faculty leadership and defined exit criteria.",
+        "dependencies": "Approved scope, named owners, LMS access, assessment rubric.",
+        "evidenceNeeded": "Closure of all nine pilot gates.",
+        "implication": "Recommended path for the next decision; no commercial commitment implied."
+      },
+      {
+        "id": "p2",
+        "name": "Commercial distribution partnership",
+        "nature": "exploratory",
+        "benefit": "Potential reach through existing institutional relationships.",
+        "dependencies": "Validated outcomes, agreed revenue share, support model.",
+        "evidenceNeeded": "Pilot evidence and commercial terms.",
+        "implication": "Exploratory only until pilot results exist."
+      },
+      {
+        "id": "p3",
+        "name": "Preferred technology partnership",
+        "nature": "exploratory",
+        "benefit": "Closer alignment of roadmap and integration.",
+        "dependencies": "Integration test results, technical due diligence.",
+        "evidenceNeeded": "LTI and LMS validation evidence.",
+        "implication": "Exploratory; no exclusivity assumed."
+      },
+      {
+        "id": "p4",
+        "name": "Embedded product integration",
+        "nature": "exploratory",
+        "benefit": "Career-readiness capability inside existing learning products.",
+        "dependencies": "Product fit, identity model, data boundaries, roadmap capacity.",
+        "evidenceNeeded": "Architecture review and pilot evidence.",
+        "implication": "Exploratory; CONNECT placement remains open."
+      },
+      {
+        "id": "p5",
+        "name": "Joint development arrangement",
+        "nature": "exploratory",
+        "benefit": "Shared investment in scenario and competency content.",
+        "dependencies": "IP terms, governance, funding commitment.",
+        "evidenceNeeded": "Negotiated terms and validated demand.",
+        "implication": "Exploratory; no approved initiative."
+      },
+      {
+        "id": "p6",
+        "name": "Strategic investment exploration",
+        "nature": "exploratory",
+        "benefit": "Optional pathway if evidence and fit are strong.",
+        "dependencies": "Financial, technical and legal due diligence.",
+        "evidenceNeeded": "Full diligence record.",
+        "implication": "Exploratory strategic option, not an approved transaction."
+      },
+      {
+        "id": "p7",
+        "name": "Acquisition assessment",
+        "nature": "exploratory",
+        "benefit": "Long-term optionality only.",
+        "dependencies": "Valuation, IP, security and integration review.",
+        "evidenceNeeded": "Independent assessment.",
+        "implication": "Exploratory; no mandate or valuation is assumed."
+      }
+    ],
+    "expansionMarkets": [
+      {
+        "name": "Canadian higher education",
+        "status": "prospective",
+        "note": "No confirmed relationship asserted."
+      },
+      {
+        "name": "United States institutions",
+        "status": "prospective",
+        "note": "No confirmed relationship asserted."
+      },
+      {
+        "name": "McGraw Hill Australia",
+        "status": "prospective",
+        "note": "Internal adjacency; no approved initiative."
+      },
+      {
+        "name": "UAE institutions",
+        "status": "prospective",
+        "note": "No confirmed relationship asserted."
+      },
+      {
+        "name": "Saudi Arabian institutions",
+        "status": "prospective",
+        "note": "No confirmed relationship asserted."
+      },
+      {
+        "name": "Niagara College international partnerships",
+        "status": "prospective",
+        "note": "Source conversation references relevant partnerships; no relationship verified here."
+      }
+    ],
+    "integrationLayers": [
+      {
+        "name": "HCT LMS",
+        "state": "vendor-reported",
+        "note": "LMS-first delivery sequencing is verified; the technical integration result is not."
+      },
+      {
+        "name": "LTI 1.3 Advantage",
+        "state": "vendor-reported",
+        "note": "Requires institutional test before production approval."
+      },
+      {
+        "name": "Blackboard",
+        "state": "vendor-reported",
+        "note": "Named in directive; no institutional validation record available."
+      },
+      {
+        "name": "Deep linking",
+        "state": "vendor-reported",
+        "note": "Requires LMS test."
+      },
+      {
+        "name": "Assignment and Grade Services",
+        "state": "vendor-reported",
+        "note": "Requires rubric and scoring validation (G-05)."
+      },
+      {
+        "name": "Names and Role Provisioning",
+        "state": "vendor-reported",
+        "note": "Requires LMS test and privacy approval (G-07)."
+      },
+      {
+        "name": "Competency evidence",
+        "state": "blocked",
+        "note": "No approved rubric or calibrated score available."
+      },
+      {
+        "name": "Reporting",
+        "state": "blocked",
+        "note": "Instructor reporting validation outstanding (G-06)."
+      },
+      {
+        "name": "Identity and authentication",
+        "state": "blocked",
+        "note": "Security scope and approval outstanding (G-07)."
+      }
+    ]
+  },
+  "repositories": {
+    "linked": [
+      {
+        "id": "app",
+        "name": "apex-career-readiness",
+        "visibility": "public",
+        "role": "Application source of truth: evidence, gates, modes, commercial model.",
+        "url": "https://github.com/Hardonian/apex-career-readiness",
+        "boundary": "Contains no learner documents; filenames only."
+      },
+      {
+        "id": "mirror",
+        "name": "hct-ametros-fieldwork",
+        "visibility": "public",
+        "role": "Faithful mirror of the live Fieldwork campus/workspace and portable pack.",
+        "url": "https://github.com/Hardonian/hct-ametros-fieldwork",
+        "boundary": "Demonstration artifacts only; available-unvalidated, never gate-promoting."
+      },
+      {
+        "id": "vault",
+        "name": "apex-readiness-evidence",
+        "visibility": "private",
+        "role": "Access-controlled vault for the six named source documents and SHA-256 verifier.",
+        "url": null,
+        "boundary": "Not linked from public UI; no document leaves the vault without an authorized data owner."
+      }
+    ],
+    "adjacent": [
+      {
+        "id": "cred-bridge",
+        "name": "Cred-bridge",
+        "visibility": "public",
+        "reality": "horizon",
+        "state": "illustrative",
+        "role": "LTI 1.3 Advantage, 1EdTech CASE 1.1, Open Badges 3.0 and CLR 2.0 credentialing reference architecture.",
+        "url": "https://github.com/Hardonian/Cred-bridge",
+        "note": "Reference interoperability pattern only; not part of the active HCT LMS-first pilot."
+      },
+      {
+        "id": "workworld",
+        "name": "WorkWorld",
+        "visibility": "public",
+        "reality": "horizon",
+        "state": "illustrative",
+        "role": "Stateful operational work simulations graded on resulting business state rather than narrative polish.",
+        "url": "https://github.com/Hardonian/WorkWorld",
+        "note": "Adjacent simulation engine concept for Future Horizon workplace districts."
+      },
+      {
+        "id": "workflow-pilot-evidence",
+        "name": "workflow-pilot-evidence",
+        "visibility": "private",
+        "reality": "horizon",
+        "state": "illustrative",
+        "role": "Offline manual-vs-assisted workflow pilot measurement kit.",
+        "url": null,
+        "note": "Private methodology reference only; not HCT pilot evidence."
+      },
+      {
+        "id": "venture4ward",
+        "name": "Venture4ward",
+        "visibility": "private",
+        "reality": "horizon",
+        "state": "illustrative",
+        "role": "Lightweight interoperable LMS reference workspace (VentureForge Academy).",
+        "url": null,
+        "note": "Private adjacent LMS project outside the HCT Blackboard / Yuta scope."
+      }
+    ]
+  },
+  "media": {
+    "filmRoom": [
+      {
+        "id": "omar",
+        "title": "Omar · Narrated English co-op rehearsal",
+        "video": "omar.mp4",
+        "captions": "omar.vtt",
+        "transcript": "omar.txt",
+        "sha256Prefix": "2a5bece2fe1e",
+        "state": "available-unvalidated",
+        "evidenceId": "EV-008",
+        "liveUrl": "https://hct-ametros-readiness.hardonia.chatgpt.site/campus/#cinema",
+        "transcriptUrl": "https://github.com/Hardonian/hct-ametros-fieldwork/blob/main/portable/media/omar.txt",
+        "role": "Demonstrates role input, adaptive coaching conversation and debrief rehearsal (fictional case)."
+      },
+      {
+        "id": "archive",
+        "title": "Ahmed & Mariam · Illustrated logistics archive",
+        "video": "archive.mp4",
+        "captions": "archive.vtt",
+        "transcript": "archive.txt",
+        "sha256Prefix": "6c56c47bc306",
+        "state": "available-unvalidated",
+        "evidenceId": "EV-008",
+        "liveUrl": "https://hct-ametros-readiness.hardonia.chatgpt.site/campus/#cinema",
+        "transcriptUrl": "https://github.com/Hardonian/hct-ametros-fieldwork/blob/main/portable/media/archive.txt",
+        "role": "Earlier logistics concept where Mariam is the avatar guide and Ahmed is the learner."
+      },
+      {
+        "id": "broll",
+        "title": "Presentation cutaways & environment reel",
+        "video": "broll.mp4",
+        "captions": "broll.vtt",
+        "transcript": "broll.txt",
+        "sha256Prefix": "7e3d110c3866",
+        "state": "available-unvalidated",
+        "evidenceId": "EV-008",
+        "liveUrl": "https://hct-ametros-readiness.hardonia.chatgpt.site/campus/#cinema",
+        "transcriptUrl": "https://github.com/Hardonian/hct-ametros-fieldwork/blob/main/portable/media/broll.txt",
+        "role": "Silent/ambient visual cutaways from the hosted campus film room."
+      }
+    ]
+  },
+  "pilotPlaybook": {
+    "milestones": [
+      {
+        "weeks": "Weeks 1–2",
+        "title": "Charter and staging",
+        "owners": "Regional lead, HCT & delivery lead",
+        "detail": "Confirm budget authority and named approvers (G-01, G-02). Launch both learner and faculty roles in a Blackboard staging course using fictional accounts (G-03).",
+        "state": "proposed"
+      },
+      {
+        "weeks": "Weeks 3–4",
+        "title": "Uncoached baseline",
+        "owners": "Faculty coordinator & technical lead",
+        "detail": "Lock four original answers and the seven-domain rubric version before coaching opens. Time a comparable manual review baseline.",
+        "state": "proposed"
+      },
+      {
+        "weeks": "Weeks 5–12",
+        "title": "Placement and calibration",
+        "owners": "Placement office, supervisors & faculty",
+        "detail": "Keep workplace hours and supervisor records in the existing system. Calibrate two role packs using 30 transcripts and three blinded assessors (G-05).",
+        "state": "proposed"
+      },
+      {
+        "weeks": "Weeks 13–14",
+        "title": "Debrief and moderation",
+        "owners": "Learners & faculty",
+        "detail": "Probe personal actions in updated documents. Moderate the evidence, record overrides and release the agreed local review (G-06).",
+        "state": "proposed"
+      },
+      {
+        "weeks": "Weeks 15–16",
+        "title": "Continuation decision",
+        "owners": "HCT sponsor & McGraw Hill leadership",
+        "detail": "Review completion, reviewer time, quality, actual costs and template reuse. Record a dated proceed, revise or stop decision (G-09).",
+        "state": "proposed"
+      }
+    ],
+    "continuationCriteria": [
+      {
+        "metric": "≥85% paired completion",
+        "detail": "Count unique enrolled learners completing both baseline and debrief; report withdrawals separately.",
+        "state": "proposed"
+      },
+      {
+        "metric": "≥85% faculty agreement",
+        "detail": "Use one rubric band for the pilot; the 30-transcript calibration uses half a band with zero poor responses rated proficient.",
+        "state": "proposed"
+      },
+      {
+        "metric": "≥30% less review time",
+        "detail": "Compare matched tasks (a 25-minute manual baseline implies a 17.5-minute target); validate the sample first.",
+        "state": "proposed"
+      },
+      {
+        "metric": "≥4 / 5 usefulness",
+        "detail": "Ask faculty and coordinators for ratings, response counts and one concrete example of an evidence-informed decision.",
+        "state": "proposed"
+      },
+      {
+        "metric": "≥99.5% availability",
+        "detail": "Log the measured interval and launches; reconcile sessions to retrievable transcripts with zero lost records.",
+        "state": "proposed"
+      },
+      {
+        "metric": "≥70% template reuse",
+        "detail": "Agree a denominator for template components and record configuration hours in a second programme.",
+        "state": "proposed"
+      }
+    ],
+    "timedRunSheet": [
+      {
+        "time": "0:00–0:35",
+        "name": "Give the audience a question",
+        "action": "Show Omar’s profile and set the interview language to English.",
+        "say": "If you were Omar’s faculty assessor, what would convince you he could check a partner’s claim? Let’s look at what he brought before his placement and what he could explain after it."
+      },
+      {
+        "time": "0:35–1:40",
+        "name": "Capture the starting point",
+        "action": "Open Omar’s job description and pre-placement résumé. Run one baseline question; in a scored trial, capture all four before releasing coaching.",
+        "say": "He’s a business co-op student in Toronto. He can compare transit fares in Excel and handle a room change at a welcome desk. I’ll let him answer before anybody helps him."
+      },
+      {
+        "time": "1:40–2:20",
+        "name": "Try a coaching follow-up",
+        "action": "After locking the baseline, open guided practice and ask for the source of the room change.",
+        "say": "Which part did you actually own? That question belongs in practice after the original answer is saved. We can come back to exactly what he said the first time."
+      },
+      {
+        "time": "2:20–3:45",
+        "name": "Work the post-placement question",
+        "action": "Open the post résumé and placement report. Before showing the answer, invite the room to choose which two percentages they would compare.",
+        "say": "Here’s the part I’d pause on. Toronto says 80%. Amman says 90%. Omar had Amman ahead until he checked who was in each group. What does the twenty count?"
+      },
+      {
+        "time": "3:45–4:40",
+        "name": "Press on the outcome",
+        "action": "Display the two comparable rows. Ask who sent the brief and whether anyone found a job because of it.",
+        "say": "Omar did the checking. His officer decided to send the brief. If he says the programme improved, I’d ask him what he saw before his term ended. That’s the difference I want the assessor to hear."
+      },
+      {
+        "time": "4:40–5:40",
+        "name": "Hand judgement to faculty",
+        "action": "Open the worked score and evidence. Try a lower band on digital literacy if the reconstructed sheet does not meet the faculty evidence threshold; add a reason.",
+        "say": "My worked example comes to 24 of 28. Three criteria have a four. If you need the learner’s own spreadsheet or a supervisor observation before giving a four, change the band and tell us why."
+      },
+      {
+        "time": "5:40–6:25",
+        "name": "Replay as a text conversation",
+        "action": "Switch to Marian’s Dubai logistics case. Read the English prompt or its draft Arabic version; allow quiet writing time before the reply.",
+        "say": "Suppose the call drops in Dubai. Marian can still check the reference, contact dispatch and explain the next update. The prompt and evidence standard stay the same."
+      },
+      {
+        "time": "6:25–7:00",
+        "name": "Ask for the next decision",
+        "action": "Open the Gate Board and confirm the owner for each acceptance test.",
+        "say": "Can we identify one funded cohort, a faculty rubric lead, three reviewers for calibration and an LMS lead for the rehearsal? Before students start, we need the approved rubric, data approval and a dated staging result."
+      }
+    ],
+    "decisionOutcomes": [
+      "Proceed with a faculty rehearsal",
+      "Request a scoped cohort proposal",
+      "Hold live enrolment",
+      "Defer expansion"
+    ]
+  },
+  "presenter": {
+    "opening": "The decision is already framed. Delivery is LMS-first. CONNECT is evaluated separately. Nine named gates are open and none is verified. This environment exists so a leader can inspect the evidence rather than accept a narrative.",
+    "talkingPoints": [
+      "Recorded demonstration is real. Independent validation is not available yet.",
+      "Demo outcomes cannot automatically pass these gates.",
+      "The commercial model is an assumption engine, not market research. Every term we do not have is shown as unresolved.",
+      "Future capabilities are styled differently so they cannot be mistaken for shipped product."
+    ],
+    "doNotSay": [
+      "Do not quote an improvement percentage, competency score or placement rate.",
+      "Do not claim an LTI, Blackboard or live Yuta integration is working.",
+      "Do not treat total enrolment as confirmed pilot participation.",
+      "Do not present investment or acquisition as an approved initiative."
+    ]
+  },
+  "rolePacks": [
+    {
+      "id": "omar",
+      "name": "Omar Haddad",
+      "arabicName": "عمر حداد",
+      "location": "Toronto, Canada",
+      "language": "English",
+      "role": "International Development Partnerships Co-op",
+      "organisation": "Cedar Quay Partnerships",
+      "term": "January–April 2026 · 16 weeks",
+      "background": "Business, international affairs and development economics at Harbour Vale College. Toronto and Amman training partners.",
+      "scenario": "A percentage changes when Omar checks who was counted.",
+      "sourceNote": "Authored Omar adaptation of the fictional Scott Fraser co-op kit. Figures describe the fictional teaching case.",
+      "documents": [
+        {
+          "id": "omar-01-role",
+          "title": "International Development Partnerships Co-op",
+          "label": "Job description",
+          "stage": "Pre",
+          "tag": "CEDAR QUAY PARTNERSHIPS  /  STUDENT PLACEMENTS",
+          "subtitle": "Toronto, Ontario  ·  Hybrid  ·  January to April 2026  ·  16 weeks",
+          "intro": "Our Toronto team works with training providers in Canada and Jordan on a youth employment programme. We are looking for a co-op student who can help programme staff answer a practical question before their next partner call. Where are learners getting stuck between training and interview practice?",
+          "sections": [
+            {
+              "heading": "What you’ll work on",
+              "items": [
+                {
+                  "type": "li",
+                  "text": "Compare the two partners’ monthly participation summaries in Excel. Check who is included in each count and ask the local coordinator when a definition is unclear."
+                },
+                {
+                  "type": "li",
+                  "text": "Write a one-page brief in plain English. Show the counts behind a percentage, identify anything the figures cannot tell us, and propose one question for the next call."
+                },
+                {
+                  "type": "li",
+                  "text": "Prepare the agenda with colleagues in Toronto and Amman. Send a short recap naming who agreed to do what and by when."
+                },
+                {
+                  "type": "li",
+                  "text": "Bring missing information and sensitive requests to the programme officer. Use aggregate figures in shared documents."
+                }
+              ]
+            },
+            {
+              "heading": "What you bring",
+              "items": [
+                {
+                  "type": "p",
+                  "text": "Current co-op studies in business, economics, international affairs, international development or a related field. You should be comfortable using basic Excel formulas, writing clear English and following up with someone whose schedule differs from yours. Class projects, campus jobs and volunteer experience all count."
+                }
+              ]
+            },
+            {
+              "heading": "Your supervisor and first assignment",
+              "items": [
+                {
+                  "type": "p",
+                  "text": "You’ll report to the programme officer. Your first assignment is to prepare a comparison for the monthly partner meeting. The officer reviews external communications and makes programme or funding recommendations."
+                }
+              ]
+            }
+          ],
+          "mirrorFile": "omar-01-role.pdf"
+        },
+        {
+          "id": "omar-02-pre-resume",
+          "title": "Omar Haddad",
+          "label": "Pre-placement résumé",
+          "stage": "Pre",
+          "tag": "RÉSUMÉ  /  DECEMBER 2025",
+          "subtitle": "Toronto, Ontario  ·  Business and international affairs co-op student",
+          "intro": "I like figuring out why two people reading the same spreadsheet come away with different answers. I’m interested in how training programmes know whether students can use what they learned.",
+          "sections": [
+            {
+              "heading": "Education",
+              "items": [
+                {
+                  "type": "p",
+                  "text": "Harbour Vale College | Bachelor of Business Administration, co-op"
+                },
+                {
+                  "type": "p",
+                  "text": "Expected graduation, 2027. Focus in international affairs and development economics. Coursework includes applied microeconomics, programme evaluation and international business."
+                }
+              ]
+            },
+            {
+              "heading": "Campus experience",
+              "items": [
+                {
+                  "type": "p",
+                  "text": "Harbour Vale College | Student services assistant · September to December 2025 · Part time"
+                },
+                {
+                  "type": "li",
+                  "text": "Staffed the welcome desk during orientation. When two sessions moved rooms, checked the changes with the events lead, updated the desk list and walked waiting students to the right room."
+                },
+                {
+                  "type": "li",
+                  "text": "Wrote a shift note for the next assistant showing the room changes and the one timetable question still waiting for an answer."
+                }
+              ]
+            },
+            {
+              "heading": "Course project",
+              "items": [
+                {
+                  "type": "p",
+                  "text": "Applied economics | Getting to evening classes"
+                },
+                {
+                  "type": "p",
+                  "text": "Compared the cost of a monthly transit pass with single fares for three sample student schedules. Built the fare table in Excel and explained to classmates why the best choice changed with the number of trips."
+                }
+              ]
+            },
+            {
+              "heading": "Skills",
+              "items": [
+                {
+                  "type": "p",
+                  "text": "Excel formulas, filters and pivot tables · Short briefing notes · Meeting follow-up · Fluent English"
+                }
+              ]
+            }
+          ],
+          "mirrorFile": "omar-02-pre-resume.pdf"
+        },
+        {
+          "id": "omar-03-post-resume",
+          "title": "Omar Haddad",
+          "label": "Post-placement résumé",
+          "stage": "Post",
+          "tag": "RÉSUMÉ  /  APRIL 2026",
+          "subtitle": "Toronto, Ontario  ·  Business and international affairs co-op student",
+          "intro": "Business co-op student with a term of experience preparing partner briefs for a youth employment programme. I work with aggregate counts, question unclear definitions and write meeting notes that people can act on.",
+          "sections": [
+            {
+              "heading": "Education",
+              "items": [
+                {
+                  "type": "p",
+                  "text": "Harbour Vale College | Bachelor of Business Administration, co-op"
+                },
+                {
+                  "type": "p",
+                  "text": "Expected graduation, 2027. Focus in international affairs and development economics. Coursework includes applied microeconomics, programme evaluation and international business."
+                }
+              ]
+            },
+            {
+              "heading": "Co-op experience",
+              "items": [
+                {
+                  "type": "p",
+                  "text": "Cedar Quay Partnerships | International Development Partnerships Co-op · Toronto, Ontario · January to April 2026"
+                },
+                {
+                  "type": "li",
+                  "text": "Asked a partner coordinator to confirm an ambiguous participant count. Rebuilt the interview-practice comparison using everyone who started at each site."
+                },
+                {
+                  "type": "li",
+                  "text": "Revised the one-page meeting brief and added the source, date and denominator to the workbook. The programme officer circulated the revised version."
+                }
+              ]
+            },
+            {
+              "heading": "Campus experience & coursework",
+              "items": [
+                {
+                  "type": "p",
+                  "text": "Harbour Vale College | Student services assistant (Sep–Dec 2025) & Applied economics transit-fare Excel model."
+                }
+              ]
+            },
+            {
+              "heading": "Skills",
+              "items": [
+                {
+                  "type": "p",
+                  "text": "Excel formulas, filters and pivot tables · Short briefing notes · Meeting follow-up · Fluent English"
+                }
+              ]
+            }
+          ],
+          "mirrorFile": "omar-03-post-resume.pdf"
+        },
+        {
+          "id": "omar-04-placement-report",
+          "title": "Two sites, two ways of counting",
+          "label": "Placement report",
+          "stage": "Post",
+          "tag": "OMAR HADDAD  /  END OF PLACEMENT",
+          "subtitle": "Cedar Quay Partnerships  ·  International Development Partnerships Co-op  ·  April 2026",
+          "intro": "The programme officer wanted a one-page brief for a call with our training partners in Toronto and Amman. Both sites ran practice interviews. My job was to compare participation and suggest what to ask next.",
+          "sections": [
+            {
+              "heading": "Where my first draft went wrong",
+              "items": [
+                {
+                  "type": "p",
+                  "text": "Toronto reported that 24 of its 30 starters completed a practice interview, or 80%. Amman’s summary showed 18 of 20, or 90%. My first draft said Amman had higher participation. When I checked the headings, I saw that the 20 referred to course finishers. Toronto had counted everyone who started."
+                }
+              ]
+            },
+            {
+              "heading": "What I did and what my supervisor did",
+              "items": [
+                {
+                  "type": "p",
+                  "text": "I took the ranking out of the draft. I asked the Amman coordinator one question by email. How many people had started that same cohort? The reply confirmed 25 starters and that the same 18 had completed a practice interview. I updated the workbook to show 18 of 25, or 72%, alongside Toronto’s 24 of 30, or 80%."
+                },
+                {
+                  "type": "p",
+                  "text": "I added the source, date and group counted beside each figure. I sent the revised brief to the programme officer. She decided to circulate it and used it on the partner call. The coordinators agreed to include both starters and finishers in their next return."
+                }
+              ]
+            },
+            {
+              "heading": "What I can stand behind",
+              "items": [
+                {
+                  "type": "p",
+                  "text": "I saw the revised brief go out and recorded the agreement in the call notes. My placement ended before the next return. I cannot say whether the partners adopted the change, why participation differed, or whether anyone found a job. Next time I’d check the group behind each percentage before writing the first sentence."
+                }
+              ]
+            }
+          ],
+          "mirrorFile": "omar-04-placement-report.pdf"
+        }
+      ]
+    },
+    {
+      "id": "marian",
+      "name": "Marian Mansour",
+      "arabicName": "ماريان منصور",
+      "location": "Dubai, United Arab Emirates",
+      "language": "English or Arabic text rehearsal",
+      "role": "Logistics Operations Co-op",
+      "organisation": "Creek Quay Logistics",
+      "term": "16-week supervised placement",
+      "background": "Business student with classroom spreadsheet and service experience. Arabic and English practice dialogue.",
+      "scenario": "A warehouse and shipment tracker disagree while a customer waits for a reliable update.",
+      "sourceNote": "New fictional learner and employer adapted for this rehearsal. In the earlier recorded concept, Mariam is the avatar guide and Ahmed is the logistics learner.",
+      "documents": [
+        {
+          "id": "marian-01-role",
+          "title": "Logistics Operations Co-op",
+          "label": "Job description",
+          "stage": "Pre",
+          "tag": "CREEK QUAY LOGISTICS  /  STUDENT PLACEMENTS",
+          "subtitle": "Dubai, United Arab Emirates  ·  Dispatch support desk  ·  16-week placement",
+          "intro": "The dispatch team needs an apprentice who can explain shipment exceptions clearly when two records disagree. The co-op reports to the shift supervisor. Customer messages use an approved template and an update time the team can keep.",
+          "sections": [
+            {
+              "heading": "What you’ll work on",
+              "items": [
+                {
+                  "type": "li",
+                  "text": "Check the shipment reference, scan time and latest dispatch entry before reporting a delivery status. Record the source of each check."
+                },
+                {
+                  "type": "li",
+                  "text": "Contact the warehouse or dispatch coordinator when two records disagree. Escalate delivery risk to the duty lead when the shift supervisor is unavailable."
+                },
+                {
+                  "type": "li",
+                  "text": "Log the next update time and who owns the call-back. Use only details required for the handoff."
+                },
+                {
+                  "type": "li",
+                  "text": "Help test a checklist for incomplete handoff records under supervision. Report the sample size and the limits of the comparison."
+                }
+              ]
+            },
+            {
+              "heading": "What you bring",
+              "items": [
+                {
+                  "type": "p",
+                  "text": "Current business or logistics studies, familiarity with a spreadsheet and experience working with a team. Campus projects count. Clear service messages and sound judgement matter more than speaking speed."
+                }
+              ]
+            },
+            {
+              "heading": "What the supervisor owns",
+              "items": [
+                {
+                  "type": "p",
+                  "text": "The shift supervisor or designated lead approves exceptions and changes to delivery commitments. The apprentice can verify records and promise to provide an update at an agreed time. A confirmed delivery estimate comes from dispatch."
+                }
+              ]
+            }
+          ],
+          "mirrorFile": "marian-01-role.pdf"
+        },
+        {
+          "id": "marian-02-pre-resume",
+          "title": "Marian Mansour",
+          "label": "Pre-placement résumé",
+          "stage": "Pre",
+          "tag": "RÉSUMÉ  /  BEFORE PLACEMENT",
+          "subtitle": "Dubai, United Arab Emirates  ·  Business student pursuing a logistics co-op",
+          "intro": "I like tracing where a piece of information came from. In class I usually have time to check it twice. On placement I want to get better at explaining what I know when a customer needs an answer right away.",
+          "sections": [
+            {
+              "heading": "Education",
+              "items": [
+                {
+                  "type": "p",
+                  "text": "Harbour Trade College | Business diploma, logistics concentration"
+                },
+                {
+                  "type": "p",
+                  "text": "Relevant studies include service operations, Excel and introductory supply-chain management."
+                }
+              ]
+            },
+            {
+              "heading": "Campus experience",
+              "items": [
+                {
+                  "type": "p",
+                  "text": "Student enterprise fair | Volunteer handoff desk"
+                },
+                {
+                  "type": "li",
+                  "text": "Worked with a teammate to set up the desk before the fair and kept a list of requests for the next shift."
+                },
+                {
+                  "type": "li",
+                  "text": "Checked an unclear stall number with the event coordinator before directing a visitor. Asked a teammate to cover the desk while I walked the visitor over."
+                }
+              ]
+            },
+            {
+              "heading": "Course project",
+              "items": [
+                {
+                  "type": "p",
+                  "text": "Delivery tracker exercise"
+                },
+                {
+                  "type": "p",
+                  "text": "Entered shipment references and scan times in a shared spreadsheet. Used filters to find entries with a blank status. I have practised this with classroom data."
+                }
+              ]
+            },
+            {
+              "heading": "Languages and skills",
+              "items": [
+                {
+                  "type": "p",
+                  "text": "Arabic and English · Spreadsheet filters · Shift notes · Customer updates"
+                },
+                {
+                  "type": "p",
+                  "text": "I can answer a work question by typing when calls break up or when I need a moment to check the wording."
+                }
+              ]
+            }
+          ],
+          "mirrorFile": "marian-02-pre-resume.pdf"
+        },
+        {
+          "id": "marian-03-post-resume",
+          "title": "Marian Mansour",
+          "label": "Post-placement résumé",
+          "stage": "Post",
+          "tag": "RÉSUMÉ  /  AFTER PLACEMENT",
+          "subtitle": "Dubai, United Arab Emirates  ·  Business student with dispatch support experience",
+          "intro": "I completed a supervised logistics placement. I check conflicting records against a reference and timestamp, explain what is still open, and agree on a reliable time to follow up.",
+          "sections": [
+            {
+              "heading": "Education",
+              "items": [
+                {
+                  "type": "p",
+                  "text": "Harbour Trade College | Business diploma, logistics concentration"
+                },
+                {
+                  "type": "p",
+                  "text": "Relevant studies include service operations, Excel and introductory supply-chain management."
+                }
+              ]
+            },
+            {
+              "heading": "Co-op experience",
+              "items": [
+                {
+                  "type": "p",
+                  "text": "Creek Quay Logistics | Logistics Operations Co-op · 16 weeks"
+                },
+                {
+                  "type": "li",
+                  "text": "Checked a warehouse entry against the shipment tracker and asked dispatch to confirm the latest scan. Recorded the agreed update time while the delivery estimate was open."
+                },
+                {
+                  "type": "li",
+                  "text": "Referred an unconfirmed delivery risk to the duty lead and wrote the handoff so the next shift could see the outstanding question."
+                },
+                {
+                  "type": "li",
+                  "text": "Helped test a handoff checklist with my supervisor. Counted incomplete records in two samples of 50 and prepared a short comparison for the team."
+                }
+              ]
+            },
+            {
+              "heading": "Campus experience",
+              "items": [
+                {
+                  "type": "p",
+                  "text": "Student enterprise fair | Volunteer handoff desk — checked stall numbers with coordinator and maintained shift request lists."
+                }
+              ]
+            },
+            {
+              "heading": "Languages and skills",
+              "items": [
+                {
+                  "type": "p",
+                  "text": "Arabic and English · Spreadsheet filters · Source and timestamp checks · Customer follow-up"
+                }
+              ]
+            }
+          ],
+          "mirrorFile": "marian-03-post-resume.pdf"
+        },
+        {
+          "id": "marian-04-placement-report",
+          "title": "When the tracker and warehouse disagree",
+          "label": "Placement report",
+          "stage": "Post",
+          "tag": "MARIAN MANSOUR  /  END OF PLACEMENT",
+          "subtitle": "Creek Quay Logistics  ·  Logistics Operations Co-op  ·  Dubai, UAE",
+          "intro": "A customer expected a delivery that day. The warehouse record and shipment tracker disagreed, and the shift supervisor was unavailable. My job was to give the customer an accurate update and leave an actionable handoff.",
+          "sections": [
+            {
+              "heading": "My response",
+              "items": [
+                {
+                  "type": "p",
+                  "text": "I matched the shipment reference and checked the timestamps. I asked dispatch to confirm the latest scan. I told the customer we were checking the discrepancy and agreed on a time for the next update. I escalated the delivery risk to the duty lead and entered the reference, owner and update time for the next shift."
+                },
+                {
+                  "type": "p",
+                  "text": "I saw the exception and the handoff recorded. I did not see final delivery. The duty lead held authority to change a customer commitment."
+                }
+              ]
+            },
+            {
+              "heading": "The supervised checklist trial",
+              "items": [
+                {
+                  "type": "p",
+                  "text": "I helped trial a handoff checklist and counted records that were missing a required field. In the first sample, 10 of 50 were incomplete. In the second, 4 of 50 were incomplete. In these samples the rates were 20% and 8%, a twelve-percentage-point difference."
+                },
+                {
+                  "type": "p",
+                  "text": "The supervisor authorized the trial. The samples came from different sets of work. I did not control the case mix or measure delivery times. I can describe the records we reviewed. A claim about on-time delivery would need shipment outcomes and a comparable sample."
+                }
+              ]
+            },
+            {
+              "heading": "Next time",
+              "items": [
+                {
+                  "type": "p",
+                  "text": "I would record the sampling rule and the exception type before the next trial. I would ask the duty lead to check a sample of my handoffs and flag cases with no owner or update time."
+                }
+              ]
+            }
+          ],
+          "mirrorFile": "marian-04-placement-report.pdf"
+        }
+      ],
+      "arabicPractice": {
+        "englishPrompt": "Which record do you check first, and when will you update the customer?",
+        "prompt": "أي سجل تتحققين منه أولًا، ومتى ستعطين العميل تحديثًا؟",
+        "englishReply": "I’ll match the shipment reference and timestamp, then check the latest entry with dispatch. I’ll give the customer a time for the next update.",
+        "reply": "سأطابق رقم الشحنة والطابع الزمني، ثم أتحقق من آخر تحديث مع فريق الإرسال. سأحدد للعميل موعد التحديث التالي.",
+        "status": "Draft Modern Standard Arabic rehearsal. A bilingual faculty review and live RTL, typing, caption and scoring tests are pending (Gate G-08)."
+      }
+    }
+  ],
+  "studio": {
+    "rubricLabel": "HCT proposed seven-domain framework · faculty rehearsal",
+    "stages": [
+      "baseline",
+      "placement",
+      "debrief",
+      "review"
+    ],
+    "stageLabels": {
+      "baseline": {
+        "en": "Baseline",
+        "ar": "التقييم القبلي"
+      },
+      "placement": {
+        "en": "Placement",
+        "ar": "التدريب الميداني"
+      },
+      "debrief": {
+        "en": "Debrief",
+        "ar": "المراجعة البعدية"
+      },
+      "review": {
+        "en": "Faculty review",
+        "ar": "مراجعة المُقيّم"
+      }
+    },
+    "tasks": [
+      {
+        "id": "measure",
+        "name": {
+          "en": "Read the numbers",
+          "ar": "تفسير الأرقام"
+        }
+      },
+      {
+        "id": "clarify",
+        "name": {
+          "en": "Clarify with a partner",
+          "ar": "الاستيضاح من الشريك"
+        }
+      },
+      {
+        "id": "own",
+        "name": {
+          "en": "Identify your decision",
+          "ar": "تحديد مسؤولية القرار"
+        }
+      },
+      {
+        "id": "limit",
+        "name": {
+          "en": "Identify the evidence limit",
+          "ar": "تحديد حدود الأدلة"
+        }
+      }
+    ],
+    "domains": [
+      {
+        "id": "communication",
+        "name": {
+          "en": "Professional Communication & Collaboration",
+          "ar": "التواصل والتعاون المهني"
+        },
+        "criterion": {
+          "en": "Written Communication",
+          "ar": "التواصل الكتابي"
+        }
+      },
+      {
+        "id": "thinking",
+        "name": {
+          "en": "Critical Thinking & Problem-Solving",
+          "ar": "التفكير النقدي وحل المشكلات"
+        },
+        "criterion": {
+          "en": "Analysis & Evaluation",
+          "ar": "التحليل والتقييم"
+        }
+      },
+      {
+        "id": "technology",
+        "name": {
+          "en": "Technology & Digital Literacy",
+          "ar": "التكنولوجيا والثقافة الرقمية"
+        },
+        "criterion": {
+          "en": "Data Management & Information Literacy",
+          "ar": "إدارة البيانات والثقافة المعلوماتية"
+        }
+      },
+      {
+        "id": "teamwork",
+        "name": {
+          "en": "Teamwork & Collaboration",
+          "ar": "العمل الجماعي والتعاون"
+        },
+        "criterion": {
+          "en": "Team Collaboration & Contribution",
+          "ar": "التعاون والمساهمة ضمن الفريق"
+        }
+      },
+      {
+        "id": "leadership",
+        "name": {
+          "en": "Leadership",
+          "ar": "القيادة"
+        },
+        "criterion": {
+          "en": "Decision-Making & Accountability",
+          "ar": "اتخاذ القرار والمساءلة"
+        }
+      },
+      {
+        "id": "professionalism",
+        "name": {
+          "en": "Professionalism",
+          "ar": "المهنية"
+        },
+        "criterion": {
+          "en": "Reliability & Accountability",
+          "ar": "الموثوقية والمساءلة"
+        }
+      },
+      {
+        "id": "development",
+        "name": {
+          "en": "Career Development & Self-Awareness",
+          "ar": "التطور المهني والوعي بالذات"
+        },
+        "criterion": {
+          "en": "Continuous Learning & Growth Mindset",
+          "ar": "التعلم المستمر وعقلية النمو"
+        }
+      }
+    ],
+    "rubricAnchors": [
+      {
+        "en": "Not Evident",
+        "ar": "لم يظهر"
+      },
+      {
+        "en": "Needs Improvement",
+        "ar": "يحتاج إلى تحسين"
+      },
+      {
+        "en": "Progressing",
+        "ar": "في طور التقدم"
+      },
+      {
+        "en": "Competent",
+        "ar": "متمكن"
+      },
+      {
+        "en": "Proficient",
+        "ar": "متقن"
+      }
+    ],
+    "personas": {
+      "omar": {
+        "id": "omar",
+        "name": {
+          "en": "Omar Haddad",
+          "ar": "عمر حداد"
+        },
+        "role": {
+          "en": "International Development Partnerships Co-op · Toronto",
+          "ar": "تدريب تعاوني في شراكات التنمية الدولية · تورونتو"
+        },
+        "context": {
+          "en": "At Cedar Quay Partnerships, Omar prepares a short comparison for the programme officer. His file follows training partners in Toronto and Amman.",
+          "ar": "يُعدّ عمر في مؤسسة سيدار كواي للشراكات مقارنة موجزة لمسؤول البرنامج. يتناول ملفه شريكين تدريبيين في تورونتو وعمّان."
+        },
+        "evidence": [
+          {
+            "id": "counts",
+            "title": {
+              "en": "O4 · Aggregate source comparison",
+              "ar": "O4 · المقارنة المجمعة"
+            },
+            "text": {
+              "en": "A worked reconstruction preserves three rows: Toronto, 24 interviews / 30 starters (80%); first Amman return, 18 interviews / 20 finishers (90%); corrected Amman comparison, 18 interviews / 25 starters (72%).",
+              "ar": "تحتفظ إعادة البناء التدريبية بثلاثة صفوف: تورونتو، 24 مقابلة من 30 ممن بدؤوا (80٪)؛ عمّان في أول تقرير، 18 مقابلة من 20 ممن أنهوا (90٪)؛ وعمّان بعد التصحيح، 18 مقابلة من 25 ممن بدؤوا (72٪)."
+            },
+            "limit": {
+              "en": "Reconstructed from the fictional learner account. It permits recalculation. Independent partner registers are absent.",
+              "ar": "أعيد بناء الجدول من رواية المتعلم الافتراضية. يمكن إعادة الحساب. ولا تتوفر سجلات مستقلة للشريكين."
+            }
+          },
+          {
+            "id": "handoff",
+            "title": {
+              "en": "O3 · One-page partner brief",
+              "ar": "O3 · مذكرة الشريك من صفحة واحدة"
+            },
+            "text": {
+              "en": "The reconstructed brief gives both counts, removes the ranking and proposes using starter and finisher counts in the next return. The programme officer decides on circulation.",
+              "ar": "تبيّن المذكرة المعاد بناؤها العددين وتحذف الترتيب وتقترح ذكر من بدؤوا ومن أنهوا في التقرير التالي. ويعود قرار التعميم إلى مسؤولة البرنامج."
+            },
+            "limit": {
+              "en": "An authored reconstruction of O2, rather than independent confirmation of the learner’s account.",
+              "ar": "مادة تدريبية أعيد بناؤها من O2؛ لا تشكل تحققاً مستقلاً من رواية المتعلم."
+            }
+          },
+          {
+            "id": "next",
+            "title": {
+              "en": "O2 · End-of-placement report",
+              "ar": "O2 · تقرير نهاية التدريب"
+            },
+            "text": {
+              "en": "Omar reports that the partners agreed to record both starters and finishers. His term ended before the next return. He did not observe job outcomes.",
+              "ar": "ذكر عمر أن الشريكين اتفقا على تسجيل من بدؤوا ومن أنهوا. وانتهت فترة تدريبه قبل التقرير التالي. لم يلاحظ نتائج التوظيف."
+            },
+            "limit": {
+              "en": "Fictional learner recollection. A dated next return or independent workplace observation is missing.",
+              "ar": "رواية افتراضية للمتعلم. لا يتوفر تقرير لاحق مؤرّخ أو ملاحظة مستقلة من مكان العمل."
+            }
+          },
+          {
+            "id": "resume",
+            "title": {
+              "en": "O1 · Post-placement résumé",
+              "ar": "O1 · السيرة الذاتية بعد التدريب"
+            },
+            "text": {
+              "en": "Omar describes checking the participant definition, updating the workbook and revising a brief for the programme officer.",
+              "ar": "يصف عمر التحقق من تعريف المشاركين وتحديث جدول البيانات وتعديل مذكرة لمسؤولة البرنامج."
+            },
+            "limit": {
+              "en": "Fictional learner-authored summary. Read the longer O2 account for attribution and limits.",
+              "ar": "ملخص افتراضي كتبه المتعلم. يوضّح تقرير O2 المسؤوليات وحدود الأدلة بمزيد من التفصيل."
+            }
+          }
+        ],
+        "tasks": {
+          "measure": {
+            "pre": {
+              "en": "In your transit project, what changed your recommendation?",
+              "ar": "في مشروع أجور النقل، ماذا غيّر توصيتك؟"
+            },
+            "post": {
+              "en": "What did the 20 represent, and why did you replace it with 25?",
+              "ar": "ماذا مثّل العدد 20؟ ولماذا استبدلته بالعدد 25؟"
+            },
+            "hint": {
+              "en": "Take two fractions and name what each denominator counts. Recalculate only after the populations match.",
+              "ar": "اختر كسرين وحدّد ما يمثله مقام كل منهما. أعد الحساب بعد التأكد من تشابه المجموعتين."
+            },
+            "preSample": {
+              "en": "It came down to trips. A pass made sense for the student who travelled often. With fewer trips, single fares could cost less. I showed all three schedules in Excel.",
+              "ar": "اعتمد الأمر على عدد الرحلات. فالاشتراك مناسب لمن يتنقل كثيراً، وقد تكون الأجرة الفردية أقل كلفة لمن يتنقل أقل. عرضت الجداول الثلاثة في إكسل."
+            },
+            "postSample": {
+              "en": "The 20 were finishers. Toronto had counted starters. The Amman coordinator confirmed 25 starters and the same 18 interviews. That gave me 18 out of 25, or 72%, alongside Toronto’s 24 out of 30, or 80%.",
+              "ar": "كان العدد 20 لمن أنهوا التدريب، في حين استخدمت تورونتو عدد من بدؤوا. أكّد منسق عمّان أن 25 بدؤوا وأن عدد المقابلات ظل 18، فأصبح المعدل 18 من 25، أي 72٪، مقابل 24 من 30، أي 80٪ في تورونتو."
+            },
+            "ref": "counts",
+            "probeSample": {
+              "en": "The reconstructed O4 exhibit gives the three fractions. It is possible to recompute them; the original partner source would independently verify the starting counts.",
+              "ar": "يورد المستند التدريبي O4 الكسور الثلاثة ويمكن إعادة حسابها. أما التحقق المستقل من أعداد من بدؤوا فيتطلب سجل الشريك الأصلي."
+            },
+            "probe": {
+              "en": "Which two counts let someone reproduce the result?",
+              "ar": "ما العددان اللذان يتيحان إعادة حساب النتيجة؟"
+            }
+          },
+          "clarify": {
+            "pre": {
+              "en": "At orientation, who could confirm the room changes, and what did you do next?",
+              "ar": "من كانت لديه صلاحية تأكيد تغيير القاعات أثناء التهيئة؟ وماذا فعلت بعد ذلك؟"
+            },
+            "post": {
+              "en": "What did you ask the Amman coordinator, and what came back?",
+              "ar": "ماذا سألت منسق عمّان وما إجابته؟"
+            },
+            "hint": {
+              "en": "Ask one neutral question naming the numerator, denominator and time window. Record who supplied each clarification.",
+              "ar": "اطرح سؤالاً محايداً يحدّد البسط والمقام والفترة الزمنية. وسجّل مصدر كل توضيح."
+            },
+            "preSample": {
+              "en": "I checked with the events lead, updated our desk list, and walked the waiting students to the right room. There was still one timetable question. I left it in the shift note.",
+              "ar": "تحققت من مسؤول الفعاليات وحدّثت قائمة الاستقبال ورافقت الطلبة إلى القاعة الصحيحة. بقي سؤال عن الجدول وسجّلته في مذكرة المناوبة."
+            },
+            "postSample": {
+              "en": "I asked how many people had started that same cohort. They confirmed 25. That let me keep the numerator at 18 and use the same basis as Toronto.",
+              "ar": "سألت كم شخصاً بدأ التدريب في الدفعة نفسها. أكّد المنسق أنهم 25. أبقيت عدد المقابلات عند 18 واستخدمت أساس المقارنة نفسه الذي استُخدم في تورونتو."
+            },
+            "ref": "counts",
+            "probeSample": {
+              "en": "I can point to the clarification in my report. I would ask the coordinator to verify it against their register.",
+              "ar": "أستطيع الإشارة إلى التوضيح الوارد في تقريري. وللتحقق منه سأطلب من المنسق مطابقته مع سجله."
+            },
+            "probe": {
+              "en": "How would you phrase the clarification to someone reading it after their shift?",
+              "ar": "كيف تصوغ التوضيح لشخص يطّلع عليه بعد نهاية مناوبته؟"
+            }
+          },
+          "own": {
+            "pre": {
+              "en": "Which part of the orientation handoff was yours?",
+              "ar": "أي جزء من تسليم المهمة في التهيئة كان من مسؤوليتك؟"
+            },
+            "post": {
+              "en": "What did you change yourself, and who decided to send the brief?",
+              "ar": "ماذا غيّرت بنفسك؟ ومن قرر إرسال المذكرة؟"
+            },
+            "hint": {
+              "en": "Describe your action in the first person. Then name the job title responsible for approval.",
+              "ar": "صف الإجراء الذي اتخذته بصيغة المتكلم، ثم اذكر المسمى الوظيفي لصاحب صلاحية الاعتماد."
+            },
+            "preSample": {
+              "en": "Updating the list and writing the note were mine. The events lead confirmed the changes. I couldn’t move a session myself.",
+              "ar": "تحديث القائمة وكتابة المذكرة من مسؤوليتي. أما مسؤول الفعاليات فأكّد التغييرات، ولم يكن باستطاعتي نقل جلسة بنفسي."
+            },
+            "postSample": {
+              "en": "I removed the ranking, corrected the sheet and named the group behind each count. I sent the revised brief to the programme officer. She decided to circulate it.",
+              "ar": "أزلت الترتيب وصححت الجدول وحددت المجموعة المرتبطة بكل عدد. أرسلت المذكرة المعدلة إلى مسؤولة البرنامج، وهي من قررت تعميمها."
+            },
+            "ref": "handoff",
+            "probeSample": {
+              "en": "The record attributes circulation to the officer. I can take credit for the correction and recommendation; a supervisor could corroborate the handoff.",
+              "ar": "ينسب السجل قرار التعميم إلى المسؤول. دوري هو التصحيح والتوصية، ويمكن للمشرف تأكيد تسليم المهمة."
+            },
+            "probe": {
+              "en": "Which piece could a colleague independently check?",
+              "ar": "أي جزء يمكن أن يتحقق منه زميل بصورة مستقلة؟"
+            }
+          },
+          "limit": {
+            "pre": {
+              "en": "What couldn’t the fare table tell you about a real student’s choice?",
+              "ar": "ما الذي لم تستطع معرفته من جدول الأجور عن اختيار طالب حقيقي؟"
+            },
+            "post": {
+              "en": "Did the revised brief lead to more people finding jobs?",
+              "ar": "هل أدّت المذكرة المعدلة إلى حصول المزيد من الناس على وظائف؟"
+            },
+            "hint": {
+              "en": "Separate an observed decision, an agreed next step and a longer-term outcome. For the last one, specify the missing record.",
+              "ar": "ميّز بين القرار الملاحظ والخطوة المتفق عليها والنتيجة البعيدة. حدّد السجل الناقص لإثبات النتيجة الأخيرة."
+            },
+            "preSample": {
+              "en": "It priced three schedules. It couldn’t tell me why someone chose a route or whether that schedule matched their family or work commitments.",
+              "ar": "احتسب الجدول تكلفة ثلاثة مواعيد تنقل. لم يبيّن سبب اختيار شخص لمسار أو مدى ملاءمته لالتزاماته الأسرية أو المهنية."
+            },
+            "postSample": {
+              "en": "I saw the brief go out and heard both partners agree to include starters and finishers next time. My term ended before the next return. I can’t establish adoption or job outcomes from this.",
+              "ar": "شهدت تعميم المذكرة وسمعت الشريكين يتفقان على تسجيل أعداد من بدؤوا ومن أنهوا التدريب في المرة التالية. انتهت فترة تدريبي قبل التقرير التالي، ولذلك لا يمكنني إثبات التطبيق اللاحق أو نتائج التوظيف."
+            },
+            "ref": "next",
+            "probeSample": {
+              "en": "A dated return from the next cycle would verify adoption; follow-up employment records would be necessary for a jobs claim.",
+              "ar": "يمكن التحقق من تطبيق التغيير عبر تقرير مؤرّخ للدورة التالية. أما ادعاء تحسن التوظيف فيتطلب سجلات متابعة للتوظيف."
+            },
+            "probe": {
+              "en": "What follow-up record would answer the question?",
+              "ar": "ما سجل المتابعة الذي يساعد على الإجابة؟"
+            }
+          }
+        },
+        "ratings": [
+          {
+            "value": 4,
+            "ref": "work:handoff",
+            "why": {
+              "en": "The brief gives a busy programme officer both counts, explains the correction in plain English, and ends with one decision the partners can act on.",
+              "ar": "تقدم المذكرة العددين وتشرح التصحيح بوضوح وتختم بقرار يمكن للشريكين العمل به."
+            },
+            "gap": {
+              "en": "Oral presentation and networking need separate evidence.",
+              "ar": "يتطلب العرض الشفوي وبناء العلاقات أدلة منفصلة."
+            }
+          },
+          {
+            "value": 4,
+            "ref": "post:measure",
+            "why": {
+              "en": "Omar catches a change in denominator across sources, verifies the replacement count, recalculates both rates and identifies claims the comparison cannot support.",
+              "ar": "لاحظ عمر تغير المقام وتحقق من العدد البديل وأعاد حساب النسب وحدد ما لا يمكن المقارنة أن تثبته."
+            },
+            "gap": {
+              "en": "One exercise cannot establish consistency across placements.",
+              "ar": "لا يثبت تمرين واحد ثبات الأداء في مواقف أخرى."
+            }
+          },
+          {
+            "value": 4,
+            "ref": "work:counts",
+            "why": {
+              "en": "The worked sheet retains the original finishers row and a labelled starter comparison with numerator, denominator, source and period. Only aggregate counts appear in the shared brief.",
+              "ar": "يحتفظ جدول العمل بالسجل الأصلي ومقارنة موثقة لمن بدؤوا مع البسط والمقام والمصدر والفترة. لا تتضمن المذكرة المشتركة سوى أعداد مجمعة."
+            },
+            "gap": {
+              "en": "A fresh file or observed task would test independent digital performance.",
+              "ar": "يمكن اختبار الاستقلالية بملف جديد أو مهمة ملاحظة."
+            }
+          },
+          {
+            "value": 3,
+            "ref": "work:resume",
+            "why": {
+              "en": "Omar contacts the coordinator, uses the reply and contributes a revised brief to a shared meeting. The officer and partners retain their own decisions.",
+              "ar": "تواصل عمر مع المنسق واستخدم الرد وأضاف المذكرة المعدلة إلى اجتماع مشترك. وظلت قرارات المسؤول والشركاء ضمن صلاحياتهم."
+            },
+            "gap": {
+              "en": "The record supplies little evidence of sustained consensus-building or facilitation.",
+              "ar": "أدلة بناء التوافق المستمر أو تيسير العمل محدودة."
+            }
+          },
+          {
+            "value": 3,
+            "ref": "post:own",
+            "why": {
+              "en": "Omar removes the ranking, owns his draft error and explains his reasons to the officer. He respects the officer’s release authority.",
+              "ar": "أزال عمر الترتيب وتحمّل مسؤولية الخطأ وشرح أسبابه للمسؤولة واحترم صلاحيتها في التعميم."
+            },
+            "gap": {
+              "en": "A second decision under pressure or a corroborating observer could strengthen this judgement.",
+              "ar": "قد يقوّي التقييم قرار ثانٍ تحت الضغط أو ملاحظة مستقلة."
+            }
+          },
+          {
+            "value": 3,
+            "ref": "work:next",
+            "why": {
+              "en": "Omar corrects the brief, tells the officer what changed, and limits his impact claim to what he saw by the end of his term.",
+              "ar": "صحّح عمر المذكرة وأبلغ المسؤولة بالتغيير وحصر ادعاء الأثر في ما لاحظه قبل انتهاء تدريبه."
+            },
+            "gap": {
+              "en": "The pack covers a single work episode. A supervisor could check the consistency of follow-through.",
+              "ar": "يتناول الملف واقعة واحدة؛ يمكن للمشرف التحقق من استمرارية المتابعة."
+            }
+          },
+          {
+            "value": 3,
+            "ref": "post:limit",
+            "why": {
+              "en": "Omar names his first error and changes his next briefing practice to check the population before drafting a conclusion.",
+              "ar": "سمّى عمر خطأه الأول وعدّل طريقة إعداد المذكرة اللاحقة ليبدأ بالتحقق من المجموعة قبل استنتاج النتيجة."
+            },
+            "gap": {
+              "en": "Independent evidence of repeated use or helping a colleague learn would support a higher band.",
+              "ar": "قد يدعم مستوى أعلى دليل مستقل على تكرار السلوك أو مساعدة زميل على التعلم."
+            }
+          }
+        ]
+      },
+      "marian": {
+        "id": "marian",
+        "name": {
+          "en": "Marian Mansour",
+          "ar": "ماريان منصور"
+        },
+        "role": {
+          "en": "Logistics Operations Co-op · Dubai",
+          "ar": "تدريب تعاوني في عمليات الخدمات اللوجستية · دبي"
+        },
+        "context": {
+          "en": "Marian works a fictional dispatch handover. A shipment is delayed and a customer needs a reliable update.",
+          "ar": "تشارك ماريان في تسليم مناوبة افتراضية ضمن قسم الإرسال. تأخرت شحنة ويحتاج العميل إلى تحديث موثوق."
+        },
+        "evidence": [
+          {
+            "id": "check",
+            "title": {
+              "en": "Practice record · handoff checklist",
+              "ar": "سجل تدريبي · قائمة تسليم المناوبة"
+            },
+            "text": {
+              "en": "In the fictional example, 10 of 50 records were incomplete before the checklist and 4 of 50 after it.",
+              "ar": "في المثال الافتراضي كان 10 من أصل 50 سجلاً ناقصاً قبل استخدام القائمة ثم 4 من أصل 50 بعدها."
+            },
+            "limit": {
+              "en": "These counts show completeness in two samples. Delivery speed and cause were not measured.",
+              "ar": "توضح الأعداد اكتمال السجلات في عينتين. لم تقس سرعة التسليم أو العلاقة السببية."
+            }
+          },
+          {
+            "id": "dispatch",
+            "title": {
+              "en": "Practice record · dispatch call",
+              "ar": "سجل تدريبي · اتصال بقسم الإرسال"
+            },
+            "text": {
+              "en": "The rehearsal log records a shipment reference check and a request to dispatch for a confirmed timestamp and next update.",
+              "ar": "يشير سجل التدريب إلى التحقق من رقم مرجع الشحنة وطلب توقيت مؤكد وتحديث تالٍ من قسم الإرسال."
+            },
+            "limit": {
+              "en": "The record is authored for this scenario and gives no guaranteed delivery time.",
+              "ar": "أُعد هذا السجل خصيصاً للسيناريو ولا يتضمن موعد تسليم مضموناً."
+            }
+          },
+          {
+            "id": "shift",
+            "title": {
+              "en": "Practice record · shift handoff",
+              "ar": "سجل تدريبي · تسليم المناوبة"
+            },
+            "text": {
+              "en": "The outgoing learner documents the escalation, the owner of the next update and an agreed customer contact time.",
+              "ar": "توثق المتدربة عند نهاية المناوبة التصعيد والمسؤول عن التحديث التالي ووقت التواصل المتفق عليه مع العميل."
+            },
+            "limit": {
+              "en": "A customer contact time is recorded separately from the delivery time.",
+              "ar": "وقت التواصل مع العميل مستقل عن وقت تسليم الشحنة."
+            }
+          }
+        ],
+        "tasks": {
+          "measure": {
+            "pre": {
+              "en": "How would you check whether handoff records are complete across two shifts?",
+              "ar": "كيف تتحققين من اكتمال سجلات التسليم بين مناوبتين؟"
+            },
+            "post": {
+              "en": "What changed between the two handoff samples? What did you measure?",
+              "ar": "ماذا تغير بين عينتي تسليم المناوبة؟ وماذا قستِ؟"
+            },
+            "hint": {
+              "en": "Keep the sample size and the definition of an incomplete record beside each percentage.",
+              "ar": "سجلي حجم العينة وتعريف السجل الناقص بجانب كل نسبة."
+            },
+            "preSample": {
+              "en": "I would define the required fields and compare equally sized samples.",
+              "ar": "سأحدد الحقول المطلوبة وأقارن عينتين متساويتين في الحجم."
+            },
+            "postSample": {
+              "en": "Incomplete records fell from 10/50 to 4/50, or from 20% to 8%. The measure was missing fields in the two samples.",
+              "ar": "تراجع عدد السجلات الناقصة من 10 من 50 إلى 4 من 50، أي من 20٪ إلى 8٪. وكان المقياس هو الحقول الناقصة في العينتين."
+            },
+            "ref": "check",
+            "probeSample": {
+              "en": "The checklist contains the counts. It does not include elapsed delivery times or a comparison group.",
+              "ar": "تضم القائمة الأعداد ولا تتضمن أزمنة تسليم أو مجموعة للمقارنة."
+            },
+            "probe": {
+              "en": "Which part of this claim can an evaluator check independently?",
+              "ar": "أي جزء من هذا الادعاء يستطيع المقيّم التحقق منه بصورة مستقلة؟"
+            }
+          },
+          "clarify": {
+            "pre": {
+              "en": "A customer asks when a delayed shipment will arrive. What do you verify before replying?",
+              "ar": "يسأل عميل عن موعد وصول شحنة متأخرة. ما الذي تتحققين منه قبل الرد؟"
+            },
+            "post": {
+              "en": "Which information did you verify with dispatch, and what could you tell the customer?",
+              "ar": "ما المعلومات التي تحققتِ منها مع قسم الإرسال؟ وماذا استطعتِ إبلاغ العميل؟"
+            },
+            "hint": {
+              "en": "Verify the shipment reference and timestamp. Promise a time for your next update only if you can meet it.",
+              "ar": "تحققي من رقم الشحنة والتوقيت. التزمي بموعد تحديث يمكنك الوفاء به."
+            },
+            "preSample": {
+              "en": "I would check the shipment reference and last scan and contact dispatch for the next reliable update.",
+              "ar": "سأتحقق من مرجع الشحنة وآخر مسح وأتصل بقسم الإرسال للحصول على التحديث التالي الموثوق."
+            },
+            "postSample": {
+              "en": "I checked the reference and requested the latest timestamp from dispatch. I gave the customer the next contact time and left the delivery estimate open.",
+              "ar": "تحققت من المرجع وطلبت أحدث وقت من قسم الإرسال. أعطيت العميل موعد التواصل التالي وتركت وقت التسليم مفتوحاً."
+            },
+            "ref": "dispatch",
+            "probeSample": {
+              "en": "The rehearsal log documents the reference check. It cannot verify an arrival time.",
+              "ar": "يوثق سجل التدريب التحقق من المرجع. ولا يمكنه تأكيد وقت الوصول."
+            },
+            "probe": {
+              "en": "Which part of this claim can an evaluator check independently?",
+              "ar": "أي جزء من هذا الادعاء يستطيع المقيّم التحقق منه بصورة مستقلة؟"
+            }
+          },
+          "own": {
+            "pre": {
+              "en": "A shipment is still unresolved when you finish your shift. Which step is yours and who owns the next action?",
+              "ar": "تنتهي مناوبتك وما زالت شحنة دون حل. ما خطوتك ومن يتولى الإجراء التالي؟"
+            },
+            "post": {
+              "en": "Name what you recorded yourself and the handoff another person needed to accept.",
+              "ar": "اذكري ما سجّلته بنفسك وما كان على شخص آخر تسلمه."
+            },
+            "hint": {
+              "en": "Make the escalation owner, next check and customer contact time explicit.",
+              "ar": "حددي مسؤول التصعيد وموعد التحقق التالي ووقت التواصل مع العميل."
+            },
+            "preSample": {
+              "en": "I can record the issue and next update, then confirm which dispatcher will own it.",
+              "ar": "يمكنني تسجيل المشكلة والتحديث التالي ثم تأكيد المرسل الذي سيتابعها."
+            },
+            "postSample": {
+              "en": "I documented the escalation and who would contact the customer. Dispatch retained authority over the delivery estimate.",
+              "ar": "وثقت التصعيد والمسؤول عن التواصل مع العميل. وظلت صلاحية تحديد موعد التسليم لدى قسم الإرسال."
+            },
+            "ref": "shift",
+            "probeSample": {
+              "en": "The handoff records the next contact owner. It does not show the shipment arriving.",
+              "ar": "يذكر سجل التسليم مسؤول التواصل التالي ولا يثبت وصول الشحنة."
+            },
+            "probe": {
+              "en": "Which part of this claim can an evaluator check independently?",
+              "ar": "أي جزء من هذا الادعاء يستطيع المقيّم التحقق منه بصورة مستقلة؟"
+            }
+          },
+          "limit": {
+            "pre": {
+              "en": "A shorter checklist appears to help. What would you need before claiming it makes deliveries faster?",
+              "ar": "يبدو أن قائمة التحقق الأقصر تساعد. ما الذي تحتاجينه قبل القول إنها تسرع التسليم؟"
+            },
+            "post": {
+              "en": "Did the checklist cause faster deliveries? How would you test that claim?",
+              "ar": "هل تسببت القائمة في تسريع التسليم؟ كيف تختبرين هذا الادعاء؟"
+            },
+            "hint": {
+              "en": "Define the outcome separately from the process measure, then find an appropriate comparison.",
+              "ar": "عرّفي النتيجة بصورة منفصلة عن مقياس سير العمل، ثم اختاري مقارنة مناسبة."
+            },
+            "preSample": {
+              "en": "I would need shipment timestamps and comparable groups. Complete notes are useful but do not measure delivery speed.",
+              "ar": "أحتاج إلى توقيتات الشحنات ومجموعات قابلة للمقارنة. اكتمال السجلات مهم لكنه لا يقيس سرعة التسليم."
+            },
+            "postSample": {
+              "en": "The two samples support a difference in missing fields. I would need dispatch and arrival times, a suitable comparison and agreement on the test to investigate delivery speed.",
+              "ar": "تدعم العينتان وجود فرق في الحقول الناقصة. ولدراسة سرعة التسليم أحتاج إلى توقيتات الإرسال والوصول ومقارنة مناسبة واتفاق على الاختبار."
+            },
+            "ref": "check",
+            "probeSample": {
+              "en": "The record has no timing data. A future comparison would still need to account for route and workload.",
+              "ar": "لا يتضمن السجل بيانات زمنية. كما يجب أن تراعي المقارنة المقبلة المسار وحجم العمل."
+            },
+            "probe": {
+              "en": "Which part of this claim can an evaluator check independently?",
+              "ar": "أي جزء من هذا الادعاء يستطيع المقيّم التحقق منه بصورة مستقلة؟"
+            }
+          }
+        },
+        "ratings": [
+          {
+            "value": 3,
+            "ref": "post:clarify",
+            "why": {
+              "en": "Marian verifies a reference and communicates the next update.",
+              "ar": "تحققت ماريان من المرجع وحددت التحديث التالي."
+            }
+          },
+          {
+            "value": 4,
+            "ref": "post:limit",
+            "why": {
+              "en": "She separates record completeness from delivery performance and identifies the missing comparison.",
+              "ar": "ميّزت بين اكتمال السجلات وأداء التسليم وحددت المقارنة الناقصة."
+            }
+          },
+          {
+            "value": 3,
+            "ref": "post:measure",
+            "why": {
+              "en": "She correctly interprets the two sample proportions.",
+              "ar": "فسّرت نسبتي العينتين بصورة صحيحة."
+            }
+          },
+          {
+            "value": 3,
+            "ref": "work:shift",
+            "why": {
+              "en": "A named next action makes the shift handoff checkable.",
+              "ar": "يجعل تحديد الإجراء التالي تسليم المناوبة قابلاً للتحقق."
+            }
+          },
+          {
+            "value": 2,
+            "ref": "post:own",
+            "why": {
+              "en": "She escalates appropriately. Broader leadership is not evidenced in this episode.",
+              "ar": "صعّدت المسألة بصورة ملائمة. ولا يقدّم هذا الموقف دليلاً على قيادة أوسع."
+            }
+          },
+          {
+            "value": 3,
+            "ref": "work:dispatch",
+            "why": {
+              "en": "She avoids promising an unconfirmed delivery time.",
+              "ar": "تجنبت الوعد بوقت تسليم غير مؤكد."
+            }
+          },
+          {
+            "value": "IE",
+            "ref": "none",
+            "why": {
+              "en": "A specific career-development action is missing from this short exchange.",
+              "ar": "لا يتضمن هذا التبادل القصير إجراءً محدداً للتطور المهني."
+            }
+          }
+        ]
+      }
+    }
+  },
+  "vaultVerification": {
+    "project": "APEX / HCT x Ametros career readiness",
+    "verified_at": "2026-11-29T02:17:57.633972+00:00",
+    "present": 0,
+    "required": 6,
+    "unexpected_files": [],
+    "documents": [
+      {
+        "id": "DOC-01",
+        "file": "01_Pre_Job_Description.pdf",
+        "status": "missing",
+        "bytes": null,
+        "sha256": null,
+        "modified": null,
+        "hash_locked": false
+      },
+      {
+        "id": "DOC-02",
+        "file": "02_Pre_Resume.pdf",
+        "status": "missing",
+        "bytes": null,
+        "sha256": null,
+        "modified": null,
+        "hash_locked": false
+      },
+      {
+        "id": "DOC-03",
+        "file": "03_Post_Resume.pdf",
+        "status": "missing",
+        "bytes": null,
+        "sha256": null,
+        "modified": null,
+        "hash_locked": false
+      },
+      {
+        "id": "DOC-04",
+        "file": "04_Post_Placement_Report.pdf",
+        "status": "missing",
+        "bytes": null,
+        "sha256": null,
+        "modified": null,
+        "hash_locked": false
+      },
+      {
+        "id": "DOC-05",
+        "file": "05_Presenter_Cue_Card.pdf",
+        "status": "missing",
+        "bytes": null,
+        "sha256": null,
+        "modified": null,
+        "hash_locked": false
+      },
+      {
+        "id": "DOC-06",
+        "file": "06_Facilitator_Run_Sheet.pdf",
+        "status": "missing",
+        "bytes": null,
+        "sha256": null,
+        "modified": null,
+        "hash_locked": false
+      }
+    ],
+    "note": "Presence and hash only. Does not establish assessment validity or pass pilot gate G-05."
+  },
+  "redactions": [
+    "Private vault URL is null in public data.",
+    "No credentials, learner documents or live API configuration are exported.",
+    "Gate states are not promoted by a demonstration or by framework alignment."
+  ]
+}
