@@ -54,8 +54,8 @@ p { margin: 0 0 10px; }
 /* ---------- top bar ---------- */
 .topbar {
   position: sticky; top: 0; z-index: 40;
-  display: grid; grid-template-columns: minmax(260px, 1fr) auto minmax(260px, 1fr);
-  align-items: center; gap: 18px;
+  display: grid; grid-template-columns: minmax(210px, auto) minmax(0, 1fr) auto;
+  align-items: center; gap: 14px;
   padding: 10px 22px;
   background: rgba(9, 12, 16, 0.96);
   border-bottom: 1px solid var(--line);
@@ -88,7 +88,7 @@ p { margin: 0 0 10px; }
 .reality-switch button + button { border-left: 1px solid var(--line); }
 .reality-switch button.is-active { background: var(--ink); color: #0b0e12; font-weight: 600; }
 .reality-switch button.is-active.is-horizon { background: var(--blue); }
-.control-row { display: flex; gap: 6px; }
+.control-row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; max-width: 520px; }
 .mini-control {
   background: transparent; border: 1px solid var(--line-soft); border-radius: var(--radius);
   padding: 3px 8px; font-family: var(--mono); font-size: 10px; color: var(--faint);
