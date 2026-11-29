@@ -319,6 +319,27 @@ td strong { color: var(--ink); }
 .market__status { font-family: var(--mono); font-size: 9px; color: var(--amber); margin-left: 8px; }
 .market p { font-size: 10px; color: var(--muted); margin: 5px 0 0; }
 
+.framework-panel { border-color: var(--line); }
+.framework-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.framework-card { border: 1px solid var(--line-soft); background: var(--panel-2); padding: 14px; }
+.framework-card__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.framework-card__owner { font-family: var(--mono); font-size: 10px; color: var(--faint); margin-top: 4px; }
+.framework-card p { font-size: 11px; color: var(--ink-2); }
+.framework-card dl { display: grid; grid-template-columns: 84px 1fr; gap: 4px 10px; margin: 10px 0 0; font-size: 11px; }
+.framework-card dt { font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+.framework-card dd { margin: 0; color: var(--ink-2); }
+.competency-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.competency { border: 1px solid var(--line-soft); background: var(--panel-2); padding: 11px; }
+.competency__id { font-family: var(--mono); font-size: 9px; color: var(--amber); }
+.competency strong { display: block; font-size: 12px; margin-top: 3px; }
+.competency p { font-size: 10px; color: var(--muted); margin: 5px 0 0; }
+.competency__flag { display: inline-block; margin-top: 6px; font-family: var(--mono); font-size: 9px; color: var(--red); border: 1px dashed currentColor; padding: 1px 4px; }
+.framework-gaps { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 16px; }
+.framework-gaps > div { border-left: 2px solid var(--amber-dim); background: var(--panel-2); padding: 11px 13px; }
+.framework-gaps p { font-size: 11px; color: var(--ink-2); margin: 0; }
+.framework-refs { margin-top: 20px; border-top: 1px solid var(--line-soft); padding-top: 14px; }
+.framework-refs > p { font-size: 11px; color: var(--muted); line-height: 1.8; }
+
 .statusbar { display: flex; flex-wrap: wrap; gap: 20px; padding: 12px 24px; background: var(--bg-deep); border-top: 1px solid var(--line); font-family: var(--mono); font-size: 10px; color: var(--faint); }
 .statusbar strong { color: var(--amber); }
 

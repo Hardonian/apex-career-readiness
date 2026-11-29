@@ -17,6 +17,7 @@ export function WorldCanvas({ activeZone, reality, reducedMotion, quality, onSel
   const worldRef = useRef<WorldHandle | null>(null);
   const selectRef = useRef(onSelect);
   const readyRef = useRef(onReady);
+  const firstZoneSync = useRef(true);
   selectRef.current = onSelect;
   readyRef.current = onReady;
 
@@ -36,7 +37,12 @@ export function WorldCanvas({ activeZone, reality, reducedMotion, quality, onSel
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => { worldRef.current?.setActiveZone(activeZone); }, [activeZone]);
+  useEffect(() => {
+    // The scene is created with a wide establishing view. Skip the mount sync so
+    // the first frame does not zoom into the default zone.
+    if (firstZoneSync.current) { firstZoneSync.current = false; return; }
+    worldRef.current?.setActiveZone(activeZone);
+  }, [activeZone]);
   useEffect(() => { worldRef.current?.setReality(reality); }, [reality]);
   useEffect(() => { worldRef.current?.setReducedMotion(reducedMotion); }, [reducedMotion]);
   useEffect(() => { worldRef.current?.setQuality(quality); }, [quality]);

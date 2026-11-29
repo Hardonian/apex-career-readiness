@@ -15,6 +15,7 @@ import { GateBoard } from './GateBoard';
 import { LearnerJourneys } from './LearnerJourneys';
 import { EvidenceBadge } from './EvidenceBadge';
 import { EvidenceChip } from './EvidenceChip';
+import { FrameworkPanel } from './FrameworkPanel';
 
 const LIVE = 'https://hct-ametros-readiness.hardonia.chatgpt.site';
 
@@ -374,6 +375,7 @@ function Technical({ reality, onInspectEvidence }: { reality: Reality; onInspect
           Blackboard, deep linking, AGS and NRPS remain vendor-reported and require institutional validation before production approval.
         </div>
       </section>
+      <FrameworkPanel onInspectEvidence={onInspectEvidence} />
       <GateBoard onInspectEvidence={onInspectEvidence} />
       <EvidenceRegister reality={reality} onInspectEvidence={onInspectEvidence} />
       <SourceRepositories reality={reality} />
@@ -422,7 +424,7 @@ export function Workbench(p: Props) {
       case 'demo': return <Demo activeZone={p.activeZone} reality={p.reality} onSelectZone={p.onSelectZone} onReality={p.onReality} onInspectEvidence={p.onInspectEvidence} />;
       case 'explore': return <><EvidenceRegister reality={p.reality} onInspectEvidence={p.onInspectEvidence} /><GateBoard onInspectEvidence={p.onInspectEvidence} /></>;
       case 'technical': return <Technical reality={p.reality} onInspectEvidence={p.onInspectEvidence} />;
-      case 'learner': return <LearnerJourneys onInspectEvidence={p.onInspectEvidence} />;
+      case 'learner': return <><FrameworkPanel compact onInspectEvidence={p.onInspectEvidence} /><LearnerJourneys onInspectEvidence={p.onInspectEvidence} /></>;
       case 'future': return <Future reality={p.reality} />;
     }
   })();

@@ -4,10 +4,17 @@
 
 - **Interactive Bilingual Learner & Faculty Studio (`05 Learner`)**: Implemented the complete 4-stage workflow (`Baseline` → `Placement & Coaching` → `Debrief` → `Faculty 7-Domain Moderation`) in English and Arabic (`dir="rtl"`), with `My practice` persistence, pre-seeded `Worked example` sessions (Omar `24/28` and Marian `18/24 + 1 IE`), facilitator live/replay observations, optional browser-local audio/video practice recorder (zero upload), and formula-safe JSON/CSV exports.
 - **Role-Pack Reader & Pre/Post Comparator**: Embedded Omar Haddad and Marian Mansour's pre/post role descriptions, résumés, placement reports, and Marian's draft Arabic parity exchange with side-by-side comparison and direct Fieldwork mirror links.
-- **Evidence Provenance Drawer & Film Room Catalog**: Added clickable `EV-001`–`EV-021` provenance chips across zones, gates, Q&A cards, and learner journeys opening a slide-over reverse-index inspector, plus `FILM_ROOM_MEDIA` cards linking to the hosted Film Room and recovered transcripts.
+- **Evidence Provenance Drawer & Film Room Catalog**: Added clickable `EV-001`–`EV-024` provenance chips across zones, gates, Q&A cards, framework refs, and learner journeys opening a slide-over reverse-index inspector, plus `FILM_ROOM_MEDIA` cards linking to the hosted Film Room and recovered transcripts.
 - **Executive Playbook, Workload Modeling & Decision Register**: Added faculty review time-savings modeling + CSV export to the Commercial Simulator, the proposed 16-week bounded pilot playbook & continuation criteria, and an interactive Leadership Decision Note builder.
-- **Cohesive Flow & 3D Campus Polish**: Added `Compact stage` / `Full stage` toggle, `.world-jump` shortcut, ZonePanel contextual mode CTAs, walkthrough continuity footer across modes `01`–`06`, `ResizeObserver` on the 3D canvas, active walkway pulse, and Current Reality hiding of `Z-06`'s radial path, strip, and point light.
-- **Documentation & Copy Rectification**: Synced `EV-017`–`EV-021` into `docs/EVIDENCE_REGISTER.md` (with CI test enforcement), rectified Mariam/Omar source notes in `src/content/learners.ts`, and clarified `apex-fieldwork-mirror` in `docs/REPO-MAP.md`.
+- **Cohesive Flow & 3D Campus Polish**: Added `Compact stage` / `Full stage` toggle, `.world-jump` shortcut, ZonePanel contextual mode CTAs, walkthrough continuity footer across modes `01`–`06`, `ResizeObserver` on the 3D canvas, active walkway pulse, establishing-view mount camera preservation, and Current Reality hiding of `Z-06`'s radial path, strip, and point light.
+- **Documentation & Copy Rectification**: Synced `EV-017`–`EV-024` into `docs/EVIDENCE_REGISTER.md` (with CI test enforcement), rectified Mariam/Omar source notes in `src/content/learners.ts`, and clarified `apex-fieldwork-mirror` in `docs/REPO-MAP.md`.
+
+## v0.4.0 — recognised frameworks sourced and crosswalked
+
+- Added primary-sourced NACE, AAC&U VALUE and QFEmirates framework data with access dates, adoption evidence and licence limits.
+- Added an analytic crosswalk from the seven illustrative HCT domains to NACE competencies and VALUE rubrics, explicitly marking the unsampled Equity + Inclusion competency and forbidding score conversion between performance scales.
+- Added an integrity suite asserting that framework alignment never promotes gate G-05 or assigns an owner.
+- Documented all sources and the AAC&U 16-versus-17 rubric discrepancy in `docs/FRAMEWORK_SOURCES.md`.
 
 ## v0.3.0 — recovered source facts integrated
 

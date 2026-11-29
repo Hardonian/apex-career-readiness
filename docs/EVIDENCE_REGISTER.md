@@ -25,6 +25,9 @@ Baseline captured 2026-11-28 from the live pilot workspace and campus. This regi
 | EV-019 | Verified | Marian Mansour is the adapted learner; Mariam is the archive avatar guide | shipped presentation pack crosswalk |
 | EV-020 | Verified | No independent supervisor record is included in the supplied evidence | `START_HERE.txt` & `omar-07-scorecard.pdf` |
 | EV-021 | Blocked | Six directive placeholder filenames (`DOC-01`–`DOC-06`) were not shipped | master directive vs. shipped ZIP inventory |
+| EV-022 | Verified | NACE eight competencies; 83.3% of 448 colleges implementing | naceweb.org primary pages |
+| EV-023 | Verified | AAC&U VALUE OER under CC BY-NC-SA 4.0; 875k+ downloads | aacu.org primary pages |
+| EV-024 | Verified | QFEmirates eight levels under Cabinet Resolution 106/2024; HCT alignment | uaelegislation.gov.ae, hctcatalog.hct.ac.ae |
 
 ## Repository interconnection
 
