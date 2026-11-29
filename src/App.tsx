@@ -190,6 +190,20 @@ export function App() {
     setInputs({ ...SCENARIOS[s] });
   };
 
+  const handleAvatarChange = (next: AvatarPersona) => {
+    setAvatar(next);
+    setBoardHud((prev) => (prev.persona === next ? prev : defaultBoardHudSummary(next)));
+    soundRef.current?.playClick();
+  };
+
+  const handleOpenLifeBoard = () => {
+    handleMode('learner');
+    setOpenBoardToken((n) => n + 1);
+    window.setTimeout(() => {
+      document.getElementById('workbench')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+    }, 40);
+  };
+
   const modeLabel = MODES.find((m) => m.id === mode)?.label ?? '';
   const verifiedEvidence = EVIDENCE.filter((e) => e.state === 'verified').length;
 
