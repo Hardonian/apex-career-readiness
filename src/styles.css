@@ -695,3 +695,457 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .world-minimap { display: none; }
   .world-telemetry { display: none; }
 }
+
+/* v1.2.0 HUD Life-Board pill & Career Life Board + Sims Socio-Emotional Engine */
+.hud-life-pill {
+  position: absolute;
+  top: 52px;
+  left: 16px;
+  z-index: 6;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(11, 14, 18, 0.86);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.hud-life-pill:hover { border-color: var(--accent); }
+
+.plumbob-diamond {
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+  transform: rotate(45deg);
+  border-radius: 2px;
+  box-shadow: 0 0 8px currentColor;
+  flex-shrink: 0;
+}
+
+.life-board {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 12px;
+}
+.life-board__notice {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.life-board__badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.life-board__controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.life-board__panel {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.life-board__intake {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.intake-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+.field-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.field-block input,
+.field-block select {
+  background: rgba(11, 14, 18, 0.8);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 7px 10px;
+  color: var(--ink);
+  font-size: 13px;
+}
+.swatch-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.swatch-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+.swatch-btn.is-selected {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(224, 164, 88, 0.45);
+}
+.swatch-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.locked-profile-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.intake-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+.choice-card {
+  text-align: inherit;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.015);
+  color: var(--ink-2);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+}
+.choice-card strong { color: var(--ink); font-size: 12px; }
+.choice-card span { font-size: 11px; line-height: 1.4; }
+.choice-card.is-active {
+  border-color: var(--accent);
+  background: rgba(224, 164, 88, 0.08);
+}
+.rating-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 8px;
+}
+.rating-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+.rating-row strong { display: block; color: var(--ink); font-size: 12px; }
+.rating-row small { display: block; color: var(--faint); font-size: 11px; }
+.rating-row select {
+  background: rgba(11, 14, 18, 0.85);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--ink);
+  padding: 4px 8px;
+}
+.intake-actions { display: flex; justify-content: flex-end; }
+
+.sims-economy-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.resource-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.res-pill {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.res-pill strong { color: var(--ink); }
+.res-pill--level { border-color: rgba(224, 164, 88, 0.45); color: var(--accent); font-weight: 600; }
+.res-pill.is-low { border-color: rgba(224, 122, 95, 0.65); color: #f09f87; }
+
+.plumbob-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.sims-bars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+.sims-need {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sims-need__top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+.sims-need__track {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.sims-need__fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+.sims-need__fill.is-good { background: #7fb069; }
+.sims-need__fill.is-mid { background: #E0A458; }
+.sims-need__fill.is-warn { background: #e07a5f; }
+.sims-need small { font-size: 10px; color: var(--faint); }
+
+.sims-actions-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px;
+}
+.sims-action-btn {
+  text-align: inherit;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.sims-action-btn strong { font-size: 12px; }
+.sims-action-btn small { font-size: 10px; color: var(--faint); }
+.sims-action-btn:hover:not(:disabled) { border-color: var(--accent); }
+.sims-action-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.sims-action-btn--spin { border-color: rgba(168, 151, 200, 0.45); }
+
+.board-feedback {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.board-feedback.is-overtime { border-color: rgba(224, 122, 95, 0.65); }
+.overtime-tag { color: #f09f87; font-weight: 600; }
+
+.board-track {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.board-level {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.board-level.is-current { border-color: var(--accent); background: rgba(224, 164, 88, 0.04); }
+.board-level.is-done { border-color: rgba(127, 176, 105, 0.4); }
+.board-level__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.board-level__head span { color: var(--ink-2); flex: 1; }
+.board-level__zone {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 3px 8px;
+  background: transparent;
+  color: var(--accent);
+  font-size: 11px;
+  cursor: pointer;
+}
+.board-level__tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px;
+}
+.board-tile {
+  text-align: inherit;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 8px 10px;
+  background: rgba(11, 14, 18, 0.55);
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.board-tile.is-next { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(224, 164, 88, 0.35); }
+.board-tile.is-grounded { border-color: rgba(127, 176, 105, 0.55); }
+.board-tile.is-stretched { border-color: rgba(224, 164, 88, 0.5); }
+.board-tile.is-overclaim { border-color: rgba(224, 122, 95, 0.55); }
+.board-tile__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  color: var(--faint);
+}
+.board-tile strong { font-size: 12px; }
+.avatar-token {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  display: inline-block;
+}
+.tile-badge {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  text-transform: uppercase;
+  font-size: 9px;
+}
+
+.active-tile-card {
+  border: 1px solid rgba(224, 164, 88, 0.45);
+  border-radius: 9px;
+  padding: 14px;
+  background: rgba(11, 14, 18, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.active-tile-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.active-tile-card h4 { margin: 2px 0 0; font-size: 15px; }
+.active-tile-card p { margin: 0; font-size: 13px; color: var(--ink-2); }
+.persona-cue {
+  border-inline-start: 3px solid var(--accent);
+  padding-inline-start: 10px;
+  color: var(--ink) !important;
+}
+.tile-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+}
+.tile-choice-btn {
+  text-align: inherit;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tile-choice-btn strong { font-size: 12px; line-height: 1.4; }
+.tile-choice-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(224, 164, 88, 0.08); }
+.tile-choice-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.tile-choice-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10px;
+  color: var(--faint);
+}
+
+.post-reflection-box {
+  border: 1px solid rgba(127, 176, 105, 0.45);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.post-reflection-box h4 { margin: 0; font-size: 14px; }
+
+.delta-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.delta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 9px 12px;
+}
+.delta-row.is-priority { border-color: rgba(224, 164, 88, 0.45); }
+.delta-row__meta small { display: block; font-size: 11px; color: var(--faint); }
+.priority-tag {
+  margin-inline-start: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  background: rgba(224, 164, 88, 0.16);
+  color: var(--accent);
+}
+.delta-row__values {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+.delta-pos { color: #7fb069; }
+.action-plan-box {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+}
+.action-plan-box h4 { margin: 0 0 8px; font-size: 13px; }
+.action-plan-box ul { margin: 0; padding-inline-start: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--ink-2); }
+
+@media (max-width: 680px) {
+  .hud-life-pill { top: auto; bottom: 56px; left: 12px; }
+}

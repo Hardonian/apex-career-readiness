@@ -1,6 +1,6 @@
 import { ZONES } from '../content/zones';
 import type { Reality, ZoneId } from '../content/types';
-import type { AvatarPersona, CameraMode, EngineTelemetry, LightingPreset } from '../lib/kpis';
+import type { AvatarPersona, BoardHudSummary, CameraMode, EngineTelemetry, LightingPreset } from '../lib/kpis';
 import { CAMPUS_RADIUS, visibleZonesForReality } from '../world/navigation';
 
 interface Props {
@@ -12,11 +12,13 @@ interface Props {
   visitedZones: ZoneId[];
   showTelemetry: boolean;
   telemetry: EngineTelemetry | null;
+  boardHud?: BoardHudSummary;
   onCameraMode: (m: CameraMode) => void;
   onLighting: (l: LightingPreset) => void;
   onAvatar: (a: AvatarPersona) => void;
   onSelectZone: (id: ZoneId) => void;
   onInteractZone: (id: ZoneId) => void;
+  onOpenLifeBoard?: () => void;
 }
 
 export function WorldHud({
@@ -28,11 +30,13 @@ export function WorldHud({
   visitedZones,
   showTelemetry,
   telemetry,
+  boardHud,
   onCameraMode,
   onLighting,
   onAvatar,
   onSelectZone,
   onInteractZone,
+  onOpenLifeBoard,
 }: Props) {
   const visibleZones = visibleZonesForReality(reality);
   const nearZoneObj = telemetry?.nearZone ? ZONES.find((z) => z.id === telemetry.nearZone) : null;
@@ -96,6 +100,21 @@ export function WorldHud({
           ))}
         </div>
       </div>
+
+      {boardHud && onOpenLifeBoard && (
+        <button
+          type="button"
+          className="hud-life-pill"
+          onClick={onOpenLifeBoard}
+          title="Open Career Life Board & Sims Co-op in Workbench"
+        >
+          <span className="plumbob-diamond" style={{ backgroundColor: boardHud.moodColorHex }} />
+          <span>Lv {boardHud.currentLevel}/5</span>
+          <span>· {boardHud.focusHours}h</span>
+          <span>· {boardHud.stipend} {boardHud.currency}</span>
+          <span>· {boardHud.moodLabelEn}</span>
+        </button>
+      )}
 
       <div className="world-minimap" aria-label="Interactive campus minimap">
         <svg viewBox="-50 -50 100 100" role="img" aria-label="Campus island map with clickable station nodes">

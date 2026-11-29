@@ -42,6 +42,7 @@ export interface WorldHandle {
   setCameraMode: (mode: CameraMode) => void;
   setLighting: (lighting: LightingPreset) => void;
   setAvatarPersona: (avatar: AvatarPersona) => void;
+  setAvatarAppearance: (avatar: AvatarPersona, moodHex?: string, coatHex?: string) => void;
   walkToZone: (id: ZoneId) => void;
   resetView: () => void;
   dispose: () => void;
@@ -275,8 +276,28 @@ function buildAvatar(persona: AvatarPersona) {
   beacon.rotation.x = -Math.PI / 2;
   beacon.position.y = 0.08;
 
-  root.add(leftLeg, rightLeg, torso, head, hair, leftArm, rightArm, beacon);
-  return { root, leftLeg, rightLeg, leftArm, rightArm, coatMat, beaconMat: beacon.material as THREE.MeshStandardMaterial };
+  const plumbobMat = standard('#E0A458', {
+    emissive: new THREE.Color('#E0A458'),
+    emissiveIntensity: 0.85,
+    roughness: 0.25,
+    metalness: 0.2,
+  });
+  const plumbob = new THREE.Mesh(new THREE.OctahedronGeometry(0.24, 0), plumbobMat);
+  plumbob.position.set(0, 3.08, 0);
+  plumbob.scale.set(0.82, 1.35, 0.82);
+
+  root.add(leftLeg, rightLeg, torso, head, hair, leftArm, rightArm, beacon, plumbob);
+  return {
+    root,
+    leftLeg,
+    rightLeg,
+    leftArm,
+    rightArm,
+    plumbob,
+    plumbobMat,
+    coatMat,
+    beaconMat: beacon.material as THREE.MeshStandardMaterial,
+  };
 }
 
 export function createWorld(container: HTMLElement, options: WorldOptions): WorldHandle | null {
@@ -630,12 +651,20 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
     }
   }
 
+  function setAvatarAppearance(persona: AvatarPersona, moodHex?: string, coatHex?: string) {
+    const resolvedCoat = coatHex || (persona === 'omar' ? '#E0A458' : '#a897c8');
+    avatar.coatMat.color.set(resolvedCoat);
+    avatar.coatMat.emissive.set(resolvedCoat);
+    avatar.beaconMat.color.set(resolvedCoat);
+    avatar.beaconMat.emissive.set(resolvedCoat);
+    if (moodHex) {
+      avatar.plumbobMat.color.set(moodHex);
+      avatar.plumbobMat.emissive.set(moodHex);
+    }
+  }
+
   function setAvatarPersona(persona: AvatarPersona) {
-    const hex = persona === 'omar' ? '#E0A458' : '#a897c8';
-    avatar.coatMat.color.set(hex);
-    avatar.coatMat.emissive.set(hex);
-    avatar.beaconMat.color.set(hex);
-    avatar.beaconMat.emissive.set(hex);
+    setAvatarAppearance(persona);
   }
 
   function resetView() {
@@ -946,6 +975,8 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
         const s = 1 + 0.16 * Math.sin(now * 0.006);
         waypointRing.scale.set(s, s, 1);
       }
+      avatar.plumbob.position.y = 3.08 + 0.08 * Math.sin(now * 0.0035);
+      avatar.plumbob.rotation.y = now * 0.0022;
     }
 
     objects.forEach((obj) => {
@@ -1008,6 +1039,7 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
     setCameraMode,
     setLighting: applyLighting,
     setAvatarPersona,
+    setAvatarAppearance,
     walkToZone,
     resetView,
     dispose() {

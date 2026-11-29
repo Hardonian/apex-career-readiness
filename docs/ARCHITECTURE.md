@@ -5,11 +5,11 @@
 Vite + React + TypeScript front end. Three.js is the only runtime 3D dependency. No UI framework, no CSS-in-JS, no external font or asset fetch at runtime.
 
 ```
-src/content/   typed single source of truth (evidence, zones, gates, learners, rolePacks, rehearsalStudio, media, pilotPlaybook, strategy, modes, repos).
-src/lib/       pure functions (commercial model, gate DAG, rehearsal studio engine, KPI & M1-M5 milestone evaluator, Web Audio synth, evidence reverse-index, formatting). Unit tested.
-src/world/     procedural island campus, instanced scenery, articulated avatar, 8-way octile A* navigation, multi-camera rig, Adaptive DRS, raycasting, DOM markers, ResizeObserver.
-src/components/React shell, spatial HUD & minimap, KPI & milestone modal, six modes, evidence drawer, role-pack comparator, bilingual studio, simulator, gate board.
-src/tests/     integrity, commercial, gate DAG, rehearsal studio, spatial navigation, and engine KPI tests.
+src/content/   typed single source of truth (evidence, zones, gates, learners, rolePacks, rehearsalStudio, lifeBoard, media, pilotPlaybook, strategy, modes, repos).
+src/lib/       pure functions (commercial model, gate DAG, rehearsal studio engine, Career Life Board Sims engine, KPI & M1-M6 milestone evaluator, Web Audio synth, formatting). Unit tested.
+src/world/     procedural island campus, instanced scenery, articulated Plumbob avatar, 8-way octile A* navigation, multi-camera rig, Adaptive DRS, raycasting, DOM markers, ResizeObserver.
+src/components/React shell, spatial HUD & minimap, KPI & milestone modal, six modes, evidence drawer, role-pack comparator, bilingual studio, CareerLifeBoard, simulator, gate board.
+src/tests/     integrity, commercial, gate DAG, rehearsal studio, Career Life Board, spatial navigation, and engine KPI tests.
 ```
 
 ## Why these choices
@@ -26,7 +26,7 @@ src/tests/     integrity, commercial, gate DAG, rehearsal studio, spatial naviga
 ## Runtime behaviour
 
 - Picking & traversal: raycaster handles visible zone selection and click-to-walk ground waypoints with octile A* string-pulled pathfinding (`src/world/navigation.ts`); markers are real focusable buttons; hidden Horizon zones (`Z-06`) also hide their radial walkway, strip, point light, and nav colliders in Current Reality.
-- Controls & HUD: `WASD`/arrows, Gamepad API, touch pinch-to-zoom, and `[E]`/`Enter` proximity interaction; `WorldHud` exposes Orbit/Follow/Tour camera modes, Night/Dusk/Day lighting, clickable 112px SVG minimap, and 2Hz telemetry; `KpiMilestoneModal` displays live engine budgets vs engineering milestones (`M1`–`M5`) with zero conflation against pilot gates.
+- Controls & HUD: `WASD`/arrows, Gamepad API, touch pinch-to-zoom, and `[E]`/`Enter` proximity interaction; `WorldHud` exposes Orbit/Follow/Tour camera modes, Night/Dusk/Day lighting, clickable 112px SVG minimap, interactive Career Life Board pill, and 2Hz telemetry; `KpiMilestoneModal` displays live engine budgets vs engineering milestones (`M1`–`M6`) with zero conflation against pilot gates.
 - Adaptive DRS & power hygiene: frame-time moving average dynamically scales renderer DPR to sustain target frame pacing, while `document.hidden` pauses the animation loop; Web Audio procedural synthesis (`src/lib/sound.ts`) starts muted and requires explicit user opt-in.
 - Keyboard & deep-links: keys `1`–`6` jump stations; `?mode=...&reality=...&zone=...&ev=...` URL parameters stay synchronized via `history.replaceState`.
 - Reduced motion disables interpolation, idle rotation, and active walkway pulse; graphics toggle disables shadows and caps DPR at 1; `Compact stage` toggles stage height so the workbench stays above the fold.

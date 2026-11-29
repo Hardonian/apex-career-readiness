@@ -69,6 +69,17 @@ export class SoundController {
     this.tone(739.99, 0.22, 0.04, 'triangle', 0.08);
   }
 
+  playCardChoice(): void {
+    this.tone(587.33, 0.08, 0.04, 'triangle', 0);
+    this.tone(880, 0.12, 0.035, 'sine', 0.06);
+  }
+
+  playLevelUp(): void {
+    this.tone(523.25, 0.1, 0.04, 'sine', 0);
+    this.tone(659.25, 0.1, 0.04, 'sine', 0.07);
+    this.tone(783.99, 0.18, 0.045, 'triangle', 0.14);
+  }
+
   playStep(): void {
     const nowMs = typeof performance !== 'undefined' ? performance.now() : Date.now();
     if (nowMs - this.lastStepAt < 260) return;

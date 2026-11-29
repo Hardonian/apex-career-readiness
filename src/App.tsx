@@ -14,7 +14,14 @@ import { ZONES } from './content/zones';
 import { VAULT_RECEIPT } from './content/learners';
 import { SCENARIOS, type CommercialInputs, type ScenarioId } from './lib/commercial';
 import { SoundController } from './lib/sound';
-import type { AvatarPersona, CameraMode, EngineTelemetry, LightingPreset } from './lib/kpis';
+import {
+  defaultBoardHudSummary,
+  type AvatarPersona,
+  type BoardHudSummary,
+  type CameraMode,
+  type EngineTelemetry,
+  type LightingPreset,
+} from './lib/kpis';
 import type { ModeId, Reality, ZoneId } from './content/types';
 
 const VALID_MODES = new Set<ModeId>(MODES.map((m) => m.id));
@@ -55,6 +62,8 @@ export function App() {
   const [cameraMode, setCameraMode] = useState<CameraMode>('orbit');
   const [lighting, setLighting] = useState<LightingPreset>('night');
   const [avatar, setAvatar] = useState<AvatarPersona>('omar');
+  const [boardHud, setBoardHud] = useState<BoardHudSummary>(() => defaultBoardHudSummary('omar'));
+  const [openBoardToken, setOpenBoardToken] = useState(0);
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [showTelemetry, setShowTelemetry] = useState(true);
   const [kpiModalOpen, setKpiModalOpen] = useState(false);
@@ -151,6 +160,18 @@ export function App() {
     }
   };
 
+  const handleAvatarChange = (next: AvatarPersona) => {
+    setAvatar(next);
+    setBoardHud((prev) => (prev.persona === next ? prev : defaultBoardHudSummary(next)));
+    soundRef.current?.playClick();
+  };
+
+  const handleOpenLifeBoard = () => {
+    handleMode('learner');
+    setOpenBoardToken((n) => n + 1);
+    document.getElementById('workbench')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+  };
+
   const handleReset = () => {
     setActiveZone('arrival');
     setCameraMode('orbit');
@@ -197,6 +218,7 @@ export function App() {
                 <WorldCanvas
                   activeZone={activeZone} reality={reality} reducedMotion={reducedMotion} quality={quality}
                   cameraMode={cameraMode} lighting={lighting} avatar={avatar}
+                  moodColor={boardHud.moodColorHex} coatColor={boardHud.coatHex}
                   onSelect={handleSelectZone} onArriveZone={handleArriveZone} onInteractZone={handleInteractZone}
                   onStepSound={() => soundRef.current?.playStep()} onTelemetry={setTelemetry}
                   onReady={setWebglReady} resetToken={resetToken}
@@ -205,8 +227,10 @@ export function App() {
               <WorldHud
                 activeZone={activeZone} reality={reality} cameraMode={cameraMode} lighting={lighting} avatar={avatar}
                 visitedZones={visitedZones} showTelemetry={showTelemetry} telemetry={telemetry}
-                onCameraMode={setCameraMode} onLighting={setLighting} onAvatar={setAvatar}
+                boardHud={boardHud}
+                onCameraMode={setCameraMode} onLighting={setLighting} onAvatar={handleAvatarChange}
                 onSelectZone={handleSelectZone} onInteractZone={handleInteractZone}
+                onOpenLifeBoard={handleOpenLifeBoard}
               />
               <div className="world-caption">
                 <span className="eyebrow">Campus · {modeLabel}</span>
@@ -237,6 +261,11 @@ export function App() {
           mode={mode} reality={reality} activeZone={activeZone} inputs={inputs} scenario={scenario}
           onInputs={setInputs} onScenario={handleScenario} onSelectZone={handleSelectZone} onReality={handleReality}
           onSelectMode={handleMode} onInspectEvidence={setInspectedEvidence}
+          persona={avatar} openBoardToken={openBoardToken}
+          onPersonaChange={handleAvatarChange}
+          onSyncHud={setBoardHud}
+          onChoiceSound={() => soundRef.current?.playCardChoice()}
+          onLevelUpSound={() => soundRef.current?.playLevelUp()}
         />
       </div>
 
@@ -269,7 +298,7 @@ export function App() {
       />
 
       <footer className="statusbar">
-        <span>APEX · v1.1.0</span>
+        <span>APEX · v1.2.0</span>
         <span>Pilot gates <strong>{GATE_BASELINE.verified}/{GATE_BASELINE.total}</strong> verified</span>
         <span>Evidence records <strong>{GATE_BASELINE.recordsVerified}/{GATE_BASELINE.recordsTotal}</strong> verified</span>
         <span>Vault PDFs <strong>{VAULT_RECEIPT.present}/{VAULT_RECEIPT.required}</strong> present</span>

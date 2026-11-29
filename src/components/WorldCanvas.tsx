@@ -11,6 +11,8 @@ interface Props {
   cameraMode: CameraMode;
   lighting: LightingPreset;
   avatar: AvatarPersona;
+  moodColor?: string;
+  coatColor?: string;
   onSelect: (id: ZoneId) => void;
   onArriveZone: (id: ZoneId) => void;
   onInteractZone: (id: ZoneId) => void;
@@ -28,6 +30,8 @@ export function WorldCanvas({
   cameraMode,
   lighting,
   avatar,
+  moodColor,
+  coatColor,
   onSelect,
   onArriveZone,
   onInteractZone,
@@ -88,6 +92,9 @@ export function WorldCanvas({
   useEffect(() => { worldRef.current?.setCameraMode(cameraMode); }, [cameraMode]);
   useEffect(() => { worldRef.current?.setLighting(lighting); }, [lighting]);
   useEffect(() => { worldRef.current?.setAvatarPersona(avatar); }, [avatar]);
+  useEffect(() => {
+    worldRef.current?.setAvatarAppearance(avatar, moodColor, coatColor);
+  }, [avatar, moodColor, coatColor]);
   useEffect(() => { if (resetToken > 0) worldRef.current?.resetView(); }, [resetToken]);
 
   return <div className="world" ref={hostRef} aria-label="Interactive 3D campus. Use WASD, click to walk, keys 1–6, or the zone panel for equivalent navigation." />;

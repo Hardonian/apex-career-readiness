@@ -1,16 +1,46 @@
-import { useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { DOCUMENTS, JOURNEYS, VAULT_RECEIPT, RECOVERED_DOCUMENTS, ILLUSTRATIVE_ASSESSMENT, DEMO_COUNTS } from '../content/learners';
 import { FILM_ROOM_MEDIA, recoveredDocUrl } from '../content/media';
 import { evidenceById } from '../content/evidence';
+import type { Reality, ZoneId } from '../content/types';
+import type { AvatarPersona, BoardHudSummary } from '../lib/kpis';
 import { EvidenceBadge } from './EvidenceBadge';
 import { EvidenceChip } from './EvidenceChip';
-import { RehearsalStudio } from './RehearsalStudio';
-import { RolePackReader } from './RolePackReader';
 
-type LearnerTab = 'studio' | 'rolepacks' | 'evidence';
+const RehearsalStudio = lazy(() => import('./RehearsalStudio').then((m) => ({ default: m.RehearsalStudio })));
+const CareerLifeBoard = lazy(() => import('./CareerLifeBoard').then((m) => ({ default: m.CareerLifeBoard })));
+const RolePackReader = lazy(() => import('./RolePackReader').then((m) => ({ default: m.RolePackReader })));
 
-export function LearnerJourneys({ onInspectEvidence }: { onInspectEvidence: (id: string) => void }) {
-  const [tab, setTab] = useState<LearnerTab>('studio');
+type LearnerTab = 'studio' | 'board' | 'rolepacks' | 'evidence';
+
+interface Props {
+  reality?: Reality;
+  persona?: AvatarPersona;
+  openBoardToken?: number;
+  onPersonaChange?: (p: AvatarPersona) => void;
+  onSyncHud?: (summary: BoardHudSummary) => void;
+  onWalkZone?: (z: ZoneId) => void;
+  onChoiceSound?: () => void;
+  onLevelUpSound?: () => void;
+  onInspectEvidence: (id: string) => void;
+}
+
+export function LearnerJourneys({
+  reality = 'current',
+  persona,
+  openBoardToken = 0,
+  onPersonaChange,
+  onSyncHud,
+  onWalkZone,
+  onChoiceSound,
+  onLevelUpSound,
+  onInspectEvidence,
+}: Props) {
+  const [tab, setTab] = useState<LearnerTab>(openBoardToken > 0 ? 'board' : 'studio');
+
+  useEffect(() => {
+    if (openBoardToken > 0) setTab('board');
+  }, [openBoardToken]);
 
   return (
     <section className="work-panel" id="learners">
@@ -29,18 +59,38 @@ export function LearnerJourneys({ onInspectEvidence }: { onInspectEvidence: (id:
         <button type="button" role="tab" aria-selected={tab === 'studio'} className={tab === 'studio' ? 'is-active' : ''} onClick={() => setTab('studio')}>
           01 · Interactive Rehearsal &amp; Faculty Studio
         </button>
+        <button type="button" role="tab" aria-selected={tab === 'board'} className={tab === 'board' ? 'is-active' : ''} onClick={() => setTab('board')}>
+          02 · Career Life Board &amp; Sims Co-op
+        </button>
         <button type="button" role="tab" aria-selected={tab === 'rolepacks'} className={tab === 'rolepacks' ? 'is-active' : ''} onClick={() => setTab('rolepacks')}>
-          02 · Role Packs &amp; Pre/Post Comparator
+          03 · Role Packs &amp; Pre/Post Comparator
         </button>
         <button type="button" role="tab" aria-selected={tab === 'evidence'} className={tab === 'evidence' ? 'is-active' : ''} onClick={() => setTab('evidence')}>
-          03 · Vault Slots, Exhibits &amp; Journey Maps
+          04 · Vault Slots, Exhibits &amp; Journey Maps
         </button>
       </div>
 
       {tab === 'studio' ? (
-        <RehearsalStudio />
+        <Suspense fallback={<div className="notice">Loading bilingual rehearsal studio…</div>}>
+          <RehearsalStudio />
+        </Suspense>
+      ) : tab === 'board' ? (
+        <Suspense fallback={<div className="notice">Loading Career Life Board &amp; Sims engine…</div>}>
+          <CareerLifeBoard
+            persona={persona}
+            reality={reality}
+            onPersonaChange={onPersonaChange}
+            onSyncHud={onSyncHud}
+            onWalkZone={onWalkZone}
+            onChoiceSound={onChoiceSound}
+            onLevelUpSound={onLevelUpSound}
+            onInspectEvidence={onInspectEvidence}
+          />
+        </Suspense>
       ) : tab === 'rolepacks' ? (
-        <RolePackReader />
+        <Suspense fallback={<div className="notice">Loading role-pack comparator…</div>}>
+          <RolePackReader />
+        </Suspense>
       ) : (
         <>
           <div className="notice notice--warn">

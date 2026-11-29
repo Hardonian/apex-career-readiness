@@ -9,6 +9,7 @@ import { FILM_ROOM_MEDIA } from '../content/media';
 import { CONTINUATION_CRITERIA, PILOT_MILESTONES, TIMED_RUN_SHEET } from '../content/pilotPlaybook';
 import type { ModeId, Reality, ZoneId } from '../content/types';
 import type { CommercialInputs, ScenarioId } from '../lib/commercial';
+import type { AvatarPersona, BoardHudSummary } from '../lib/kpis';
 import { CommercialSimulator } from './CommercialSimulator';
 import { DecisionNoteBuilder } from './DecisionNoteBuilder';
 import { GateBoard } from './GateBoard';
@@ -31,6 +32,12 @@ interface Props {
   onReality: (r: Reality) => void;
   onSelectMode: (m: ModeId) => void;
   onInspectEvidence: (id: string) => void;
+  persona?: AvatarPersona;
+  openBoardToken?: number;
+  onPersonaChange?: (p: AvatarPersona) => void;
+  onSyncHud?: (summary: BoardHudSummary) => void;
+  onChoiceSound?: () => void;
+  onLevelUpSound?: () => void;
 }
 
 function Executive({
@@ -424,7 +431,23 @@ export function Workbench(p: Props) {
       case 'demo': return <Demo activeZone={p.activeZone} reality={p.reality} onSelectZone={p.onSelectZone} onReality={p.onReality} onInspectEvidence={p.onInspectEvidence} />;
       case 'explore': return <><EvidenceRegister reality={p.reality} onInspectEvidence={p.onInspectEvidence} /><GateBoard onInspectEvidence={p.onInspectEvidence} /></>;
       case 'technical': return <Technical reality={p.reality} onInspectEvidence={p.onInspectEvidence} />;
-      case 'learner': return <><FrameworkPanel compact onInspectEvidence={p.onInspectEvidence} /><LearnerJourneys onInspectEvidence={p.onInspectEvidence} /></>;
+      case 'learner':
+        return (
+          <>
+            <FrameworkPanel compact onInspectEvidence={p.onInspectEvidence} />
+            <LearnerJourneys
+              reality={p.reality}
+              persona={p.persona}
+              openBoardToken={p.openBoardToken}
+              onPersonaChange={p.onPersonaChange}
+              onSyncHud={p.onSyncHud}
+              onWalkZone={p.onSelectZone}
+              onChoiceSound={p.onChoiceSound}
+              onLevelUpSound={p.onLevelUpSound}
+              onInspectEvidence={p.onInspectEvidence}
+            />
+          </>
+        );
       case 'future': return <Future reality={p.reality} />;
     }
   })();

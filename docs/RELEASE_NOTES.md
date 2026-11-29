@@ -1,5 +1,13 @@
 # Release notes
 
+## v1.2.0 — multi-level Career Life Board, Sims socio-emotional equilibrium & pre/post personalization
+
+Adds a bilingual English/Arabic (RTL) co-op simulation fusing a 5-level sequential career board with Sims socio-emotional equilibrium and Pre→Post learner personalization, lazy code-split to preserve initial load budgets while keeping all institutional pilot gates unchanged (`0 / 9` verified):
+
+- **5-Level / 15-Tile Co-op Life Board (`src/content/lifeBoard.ts`, `src/lib/lifeBoardEngine.ts`)**: Sequential progression from orientation (`Z-01`) through Yuta coaching (`Z-03`), live placement discrepancies (`Z-04`), moderation prep (`Z-05`), and post-placement capstone (`Z-02`/`Z-06`) for both Omar Haddad (`CAD`) and Marian Mansour (`AED`), including non-soft-locking overtime strain and deterministic weekly **Life Spin** curveballs.
+- **Time, Currency & Sims Socio-Emotional Equilibrium**: Balances per-level Focus Hours, living stipend management, Readiness Credits, and 4 live needs (`Energy`, `Composure`, `Confidence`, `Belonging`) with 4 repeatable self-regulation actions (`Evening Rest`, `Cohort Sync`, `Glossary Drill`, `Express Commute Buffer`) synced directly to a glowing 3D **Plumbob** above the campus avatar.
+- **Pre → Post Personalization & Bundle Optimization**: Pre-Placement avatar personalization (custom handle, 3D coat swatch, Career Track, Schedule Rhythm, `t0` self-ratings), `t0 → t1` deltas, tailored 3-step action plan, formula-safe CSV/JSON exports, and lazy tab splitting in `LearnerJourneys.tsx` alongside engineering milestone `M6`.
+
 ## v1.1.0 — AAAA spatial campus, A* pathfinding, audio/lighting & KPI milestones
 
 Spatial simulation, telemetry, and developer-milestone release (preserves 0 / 9 verified HCT institutional pilot gates verbatim):

@@ -5,6 +5,42 @@ export type LightingPreset = 'night' | 'dusk' | 'day';
 export type AvatarPersona = 'omar' | 'marian';
 export type InputSource = 'pointer' | 'keyboard' | 'gamepad';
 
+export interface BoardHudSummary {
+  persona: AvatarPersona;
+  handle: string;
+  coatHex: string;
+  currentLevel: 1 | 2 | 3 | 4 | 5;
+  completedCount: number;
+  totalNodes: number;
+  focusHours: number;
+  stipend: number;
+  currency: 'CAD' | 'AED';
+  credits: number;
+  mood: 'thriving' | 'steady' | 'stretched' | 'burnout-risk';
+  moodColorHex: string;
+  moodLabelEn: string;
+  activeZoneId: ZoneId;
+}
+
+export function defaultBoardHudSummary(persona: AvatarPersona): BoardHudSummary {
+  return {
+    persona,
+    handle: persona === 'omar' ? 'Omar Haddad' : 'Marian Mansour',
+    coatHex: persona === 'omar' ? '#E0A458' : '#a897c8',
+    currentLevel: 1,
+    completedCount: 0,
+    totalNodes: 15,
+    focusHours: 14,
+    stipend: persona === 'omar' ? 420 : 1200,
+    currency: persona === 'omar' ? 'CAD' : 'AED',
+    credits: 0,
+    mood: 'steady',
+    moodColorHex: '#E0A458',
+    moodLabelEn: 'Steady',
+    activeZoneId: 'arrival',
+  };
+}
+
 export interface EngineTelemetry {
   fps: number;
   frameTimeMs: number;
@@ -77,7 +113,7 @@ export function evaluateTelemetryKpis(t: EngineTelemetry): KpiStatusRow[] {
 }
 
 export interface DevMilestone {
-  id: 'M1' | 'M2' | 'M3' | 'M4' | 'M5';
+  id: 'M1' | 'M2' | 'M3' | 'M4' | 'M5' | 'M6';
   title: string;
   status: 'complete';
   deliverables: string;
@@ -123,5 +159,12 @@ export const DEV_MILESTONES: DevMilestone[] = [
     status: 'complete',
     deliverables: 'Interactive SVG minimap, proximity prompt ([E]), live FPS/draw-call/frame-time telemetry HUD, Adaptive DRS, full keyboard/reduced-motion/non-3D parity.',
     verification: 'kpis.test.ts + GitHub Actions CI',
+  },
+  {
+    id: 'M6',
+    title: 'Multi-Level Career Life Board, Socio-Emotional Sims Engine & Pre/Post Personalization',
+    status: 'complete',
+    deliverables: 'Bilingual 5-level/15-tile co-op life board, Focus Hours + CAD/AED currency economy, 4 Sims socio-emotional motives, 3D Plumbob mood indicator, and Pre/Post personalization synthesis.',
+    verification: 'lifeBoard.test.ts + bundle budget check',
   },
 ];
