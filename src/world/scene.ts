@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { ZONES } from '../content/zones';
 import type { Reality, ZoneId } from '../content/types';
 import type {
@@ -52,10 +53,10 @@ type ZoneObject = {
   id: ZoneId;
   group: THREE.Group;
   materials: THREE.MeshStandardMaterial[];
-  ring: THREE.Mesh;
-  path: THREE.Mesh;
-  strip: THREE.Mesh;
-  stripMat: THREE.MeshStandardMaterial;
+  ring?: THREE.Mesh;
+  path?: THREE.Mesh;
+  strip?: THREE.Mesh;
+  stripMat?: THREE.MeshStandardMaterial;
   light: THREE.PointLight;
   marker: HTMLButtonElement;
   core?: THREE.Object3D;
@@ -263,6 +264,63 @@ function box(w: number, h: number, d: number, mat: THREE.Material, x = 0, y = 0,
   return mesh;
 }
 
+function batchZoneGroup(
+  group: THREE.Group,
+  dynamicCore: THREE.Object3D | undefined,
+  shadowMats: Set<THREE.Material>,
+): void {
+  const buckets = new Map<THREE.Material, THREE.BufferGeometry[]>();
+  const toRemove: THREE.Mesh[] = [];
+  for (const child of [...group.children]) {
+    if (child === dynamicCore || !(child instanceof THREE.Mesh)) continue;
+    const mat = Array.isArray(child.material) ? child.material[0] : child.material;
+    if (!mat) continue;
+    child.updateMatrix();
+    const geo = child.geometry.index ? child.geometry.toNonIndexed() : child.geometry.clone();
+    geo.applyMatrix4(child.matrix);
+    const list = buckets.get(mat) ?? [];
+    list.push(geo);
+    buckets.set(mat, list);
+    toRemove.push(child);
+  }
+  for (const mesh of toRemove) {
+    mesh.geometry.dispose();
+    group.remove(mesh);
+  }
+  buckets.forEach((geos, mat) => {
+    if (geos.length === 1) {
+      const mesh = new THREE.Mesh(geos[0], mat);
+      mesh.castShadow = shadowMats.has(mat);
+      mesh.receiveShadow = true;
+      group.add(mesh);
+      return;
+    }
+    const merged = mergeGeometries(geos, false);
+    geos.forEach((g) => g.dispose());
+    if (!merged) return;
+    const mesh = new THREE.Mesh(merged, mat);
+    mesh.castShadow = shadowMats.has(mat);
+    mesh.receiveShadow = true;
+    group.add(mesh);
+  });
+}
+
+function colorizeGeo(raw: THREE.BufferGeometry, hex: string, matrix: THREE.Matrix4): THREE.BufferGeometry {
+  const geo = raw.index ? raw.toNonIndexed() : raw.clone();
+  if (raw.index) raw.dispose();
+  geo.applyMatrix4(matrix);
+  const count = geo.getAttribute('position').count;
+  const col = new THREE.Color(hex);
+  const colors = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    colors[i * 3] = col.r;
+    colors[i * 3 + 1] = col.g;
+    colors[i * 3 + 2] = col.b;
+  }
+  geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  return geo;
+}
+
 function buildZone(zoneIndex: number, accent: string): {
   group: THREE.Group; materials: THREE.MeshStandardMaterial[]; textures: THREE.Texture[]; core?: THREE.Object3D;
 } {
@@ -356,6 +414,7 @@ function buildZone(zoneIndex: number, accent: string): {
     }
   }
 
+  batchZoneGroup(group, core, new Set([shell]));
   return { group, materials, textures, core };
 }
 
@@ -372,14 +431,12 @@ function buildAvatar(persona: AvatarPersona) {
   leftLeg.position.set(-0.2, 0.9, 0);
   const leftLegMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.11, 0.9, 10), pantsMat);
   leftLegMesh.position.y = -0.45;
-  leftLegMesh.castShadow = true;
   leftLeg.add(leftLegMesh);
 
   const rightLeg = new THREE.Group();
   rightLeg.position.set(0.2, 0.9, 0);
   const rightLegMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.11, 0.9, 10), pantsMat);
   rightLegMesh.position.y = -0.45;
-  rightLegMesh.castShadow = true;
   rightLeg.add(rightLegMesh);
 
   const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.3, 1.02, 12), coatMat);
@@ -393,7 +450,6 @@ function buildAvatar(persona: AvatarPersona) {
 
   const head = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 14), skinMat);
   head.position.set(0, 2.22, 0);
-  head.castShadow = true;
 
   const hair = new THREE.Mesh(new THREE.SphereGeometry(0.295, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.54), hairMat);
   hair.position.set(0, 2.25, -0.02);
@@ -402,14 +458,12 @@ function buildAvatar(persona: AvatarPersona) {
   leftArm.position.set(-0.48, 1.82, 0);
   const leftArmMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.085, 0.8, 10), coatMat);
   leftArmMesh.position.y = -0.36;
-  leftArmMesh.castShadow = true;
   leftArm.add(leftArmMesh);
 
   const rightArm = new THREE.Group();
   rightArm.position.set(0.48, 1.82, 0);
   const rightArmMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.085, 0.8, 10), coatMat);
   rightArmMesh.position.y = -0.36;
-  rightArmMesh.castShadow = true;
   rightArm.add(rightArmMesh);
 
   const beacon = new THREE.Mesh(
@@ -421,20 +475,14 @@ function buildAvatar(persona: AvatarPersona) {
 
   const plumbobMat = standard('#E0A458', {
     emissive: new THREE.Color('#E0A458'),
-    emissiveIntensity: 0.95,
-    roughness: 0.18,
+    emissiveIntensity: 1.0,
+    roughness: 0.2,
     metalness: 0.35,
+    flatShading: true,
   });
-  const plumbob = new THREE.Group();
+  const plumbob = new THREE.Mesh(new THREE.OctahedronGeometry(0.24, 0), plumbobMat);
   plumbob.position.set(0, 3.12, 0);
-  const plumbobCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.23, 0), plumbobMat);
-  plumbobCore.scale.set(0.82, 1.4, 0.82);
-  const plumbobHalo = new THREE.Mesh(
-    new THREE.OctahedronGeometry(0.3, 0),
-    new THREE.MeshBasicMaterial({ color: '#ffffff', wireframe: true, transparent: true, opacity: 0.32 }),
-  );
-  plumbobHalo.scale.set(0.82, 1.4, 0.82);
-  plumbob.add(plumbobCore, plumbobHalo);
+  plumbob.scale.set(0.82, 1.4, 0.82);
 
   root.add(leftLeg, rightLeg, torso, collar, head, hair, leftArm, rightArm, beacon, plumbob);
   return {
@@ -476,16 +524,13 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
 
   const pmrem = new THREE.PMREMGenerator(renderer);
   pmrem.compileEquirectangularShader();
-  let skyTex = buildSkyTexture(options.lighting);
-  const skyMat = new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false, depthWrite: false });
+  const envCache = new Map<LightingPreset, { sky: THREE.CanvasTexture; env: THREE.WebGLRenderTarget }>();
+  const skyMat = new THREE.MeshBasicMaterial({ map: null, side: THREE.BackSide, fog: false, depthWrite: false });
   const skyDome = new THREE.Mesh(new THREE.SphereGeometry(220, 32, 20), skyMat);
   scene.add(skyDome);
-  let envTarget: THREE.WebGLRenderTarget | null = null;
   const envScene = new THREE.Scene();
-  const envDome = new THREE.Mesh(
-    new THREE.SphereGeometry(40, 16, 12),
-    new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide }),
-  );
+  const envMat = new THREE.MeshBasicMaterial({ map: null, side: THREE.BackSide });
+  const envDome = new THREE.Mesh(new THREE.SphereGeometry(40, 16, 12), envMat);
   envScene.add(envDome);
 
   const camera = new THREE.PerspectiveCamera(48, container.clientWidth / Math.max(1, container.clientHeight), 0.1, 500);
@@ -512,13 +557,16 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
   ground.receiveShadow = true;
   scene.add(ground);
 
-  const shore = new THREE.Mesh(
-    new THREE.RingGeometry(CAMPUS_RADIUS + 0.7, CAMPUS_RADIUS + 1.4, 72),
-    standard('#3b4652', { roughness: 0.7 }),
+  const hardscapeGeos: THREE.BufferGeometry[] = [];
+  const rotFlat = new THREE.Matrix4().makeRotationX(-Math.PI / 2);
+
+  hardscapeGeos.push(
+    colorizeGeo(
+      new THREE.RingGeometry(CAMPUS_RADIUS + 0.7, CAMPUS_RADIUS + 1.4, 72),
+      '#3b4652',
+      new THREE.Matrix4().makeTranslation(0, 0.01, 0).multiply(rotFlat),
+    ),
   );
-  shore.rotation.x = -Math.PI / 2;
-  shore.position.y = 0.01;
-  scene.add(shore);
 
   const waterMat = standard('#102631', { roughness: 0.22, metalness: 0.68 });
   const water = new THREE.Mesh(new THREE.RingGeometry(CAMPUS_RADIUS + 1.3, 140, 72), waterMat);
@@ -527,40 +575,51 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
   water.receiveShadow = true;
   scene.add(water);
 
-  const plaza = new THREE.Mesh(new THREE.CircleGeometry(26, 72), standard(COLORS.plaza, { roughness: 0.9 }));
-  plaza.rotation.x = -Math.PI / 2;
-  plaza.position.y = 0.02;
-  plaza.receiveShadow = true;
-  scene.add(plaza);
+  hardscapeGeos.push(
+    colorizeGeo(
+      new THREE.CircleGeometry(26, 72),
+      COLORS.plaza,
+      new THREE.Matrix4().makeTranslation(0, 0.02, 0).multiply(rotFlat),
+    ),
+    colorizeGeo(
+      new THREE.RingGeometry(4.0, 4.55, 64),
+      '#3b4550',
+      new THREE.Matrix4().makeTranslation(0, 0.04, 0).multiply(rotFlat),
+    ),
+  );
 
   const pathMat = standard(COLORS.path, { roughness: 0.85 });
-  const poolCurb = new THREE.Mesh(
-    new THREE.RingGeometry(4.0, 4.55, 64),
-    standard('#3b4550', { roughness: 0.68, metalness: 0.2 }),
-  );
-  poolCurb.rotation.x = -Math.PI / 2;
-  poolCurb.position.y = 0.04;
-  scene.add(poolCurb);
-
   const poolWaterMat = standard('#143545', { roughness: 0.08, metalness: 0.82, envMapIntensity: 1.5 });
   const poolWater = new THREE.Mesh(new THREE.CircleGeometry(4.0, 64), poolWaterMat);
   poolWater.rotation.x = -Math.PI / 2;
   poolWater.position.y = 0.035;
   scene.add(poolWater);
 
-  const ringCentral = new THREE.Mesh(new THREE.RingGeometry(3.4, 3.85, 64), standard('#E0A458', { emissive: new THREE.Color('#E0A458'), emissiveIntensity: 0.55 }));
-  ringCentral.rotation.x = -Math.PI / 2;
-  ringCentral.position.y = 0.05;
-  scene.add(ringCentral);
+  const staticAccentGeos: THREE.BufferGeometry[] = [
+    colorizeGeo(
+      new THREE.RingGeometry(3.4, 3.85, 64),
+      '#E0A458',
+      new THREE.Matrix4().makeTranslation(0, 0.05, 0).multiply(rotFlat),
+    ),
+  ];
+
   const monumentMat = standard('#E0A458', { emissive: new THREE.Color('#E0A458'), emissiveIntensity: 0.75, roughness: 0.35, metalness: 0.4 });
-  const monument = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.9, 11, 6), monumentMat);
-  monument.position.y = 5.5;
-  monument.castShadow = true;
-  scene.add(monument);
-  const crown = new THREE.Mesh(new THREE.TorusGeometry(2.2, 0.07, 8, 64), monumentMat);
-  crown.rotation.x = Math.PI / 2;
-  crown.position.y = 11;
-  scene.add(crown);
+  const pillarGeo = new THREE.CylinderGeometry(0.35, 0.9, 11, 6);
+  const pillarNonIdx = pillarGeo.toNonIndexed();
+  pillarGeo.dispose();
+  pillarNonIdx.applyMatrix4(new THREE.Matrix4().makeTranslation(0, 5.5, 0));
+  const crownGeo = new THREE.TorusGeometry(2.2, 0.07, 8, 64);
+  const crownNonIdx = crownGeo.toNonIndexed();
+  crownGeo.dispose();
+  crownNonIdx.applyMatrix4(new THREE.Matrix4().makeTranslation(0, 11, 0).multiply(rotFlat));
+  const mergedMonument = mergeGeometries([pillarNonIdx, crownNonIdx], false);
+  pillarNonIdx.dispose();
+  crownNonIdx.dispose();
+  if (mergedMonument) {
+    const monumentMesh = new THREE.Mesh(mergedMonument, monumentMat);
+    monumentMesh.castShadow = true;
+    scene.add(monumentMesh);
+  }
 
   // Instanced pathway bollards with glowing caps + 2-tier courtyard trees
   const bollardPositions: [number, number][] = [];
@@ -597,7 +656,7 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
     dummy.updateMatrix();
     bollardCapInst.setMatrixAt(i, dummy.matrix);
   });
-  bollardInst.castShadow = true;
+  bollardCapInst.updateMatrixWorld();
   scene.add(bollardInst, bollardCapInst);
 
   const treeCoords: [number, number, number][] = [];
@@ -641,10 +700,8 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
     dummy.updateMatrix();
     canopyUpperInst.setMatrixAt(i, dummy.matrix);
   });
-  trunkInst.castShadow = true;
   canopyLowerInst.castShadow = true;
   canopyLowerInst.receiveShadow = true;
-  canopyUpperInst.castShadow = true;
   scene.add(trunkInst, canopyLowerInst, canopyUpperInst);
 
   // Floating ambient light motes
@@ -665,6 +722,17 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
   scene.add(motes);
 
   const zoneTextures: THREE.Texture[] = [];
+  const activeRingMat = standard('#E0A458', {
+    emissive: new THREE.Color('#E0A458'),
+    emissiveIntensity: 1.25,
+    transparent: true,
+    opacity: 0.75,
+    side: THREE.DoubleSide,
+  });
+  const activeRingMesh = new THREE.Mesh(new THREE.RingGeometry(8.05, 8.55, 64), activeRingMat);
+  activeRingMesh.rotation.x = -Math.PI / 2;
+  activeRingMesh.position.y = 0.068;
+  scene.add(activeRingMesh);
 
   const objects = new Map<ZoneId, ZoneObject>();
 
@@ -679,22 +747,57 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
 
     const dist = Math.hypot(x, z);
     const angle = Math.atan2(z, x);
-    const path = new THREE.Mesh(new THREE.BoxGeometry(dist - 5, 0.08, 2.6), pathMat);
-    path.position.set(Math.cos(angle) * (dist / 2 + 1), 0.04, Math.sin(angle) * (dist / 2 + 1));
-    path.rotation.y = -angle;
-    path.receiveShadow = true;
-    scene.add(path);
+    let path: THREE.Mesh | undefined;
+    let ring: THREE.Mesh | undefined;
+    let strip: THREE.Mesh | undefined;
+    let stripMat: THREE.MeshStandardMaterial | undefined;
 
-    const stripMat = standard(zone.accent, { emissive: new THREE.Color(zone.accent), emissiveIntensity: 1.1, roughness: 0.3 });
-    const strip = new THREE.Mesh(new THREE.BoxGeometry(dist - 6, 0.03, 0.14), stripMat);
-    strip.position.set(Math.cos(angle) * (dist / 2 + 1), 0.1, Math.sin(angle) * (dist / 2 + 1));
-    strip.rotation.y = -angle;
-    scene.add(strip);
+    const pathGeo = new THREE.BoxGeometry(dist - 5, 0.08, 2.6);
+    const stripGeo = new THREE.BoxGeometry(dist - 6, 0.03, 0.14);
+    const ringGeo = new THREE.RingGeometry(8.2, 8.5, 64);
 
-    const ring = new THREE.Mesh(new THREE.RingGeometry(8.2, 8.5, 64), standard(zone.accent, { emissive: new THREE.Color(zone.accent), emissiveIntensity: 0.25, transparent: true, opacity: 0.45, side: THREE.DoubleSide }));
-    ring.rotation.x = -Math.PI / 2;
-    ring.position.set(x, 0.06, z);
-    scene.add(ring);
+    if (zone.reality === 'horizon') {
+      path = new THREE.Mesh(pathGeo, pathMat);
+      path.position.set(Math.cos(angle) * (dist / 2 + 1), 0.04, Math.sin(angle) * (dist / 2 + 1));
+      path.rotation.y = -angle;
+      path.receiveShadow = true;
+      scene.add(path);
+
+      stripMat = standard(zone.accent, { emissive: new THREE.Color(zone.accent), emissiveIntensity: 1.1, roughness: 0.3 });
+      strip = new THREE.Mesh(stripGeo, stripMat);
+      strip.position.set(Math.cos(angle) * (dist / 2 + 1), 0.1, Math.sin(angle) * (dist / 2 + 1));
+      strip.rotation.y = -angle;
+      scene.add(strip);
+
+      ring = new THREE.Mesh(ringGeo, standard(zone.accent, { emissive: new THREE.Color(zone.accent), emissiveIntensity: 0.25, transparent: true, opacity: 0.45, side: THREE.DoubleSide }));
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.set(x, 0.06, z);
+      scene.add(ring);
+    } else {
+      hardscapeGeos.push(
+        colorizeGeo(
+          pathGeo,
+          COLORS.path,
+          new THREE.Matrix4()
+            .makeTranslation(Math.cos(angle) * (dist / 2 + 1), 0.04, Math.sin(angle) * (dist / 2 + 1))
+            .multiply(new THREE.Matrix4().makeRotationY(-angle)),
+        ),
+      );
+      staticAccentGeos.push(
+        colorizeGeo(
+          stripGeo,
+          zone.accent,
+          new THREE.Matrix4()
+            .makeTranslation(Math.cos(angle) * (dist / 2 + 1), 0.1, Math.sin(angle) * (dist / 2 + 1))
+            .multiply(new THREE.Matrix4().makeRotationY(-angle)),
+        ),
+        colorizeGeo(
+          ringGeo,
+          zone.accent,
+          new THREE.Matrix4().makeTranslation(x, 0.06, z).multiply(rotFlat),
+        ),
+      );
+    }
 
     const light = new THREE.PointLight(zone.accent, 12, 24, 2);
     light.position.set(x, 7, z);
@@ -721,6 +824,31 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
       core: built.core,
     });
   });
+
+  if (hardscapeGeos.length) {
+    const mergedHard = mergeGeometries(hardscapeGeos, false);
+    hardscapeGeos.forEach((g) => g.dispose());
+    if (mergedHard) {
+      const hardMesh = new THREE.Mesh(
+        mergedHard,
+        new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.88, metalness: 0.08 }),
+      );
+      hardMesh.receiveShadow = true;
+      scene.add(hardMesh);
+    }
+  }
+
+  if (staticAccentGeos.length) {
+    const mergedAccents = mergeGeometries(staticAccentGeos, false);
+    staticAccentGeos.forEach((g) => g.dispose());
+    if (mergedAccents) {
+      const accentMesh = new THREE.Mesh(
+        mergedAccents,
+        new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }),
+      );
+      scene.add(accentMesh);
+    }
+  }
 
   // Articulated walkable avatar & ground click-to-walk waypoint ring
   const avatar = buildAvatar(options.avatar);
@@ -770,19 +898,18 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
     fill.intensity = cfg.fillInt;
     renderer.toneMappingExposure = cfg.exposure;
 
-    const nextSky = buildSkyTexture(preset);
-    skyMat.map = nextSky;
-    skyMat.needsUpdate = true;
-    (envDome.material as THREE.MeshBasicMaterial).map = nextSky;
-    envDome.material.needsUpdate = true;
-    if (skyTex !== nextSky) {
-      skyTex.dispose();
-      skyTex = nextSky;
+    let cached = envCache.get(preset);
+    if (!cached) {
+      const sky = buildSkyTexture(preset);
+      envMat.map = sky;
+      envMat.needsUpdate = true;
+      const env = pmrem.fromScene(envScene, 0.04);
+      cached = { sky, env };
+      envCache.set(preset, cached);
     }
-    const nextEnv = pmrem.fromScene(envScene, 0.04);
-    scene.environment = nextEnv.texture;
-    envTarget?.dispose();
-    envTarget = nextEnv;
+    skyMat.map = cached.sky;
+    skyMat.needsUpdate = true;
+    scene.environment = cached.env.texture;
   }
   applyLighting(options.lighting);
 
@@ -812,12 +939,18 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
   }
 
   function applyZoneEmphasizing() {
+    const activeZoneObj = ZONES.find((z) => z.id === active);
+    if (activeZoneObj) {
+      activeRingMesh.position.set(activeZoneObj.position[0], 0.068, activeZoneObj.position[1]);
+      activeRingMat.color.set(activeZoneObj.accent);
+      activeRingMat.emissive.set(activeZoneObj.accent);
+    }
     objects.forEach((obj, key) => {
       const isActive = key === active;
       const isHovered = key === hovered;
       obj.marker.classList.toggle('is-active', isActive);
-      (obj.ring.material as THREE.MeshStandardMaterial).emissiveIntensity = isActive ? 1.15 : 0.25;
-      obj.stripMat.emissiveIntensity = isActive ? 1.6 : isHovered ? 1.2 : 0.35;
+      if (obj.ring) (obj.ring.material as THREE.MeshStandardMaterial).emissiveIntensity = isActive ? 1.15 : 0.25;
+      if (obj.stripMat) obj.stripMat.emissiveIntensity = isActive ? 1.6 : isHovered ? 1.2 : 0.35;
       obj.light.intensity = isActive ? 18 : 9;
     });
   }
@@ -853,9 +986,9 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
       if (!zone) return;
       const hidden = next === 'current' && zone.reality === 'horizon';
       obj.group.visible = !hidden;
-      obj.ring.visible = !hidden;
-      obj.path.visible = !hidden;
-      obj.strip.visible = !hidden;
+      if (obj.ring) obj.ring.visible = !hidden;
+      if (obj.path) obj.path.visible = !hidden;
+      if (obj.strip) obj.strip.visible = !hidden;
       obj.light.visible = !hidden;
       obj.marker.classList.toggle('is-dimmed', hidden);
       obj.marker.disabled = hidden;
@@ -965,8 +1098,8 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
           return;
         }
       }
-      // Otherwise check ground/plaza click-to-walk via A*
-      const groundHits = raycaster.intersectObjects([ground, plaza], false);
+      // Otherwise check ground click-to-walk via A*
+      const groundHits = raycaster.intersectObjects([ground], false);
       if (groundHits.length) {
         const pt = groundHits[0].point;
         if (Math.hypot(pt.x, pt.z) <= CAMPUS_RADIUS) {
@@ -1198,11 +1331,12 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
     if (!reduced) {
       const t = now * 0.0004;
       const pulse = 0.22 * Math.sin(now * 0.0028);
+      activeRingMat.emissiveIntensity = 1.25 + pulse * 1.6;
       objects.forEach((obj, key) => {
         if (obj.core && obj.core.rotation) { obj.core.rotation.y = t; obj.core.rotation.x = t * 0.4; }
         if (key === active) {
-          (obj.ring.material as THREE.MeshStandardMaterial).emissiveIntensity = 1.15 + pulse;
-          obj.stripMat.emissiveIntensity = 1.6 + pulse * 1.4;
+          if (obj.ring) (obj.ring.material as THREE.MeshStandardMaterial).emissiveIntensity = 1.15 + pulse;
+          if (obj.stripMat) obj.stripMat.emissiveIntensity = 1.6 + pulse * 1.4;
         }
       });
       if (waypointRing.visible) {
@@ -1302,9 +1436,12 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
         }
       });
       zoneTextures.forEach((t) => t.dispose());
-      skyTex.dispose();
-      envTarget?.dispose();
-      (envDome.material as THREE.MeshBasicMaterial).dispose();
+      envCache.forEach((entry) => {
+        entry.sky.dispose();
+        entry.env.dispose();
+      });
+      envCache.clear();
+      envMat.dispose();
       envDome.geometry.dispose();
       pmrem.dispose();
       groundMat.map?.dispose();

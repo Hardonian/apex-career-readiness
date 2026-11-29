@@ -1,5 +1,13 @@
 # Release notes
 
+## v1.2.1 — static mesh batching, PBR sky/facade polish & automated Pages deployment
+
+Visual polish, WebGL draw-call optimization, and automated delivery release (preserves `0 / 9` verified HCT institutional pilot gates verbatim):
+
+- **Static Station Geometry Batching & Sky/PMREM Cache (`src/world/scene.ts`)**: Merged static architectural meshes per material in `buildZone` via `mergeGeometries` and scoped shadow casters to primary structural masses, cutting WebGL draw calls from `85–86` to within `KPI_TARGETS.maxDrawCalls` (`≤ 65`) across all stations; cached per-preset sky textures and `PMREMGenerator` environment maps.
+- **PBR Campus & Avatar Polish**: Added procedural sky dome gradients (`Night`/`Dusk`/`Day`), lit architectural window facade textures, central reflecting pool, two-tier instanced trees, glowing bollard caps, subtle light motes, and cylindrical/spherical avatar geometry with dual-layer Plumbob halo.
+- **Telemetry Copy Sync & Auto-Deploy (`KpiMilestoneModal.tsx`, `deploy-pages.yml`)**: Updated milestone boundary copy to `M1`–`M6` and enabled automatic GitHub Pages deployments on pushes to `main` alongside `npm audit`.
+
 ## v1.2.0 — multi-level Career Life Board, Sims socio-emotional equilibrium & pre/post personalization
 
 Adds a bilingual English/Arabic (RTL) co-op simulation fusing a 5-level sequential career board with Sims socio-emotional equilibrium and Pre→Post learner personalization, lazy code-split to preserve initial load budgets while keeping all institutional pilot gates unchanged (`0 / 9` verified):

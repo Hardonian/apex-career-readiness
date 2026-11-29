@@ -300,7 +300,7 @@ export function App() {
       />
 
       <footer className="statusbar">
-        <span>APEX · v1.2.0</span>
+        <span>APEX · v1.2.1</span>
         <span>Pilot gates <strong>{GATE_BASELINE.verified}/{GATE_BASELINE.total}</strong> verified</span>
         <span>Evidence records <strong>{GATE_BASELINE.recordsVerified}/{GATE_BASELINE.recordsTotal}</strong> verified</span>
         <span>Vault PDFs <strong>{VAULT_RECEIPT.present}/{VAULT_RECEIPT.required}</strong> present</span>

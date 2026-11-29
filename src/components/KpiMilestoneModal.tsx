@@ -67,7 +67,7 @@ export function KpiMilestoneModal({
         </div>
 
         <div className="notice">
-          <strong>Boundary rule:</strong> These are software &amp; 3D simulation engineering milestones (<code>M1</code>–<code>M5</code>).
+          <strong>Boundary rule:</strong> These are software &amp; 3D simulation engineering milestones (<code>M1</code>–<code>M6</code>).
           They do <strong>not</strong> promote HCT institutional pilot gates ({GATE_BASELINE.verified}/{GATE_BASELINE.total} verified).
         </div>
 
@@ -123,7 +123,7 @@ export function KpiMilestoneModal({
         </div>
 
         <div className="ev-drawer__section">
-          <h3>Development Milestones (M1–M5)</h3>
+          <h3>Development Milestones (M1–M6)</h3>
           <ol className="milestone-list">
             {DEV_MILESTONES.map((m) => (
               <li key={m.id} className="milestone-card">
