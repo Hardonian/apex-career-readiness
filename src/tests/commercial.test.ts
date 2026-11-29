@@ -1,5 +1,13 @@
 import { describe, it, expect } from 'vitest';
-import { calculate, SCENARIOS, BASE_INPUTS, UNRESOLVED_TERMS } from '../lib/commercial';
+import {
+  calculate,
+  detectScenario,
+  matchesScenario,
+  SCENARIOS,
+  BASE_INPUTS,
+  UNRESOLVED_TERMS,
+  FORMULAS,
+} from '../lib/commercial';
 
 describe('commercial simulator', () => {
   it('starts from unresolved zero-value terms rather than invented market data', () => {
@@ -58,5 +66,38 @@ describe('commercial simulator', () => {
     const e = calculate(SCENARIOS.expansion);
     expect(c.grossRevenue).toBeLessThan(b.grossRevenue);
     expect(b.grossRevenue).toBeLessThan(e.grossRevenue);
+  });
+
+  it('computes single-institution pilotCost using one institution active learners', () => {
+    const r = calculate(SCENARIOS.base);
+    const oneInstActive = SCENARIOS.base.eligiblePerInstitution * SCENARIOS.base.adoptionRate * SCENARIOS.base.activeRate;
+    const expectedPilot =
+      SCENARIOS.base.implementationPerInstitution +
+      oneInstActive * SCENARIOS.base.supportPerActiveLearner +
+      SCENARIOS.base.localizationCost;
+    expect(r.pilotCost).toBeCloseTo(expectedPilot);
+    expect(FORMULAS.some((f) => f.label.toLowerCase().includes('pilot cost'))).toBe(true);
+  });
+
+  it('clamps negative and non-finite inputs safely to zero', () => {
+    const r = calculate({
+      ...BASE_INPUTS,
+      institutions: -5,
+      eligiblePerInstitution: Number.NaN,
+      adoptionRate: Number.POSITIVE_INFINITY,
+      revenuePerActiveLearner: -100,
+      localizationCost: -500,
+    });
+    expect(r.eligibleLearners).toBe(0);
+    expect(r.grossRevenue).toBe(0);
+    expect(r.totalCost).toBe(0);
+    expect(Number.isNaN(r.contributionMargin)).toBe(false);
+  });
+
+  it('detects unresolved, preset, and custom commercial input states', () => {
+    expect(matchesScenario(BASE_INPUTS, BASE_INPUTS)).toBe(true);
+    expect(detectScenario(BASE_INPUTS)).toBe('unresolved');
+    expect(detectScenario(SCENARIOS.base)).toBe('base');
+    expect(detectScenario({ ...SCENARIOS.base, institutions: 7 })).toBe('custom');
   });
 });

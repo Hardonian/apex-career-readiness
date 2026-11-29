@@ -53,8 +53,8 @@ export const EVIDENCE: EvidenceRef[] = [
     id: 'EV-007',
     claim: 'Six named HCT source documents exist in the originating request.',
     state: 'blocked',
-    source: 'Shared ChatGPT conversation request text (visible portion) and master directive',
-    detail: '01_Pre_Job_Description.pdf, 02_Pre_Resume.pdf, 03_Post_Resume.pdf, 04_Post_Placement_Report.pdf, 05_Presenter_Cue_Card.pdf, 06_Facilitator_Run_Sheet.pdf. Files were not available in this workspace, so no content is derived from them. The Fieldwork mirror recovered 2026-11-29 contains omar-* / marian-* scenario PDFs; those are not these six documents and do not satisfy these slots.',
+    source: 'Shared ChatGPT conversation request text (visible portion) and private vault Hardonian/apex-readiness-evidence',
+    detail: '01_Pre_Job_Description.pdf, 02_Pre_Resume.pdf, 03_Post_Resume.pdf, 04_Post_Placement_Report.pdf, 05_Presenter_Cue_Card.pdf, 06_Facilitator_Run_Sheet.pdf. Tracked via SHA-256 manifest in the private vault (0 of 6 present in receipt); no content is derived here. The Fieldwork mirror recovered 2026-11-29 contains omar-* / marian-* scenario PDFs; those are not these six documents and do not satisfy these slots.',
   },
   {
     id: 'EV-008',

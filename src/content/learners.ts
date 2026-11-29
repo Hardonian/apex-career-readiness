@@ -1,13 +1,46 @@
-import type { LearnerJourney } from './types';
+import type { DocumentSlot, LearnerJourney, VaultDocStatus } from './types';
+import vaultVerification from './vaultVerification.json';
 
-export const DOCUMENTS = [
-  { file: '01_Pre_Job_Description.pdf', label: 'Pre · job description', status: 'required' as const, use: 'Defines the target role and competency demand.' },
-  { file: '02_Pre_Resume.pdf', label: 'Pre · resume', status: 'required' as const, use: 'Baseline learner document before coaching.' },
-  { file: '03_Post_Resume.pdf', label: 'Post · resume', status: 'required' as const, use: 'Revised document for documented comparison.' },
-  { file: '04_Post_Placement_Report.pdf', label: 'Post · placement report', status: 'required' as const, use: 'Documented outcome of the placement process.' },
-  { file: '05_Presenter_Cue_Card.pdf', label: 'Presenter cue card', status: 'required' as const, use: 'Authorised presenter talking points.' },
-  { file: '06_Facilitator_Run_Sheet.pdf', label: 'Facilitator run sheet', status: 'required' as const, use: 'Session procedure and facilitation controls.' },
+interface DocumentMeta {
+  id: string;
+  file: string;
+  label: string;
+  use: string;
+}
+
+const DOCUMENT_META: DocumentMeta[] = [
+  { id: 'DOC-01', file: '01_Pre_Job_Description.pdf', label: 'Pre · job description', use: 'Defines the target role and competency demand.' },
+  { id: 'DOC-02', file: '02_Pre_Resume.pdf', label: 'Pre · resume', use: 'Baseline learner document before coaching.' },
+  { id: 'DOC-03', file: '03_Post_Resume.pdf', label: 'Post · resume', use: 'Revised document for documented comparison.' },
+  { id: 'DOC-04', file: '04_Post_Placement_Report.pdf', label: 'Post · placement report', use: 'Documented outcome of the placement process.' },
+  { id: 'DOC-05', file: '05_Presenter_Cue_Card.pdf', label: 'Presenter cue card', use: 'Authorised presenter talking points.' },
+  { id: 'DOC-06', file: '06_Facilitator_Run_Sheet.pdf', label: 'Facilitator run sheet', use: 'Session procedure and facilitation controls.' },
 ];
+
+export const VAULT_RECEIPT = {
+  repo: 'Hardonian/apex-readiness-evidence',
+  verifiedAt: vaultVerification.verified_at,
+  present: vaultVerification.present,
+  required: vaultVerification.required,
+  unexpectedFiles: vaultVerification.unexpected_files,
+  note: vaultVerification.note,
+} as const;
+
+export const DOCUMENTS: DocumentSlot[] = DOCUMENT_META.map((meta) => {
+  const entry = vaultVerification.documents.find((d) => d.id === meta.id);
+  const vaultStatus = (entry?.status ?? 'missing') as VaultDocStatus;
+  return {
+    id: meta.id,
+    file: meta.file,
+    label: meta.label,
+    status: vaultStatus === 'present' ? 'available' : 'required',
+    vaultStatus,
+    sha256: entry?.sha256 ?? null,
+    bytes: entry?.bytes ?? null,
+    hashLocked: Boolean(entry?.hash_locked),
+    use: meta.use,
+  };
+});
 
 export const JOURNEYS: LearnerJourney[] = [
   {

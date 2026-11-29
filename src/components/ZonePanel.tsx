@@ -62,11 +62,22 @@ export function ZonePanel({ zoneId, reality, onSelect }: { zoneId: ZoneId; reali
       </div>
 
       <div className="zone-nav" aria-label="Zones">
-        {ZONES.map((z) => (
-          <button key={z.id} onClick={() => onSelect(z.id)} className={z.id === zone.id ? 'is-active' : ''} title={z.title}>
-            {String(z.index).padStart(2, '0')}
-          </button>
-        ))}
+        {ZONES.map((z) => {
+          const disabled = reality === 'current' && z.reality === 'horizon';
+          return (
+            <button
+              key={z.id}
+              type="button"
+              disabled={disabled}
+              onClick={() => onSelect(z.id)}
+              className={z.id === zone.id ? 'is-active' : ''}
+              title={disabled ? `Switch to Future horizon to inspect ${z.title}` : z.title}
+              aria-label={disabled ? `${z.title} (Future horizon only)` : z.title}
+            >
+              {String(z.index).padStart(2, '0')}
+            </button>
+          );
+        })}
       </div>
     </aside>
   );

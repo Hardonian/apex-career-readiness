@@ -57,10 +57,17 @@ export interface Gate {
   lastVerified: string;
 }
 
+export type VaultDocStatus = 'missing' | 'present' | 'hash-mismatch' | 'invalid-pdf';
+
 export interface DocumentSlot {
+  id: string;
   file: string;
   label: string;
   status: 'required' | 'available';
+  vaultStatus: VaultDocStatus;
+  sha256: string | null;
+  bytes: number | null;
+  hashLocked: boolean;
   use: string;
 }
 

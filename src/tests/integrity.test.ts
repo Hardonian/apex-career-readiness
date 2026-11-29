@@ -1,11 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import { GATES, GATE_BASELINE, gateCounts } from '../content/gates';
-import { EVIDENCE, evidenceById } from '../content/evidence';
+import { EVIDENCE, evidenceById, isCurrent } from '../content/evidence';
 import { ZONES } from '../content/zones';
-import { JOURNEYS, DOCUMENTS } from '../content/learners';
+import { JOURNEYS, DOCUMENTS, VAULT_RECEIPT } from '../content/learners';
 import { PATHWAYS } from '../content/strategy';
 import { MODES } from '../content/modes';
 import { REPOS } from '../content/repos';
+import { PRESENTER_OPENING, TALKING_POINTS, DO_NOT_SAY } from '../content/presenter';
 
 describe('evidence integrity', () => {
   it('preserves the live 0-of-9 baseline without promotion', () => {
@@ -32,9 +33,14 @@ describe('evidence integrity', () => {
     expect(text).not.toMatch(/score\s*[:=]\s*\d/i);
   });
 
-  it('tracks all six source documents as required', () => {
+  it('tracks all six source documents as required and synced with vault receipt', () => {
     expect(DOCUMENTS).toHaveLength(6);
+    expect(DOCUMENTS.map((d) => d.id)).toEqual(['DOC-01', 'DOC-02', 'DOC-03', 'DOC-04', 'DOC-05', 'DOC-06']);
     expect(DOCUMENTS.every((d) => d.status === 'required')).toBe(true);
+    expect(DOCUMENTS.every((d) => d.vaultStatus === 'missing')).toBe(true);
+    expect(VAULT_RECEIPT.present).toBe(0);
+    expect(VAULT_RECEIPT.required).toBe(6);
+    expect(VAULT_RECEIPT.unexpectedFiles).toEqual([]);
   });
 
   it('keeps corporate development pathways explicitly exploratory', () => {
@@ -67,5 +73,22 @@ describe('evidence integrity', () => {
     expect(REPOS).toHaveLength(3);
     expect(REPOS.filter((r) => r.visibility === 'public' && r.url !== null)).toHaveLength(2);
     expect(REPOS.find((r) => r.id === 'vault')?.url).toBeNull();
+  });
+
+  it('separates current-reality states from horizon-only states consistently', () => {
+    expect(isCurrent('verified')).toBe(true);
+    expect(isCurrent('vendor-reported')).toBe(true);
+    expect(isCurrent('available-unvalidated')).toBe(true);
+    expect(isCurrent('blocked')).toBe(true);
+    expect(isCurrent('proposed')).toBe(false);
+    expect(isCurrent('planned')).toBe(false);
+    expect(isCurrent('illustrative')).toBe(false);
+  });
+
+  it('keeps presenter cue content free of invented percentages or scores', () => {
+    const presenterText = JSON.stringify({ PRESENTER_OPENING, TALKING_POINTS, DO_NOT_SAY });
+    expect(TALKING_POINTS.length).toBeGreaterThan(0);
+    expect(DO_NOT_SAY.length).toBeGreaterThan(0);
+    expect(presenterText).not.toMatch(/\d+\s*%/);
   });
 });

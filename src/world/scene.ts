@@ -358,11 +358,35 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
   }
 
   let dragging = false;
+  let downX = 0;
+  let downY = 0;
   let lastX = 0;
   let lastY = 0;
 
-  const onPointerDown = (e: PointerEvent) => { dragging = true; lastX = e.clientX; lastY = e.clientY; };
-  const onPointerUp = () => { dragging = false; };
+  const visibleZoneGroups = () =>
+    [...objects.values()].filter((o) => o.group.visible).map((o) => o.group);
+
+  const onPointerDown = (e: PointerEvent) => {
+    dragging = true;
+    downX = e.clientX;
+    downY = e.clientY;
+    lastX = e.clientX;
+    lastY = e.clientY;
+  };
+  const onPointerUp = (e: PointerEvent) => {
+    const wasDragging = dragging;
+    dragging = false;
+    if (!wasDragging || e.target !== renderer.domElement) return;
+    if (Math.hypot(e.clientX - downX, e.clientY - downY) < 5) {
+      updatePointer(e);
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(visibleZoneGroups(), true);
+      if (hits.length) {
+        const hitId = hits[0].object.userData.zoneId as ZoneId | undefined;
+        if (hitId) options.onSelect(hitId);
+      }
+    }
+  };
   const onPointerMove = (e: PointerEvent) => {
     updatePointer(e);
     if (dragging) {
@@ -408,7 +432,7 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
     applyCamera();
 
     raycaster.setFromCamera(pointer, camera);
-    const hits = raycaster.intersectObjects([...objects.values()].map((o) => o.group), true);
+    const hits = raycaster.intersectObjects(visibleZoneGroups(), true);
     const nextHover = hits.length ? (hits[0].object.userData.zoneId as ZoneId) : null;
     if (nextHover !== hovered) {
       hovered = nextHover;

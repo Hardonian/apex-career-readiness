@@ -32,4 +32,4 @@ Canonical map: `docs/REPO-MAP.md`. Public app ↔ public Fieldwork mirror ↔ pr
 - An unknown commercial term stays visible as unresolved.
 - Missing source documents are listed, not paraphrased.
 
-The machine-readable version is `src/content/evidence.ts`; `npm test` asserts that gates keep the 0/9 baseline and that no assessment score is present.
+The machine-readable version is `src/content/evidence.ts`; the zero-PII private vault receipt is `src/content/vaultVerification.json` (verified by `npm run sync:evidence -- --verify`). `npm test` asserts that gates keep the 0/9 baseline, `DOC-01`–`DOC-06` remain `required` until verified, and no assessment score is present.

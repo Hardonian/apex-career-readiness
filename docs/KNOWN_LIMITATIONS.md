@@ -3,7 +3,7 @@
 These are genuine external gaps, not concealed defects.
 
 1. **Authentic video is not bundled in this app.** The three recordings and transcripts were recovered in the public Fieldwork mirror; this app links out and never re-encodes. State remains available-unvalidated, never gate evidence.
-2. **Six source PDFs are unavailable.** No pre/post resume, job description, placement report, cue card or run sheet content is derived.
+2. **Six source PDFs are unavailable.** Tracked via `DOC-01`–`DOC-06` in the private companion vault (`Hardonian/apex-readiness-evidence`, currently `0/6` in `src/content/vaultVerification.json`). No pre/post resume, job description, placement report, cue card or run sheet content is derived. The mirror's `omar-*` / `marian-*` scenario PDFs are not those documents.
 3. **No approved HCT competency rubric or calibration result.** All assessment stages are source-required; no score or improvement percentage is displayed.
 4. **No authorized live Yuta API.** The originating request mentions login credentials; none are present here and no client-side integration is implemented.
 5. **Commercial terms are unresolved.** Scenario presets are illustrative parameter sets, not quotes or market research.
