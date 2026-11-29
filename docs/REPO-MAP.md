@@ -1,0 +1,37 @@
+# Connected repositories — canonical map
+
+Baseline verified 2026-11-29. This is the single human-readable description of how the three career-readiness repositories relate. Machine-readable UI data lives in `src/content/repos.ts`; the verifier in `scripts/check-interconnect.py` checks both.
+
+| Repository | Visibility | Role | URL |
+|---|---|---|---|
+| `apex-career-readiness` | public | IDE-first application. All strategic claims, gates, modes and calculations come from `src/content/`. | https://github.com/Hardonian/apex-career-readiness |
+| `hct-ametros-fieldwork` | public | Faithful source mirror of the live Fieldwork campus/workspace plus the unpacked portable presentation pack. Raw material, not validation. | https://github.com/Hardonian/hct-ametros-fieldwork |
+| `apex-readiness-evidence` | private | Access-controlled vault for the six named HCT source documents and their SHA-256 verifier. | https://github.com/Hardonian/apex-readiness-evidence |
+
+## Trust boundaries
+
+- The public app (`apex-career-readiness`) never bundles learner documents or confidential institutional material. It stores filenames as *required slots*, not content.
+- The mirror (`hct-ametros-fieldwork`) contains authentic demonstration artifacts: recordings, scenario PDFs and the shipped portable pack. These are evidence state `available-unvalidated`; they do not promote any pilot gate.
+- The six named source documents in the private vault (`01_Pre_Job_Description.pdf` … `06_Facilitator_Run_Sheet.pdf`, slots DOC-01…DOC-06) are **not** the same files as the mirror's `omar-*` / `marian-*` scenario PDFs. Substituting one for the other would be false evidence.
+- The live `chatgpt.site` deployment is not controlled by any of these repos. Fourteen known broken paths (12 downloads, `simulator.js`, `world.js`) are recorded in the mirror README as an outstanding republish action; the app reports the live baseline as found, not as repaired.
+- Every claim appears once in `src/content/evidence.ts`. Docs and UI reference evidence IDs; no mode keeps its own copy.
+
+## What changed when the mirror arrived
+
+- EV-008 corrected: the three field recordings were previously described as unretrieved. They are now mirrored with per-file SHA-256, but the state remains `available-unvalidated`.
+- EV-007 kept `blocked`: the mirror's scenario PDFs do not satisfy the six named source-document slots.
+- EV-015 added: the recoverable mirror itself is verified.
+- EV-016 added: live-host remediation remains blocked pending republish.
+
+## Verify the interconnection
+
+```bash
+cd /home/scott/ai-lab/apex-career-readiness
+npm run typecheck && npm test && npm run build
+python3 scripts/check-interconnect.py \
+  --app . \
+  --fieldwork /home/scott/ai-lab/hct-ametros-fieldwork \
+  --vault /home/scott/ai-lab/apex-readiness-evidence
+```
+
+The verifier checks local path presence, URL reachability, evidence-register corrections, checksum integrity of the mirror, and that no mirror scenario document has leaked into the private vault under a source-document name. It exits non-zero on any failure.

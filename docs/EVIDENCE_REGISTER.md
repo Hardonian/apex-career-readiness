@@ -11,13 +11,19 @@ Baseline captured 2026-11-28 from the live pilot workspace and campus. This regi
 | EV-005 | Verified | CONNECT fit remains open | live workspace |
 | EV-006 | Verified | Demo outcomes cannot automatically pass gates | live workspace |
 | EV-007 | Blocked | Six named source PDFs identified but not available | request text and directive |
-| EV-008 | Available, unvalidated | Three authentic recordings referenced in film room | live campus |
+| EV-008 | Available, unvalidated | Three recordings mirrored with hashes; not gate evidence | live campus + Fieldwork mirror |
 | EV-009 | Blocked | Live Yuta login referenced but no authorized integration | request text |
 | EV-010 | Blocked | No validated competency score or improvement percentage | absence of rubric and source result |
 | EV-011 | Proposed | Commercial inputs are assumptions, not research | directive sections 8–9 |
 | EV-012 | Vendor-reported | LTI 1.3, Blackboard, AGS, NRPS require testing | directive section 11 |
 | EV-013 | Blocked | Historical reports await original source verification | live workspace |
 | EV-014 | Blocked | Production readiness not assessed | live workspace |
+| EV-015 | Verified | Recoverable Fieldwork source mirror exists with per-file hashes | hct-ametros-fieldwork repo |
+| EV-016 | Blocked | Live deployment out of sync with repaired mirror (12 downloads + 2 modules) | mirror evidence gaps |
+
+## Repository interconnection
+
+Canonical map: `docs/REPO-MAP.md`. Public app ↔ public Fieldwork mirror ↔ private evidence vault, with trust boundaries stated there. The Technical mode now renders this map in-app; `scripts/check-interconnect.py` verifies it.
 
 ## Rules
 

@@ -2,6 +2,7 @@ import { EVIDENCE, STATE_LABEL, isCurrent } from '../content/evidence';
 import { ZONES } from '../content/zones';
 import { DECISION, STRATEGIC_QUESTIONS, PATHWAYS, EXPANSION_MARKETS, INTEGRATION_LAYERS } from '../content/strategy';
 import { GATE_BASELINE } from '../content/gates';
+import { REPOS } from '../content/repos';
 import type { ModeId, Reality } from '../content/types';
 import type { CommercialInputs, ScenarioId } from '../lib/commercial';
 import { CommercialSimulator } from './CommercialSimulator';
@@ -137,6 +138,29 @@ function EvidenceRegister({ reality }: { reality: Reality }) {
   );
 }
 
+function SourceRepositories() {
+  return (
+    <section className="work-panel">
+      <div className="work-panel__head">
+        <div><span className="eyebrow">Connected repositories</span><h2>Where each source of truth lives</h2></div>
+      </div>
+      <div className="qa-grid">
+        {REPOS.map((r) => (
+          <article className="qa-card" key={r.id}>
+            <h3>{r.name}</h3>
+            <p>{r.role}</p>
+            <div className="qa-card__refs">
+              <span>{r.visibility}</span>
+              <span>{r.boundary}</span>
+            </div>
+            {r.url && <a className="outline-link" href={r.url} target="_blank" rel="noreferrer">Open repository ↗</a>}
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Technical({ reality }: { reality: Reality }) {
   return (
     <>
@@ -159,6 +183,7 @@ function Technical({ reality }: { reality: Reality }) {
       </section>
       <GateBoard />
       <EvidenceRegister reality={reality} />
+      <SourceRepositories />
     </>
   );
 }

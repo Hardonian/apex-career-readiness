@@ -54,6 +54,15 @@ One rule governs the whole codebase: **content is defined once in `src/content/`
 
 A persistent **Current Reality / Future Horizon** switch filters every capability by evidence state. Future items never inherit current-product styling.
 
+## Connected repositories
+
+| Repo | Role |
+|---|---|
+| [hct-ametros-fieldwork](https://github.com/Hardonian/hct-ametros-fieldwork) | Recoverable public mirror of the live Fieldwork site and its shipped presentation pack. Demonstration artifacts, not validation. |
+| `apex-readiness-evidence` (private) | Access-controlled vault for the six named source documents and their SHA-256 verifier. Not linked from the public UI. |
+
+The canonical relationship and trust boundaries are in `docs/REPO-MAP.md`. Verify them with `python3 scripts/check-interconnect.py --app . --fieldwork ../hct-ametros-fieldwork --vault ../apex-readiness-evidence`.
+
 ## Deployment
 
 Static output in `dist/`. Any static host works; no server-side secret is required. See `docs/ARCHITECTURE.md` for deployment and rollback notes.

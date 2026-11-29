@@ -2,7 +2,7 @@
 
 These are genuine external gaps, not concealed defects.
 
-1. **Authentic video is not in this repository.** Three recordings are referenced on the live site; original files and transcripts were not retrievable. Link out; do not re-encode.
+1. **Authentic video is not bundled in this app.** The three recordings and transcripts were recovered in the public Fieldwork mirror; this app links out and never re-encodes. State remains available-unvalidated, never gate evidence.
 2. **Six source PDFs are unavailable.** No pre/post resume, job description, placement report, cue card or run sheet content is derived.
 3. **No approved HCT competency rubric or calibration result.** All assessment stages are source-required; no score or improvement percentage is displayed.
 4. **No authorized live Yuta API.** The originating request mentions login credentials; none are present here and no client-side integration is implemented.
@@ -11,7 +11,8 @@ These are genuine external gaps, not concealed defects.
 7. **The ChatGPT conversation is login-walled.** Only the visible request text was recovered. Nothing from the hidden portion is invented.
 8. **No deployment was performed from this repository.** Build and tests are verified locally; deployment requires an explicit host decision.
 9. **3D is not a hard dependency.** Text mode provides equivalent essential information and is automatically selected on WebGL failure.
+10. **The live ChatGPT-hosted deployment is out of sync with the repaired mirror.** Twelve `/campus/downloads/*` paths plus `simulator.js` and `world.js` return 404 there; republishing is an external action (EV-016).
 
 ## What would unblock the next release
 
-Original demo and transcript, the six PDFs, an approved rubric with calibration evidence, confirmed owners for gates G-01 and G-02, and a documented LMS access test.
+Original six named PDFs, an approved rubric with calibration evidence, confirmed owners for gates G-01 and G-02, a documented LMS access test, and republish of the 14 repaired assets to the live host.

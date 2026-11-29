@@ -54,14 +54,15 @@ export const EVIDENCE: EvidenceRef[] = [
     claim: 'Six named HCT source documents exist in the originating request.',
     state: 'blocked',
     source: 'Shared ChatGPT conversation request text (visible portion) and master directive',
-    detail: '01_Pre_Job_Description.pdf, 02_Pre_Resume.pdf, 03_Post_Resume.pdf, 04_Post_Placement_Report.pdf, 05_Presenter_Cue_Card.pdf, 06_Facilitator_Run_Sheet.pdf. Files were not available in this workspace, so no content is derived from them.',
+    detail: '01_Pre_Job_Description.pdf, 02_Pre_Resume.pdf, 03_Post_Resume.pdf, 04_Post_Placement_Report.pdf, 05_Presenter_Cue_Card.pdf, 06_Facilitator_Run_Sheet.pdf. Files were not available in this workspace, so no content is derived from them. The Fieldwork mirror recovered 2026-11-29 contains omar-* / marian-* scenario PDFs; those are not these six documents and do not satisfy these slots.',
   },
   {
     id: 'EV-008',
     claim: 'Authentic Yuta demonstration footage is referenced by the live site.',
     state: 'available-unvalidated',
     source: 'https://hct-ametros-readiness.hardonia.chatgpt.site/campus/ (Film room)',
-    detail: 'The film room exposes three recordings: an English narrated rehearsal, an illustrated Ahmed & Mariam archive, and presentation cutaways. The original video files were not retrieved, so this repository links to the hosted experience rather than copying or re-encoding footage.',
+    detail: 'The film room exposes three recordings: an English narrated rehearsal, an illustrated Ahmed & Mariam archive, and presentation cutaways. Exact original files were recovered in the public Fieldwork mirror with per-file SHA-256; this app still links to the hosted experience, does not re-encode footage and does not treat a recording as validation.',
+    verifiedOn: '2026-11-29',
   },
   {
     id: 'EV-009',
@@ -106,6 +107,21 @@ export const EVIDENCE: EvidenceRef[] = [
     source: 'https://hct-ametros-readiness.hardonia.chatgpt.site/workspace',
     detail: 'Workspace status line reads "Production readiness not assessed".',
     verifiedOn: '2026-11-28',
+  },
+  {
+    id: 'EV-015',
+    claim: 'A recoverable source mirror of the Fieldwork campus and workspace exists with per-file hashes.',
+    state: 'verified',
+    source: 'https://github.com/Hardonian/hct-ametros-fieldwork',
+    detail: 'Mirrored 2026-11-29: live campus/workspace, three captioned recordings, the portable presentation pack and a SHA-256 manifest. Browser check: six stations, 21 film-room elements, zero failed subresources.',
+    verifiedOn: '2026-11-29',
+  },
+  {
+    id: 'EV-016',
+    claim: 'Live deployment remains out of sync with the repaired source mirror.',
+    state: 'blocked',
+    source: 'https://github.com/Hardonian/hct-ametros-fieldwork#evidence-gaps-honest-baseline',
+    detail: 'Twelve /campus/downloads/* paths plus simulator.js and world.js return 404 on the ChatGPT-hosted site. Exact copies exist in the mirror, but the live host has no reachable deploy path from these repos; republish is an external action and does not promote a gate.',
   },
 ];
 

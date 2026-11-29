@@ -5,6 +5,7 @@ import { ZONES } from '../content/zones';
 import { JOURNEYS, DOCUMENTS } from '../content/learners';
 import { PATHWAYS } from '../content/strategy';
 import { MODES } from '../content/modes';
+import { REPOS } from '../content/repos';
 
 describe('evidence integrity', () => {
   it('preserves the live 0-of-9 baseline without promotion', () => {
@@ -53,5 +54,18 @@ describe('evidence integrity', () => {
     expect(EVIDENCE.find((e) => e.id === 'EV-009')?.state).toBe('blocked');
     expect(EVIDENCE.find((e) => e.id === 'EV-007')?.state).toBe('blocked');
     expect(EVIDENCE.find((e) => e.id === 'EV-010')?.state).toBe('blocked');
+  });
+
+  it('keeps the recovered mirror traceable without promoting it to validation', () => {
+    expect(EVIDENCE.find((e) => e.id === 'EV-015')?.state).toBe('verified');
+    expect(EVIDENCE.find((e) => e.id === 'EV-016')?.state).toBe('blocked');
+    expect(EVIDENCE.find((e) => e.id === 'EV-008')?.state).toBe('available-unvalidated');
+    expect(EVIDENCE.find((e) => e.id === 'EV-008')?.detail).toContain('mirror');
+  });
+
+  it('maps three repositories without exposing the private vault URL in public data', () => {
+    expect(REPOS).toHaveLength(3);
+    expect(REPOS.filter((r) => r.visibility === 'public' && r.url !== null)).toHaveLength(2);
+    expect(REPOS.find((r) => r.id === 'vault')?.url).toBeNull();
   });
 });
