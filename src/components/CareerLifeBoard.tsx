@@ -518,7 +518,10 @@ export function CareerLifeBoard({
       </section>
 
       {/* Stage 2: Sims Socio-Emotional & Economy Strip */}
-      <section className="life-board__panel">
+      <section
+        className="life-board__panel sims-panel"
+        style={{ '--mood-glow': moodEval.colorHex } as React.CSSProperties}
+      >
         <div className="sims-economy-head">
           <div className="resource-pills">
             <span className="res-pill res-pill--level">
@@ -624,61 +627,102 @@ export function CareerLifeBoard({
         )}
       </section>
 
-      {/* Stage 3: 5-Level Sequential Life Board & Active Dilemma Card */}
+      {/* Stage 3: 5-Level Sequential Life Map & Active Dilemma Card */}
       <section className="life-board__panel">
         <div className="work-panel__head">
           <div>
-            <span className="eyebrow">{T('Step B · 5-Level Sequential Career Board (15 Tiles)', 'الخطوة ب · لوحة المسار المتدرج من ٥ مراحل (١٥ محطة)')}</span>
+            <span className="eyebrow">{T('Step B · 5-Level Serpentine Career Life Map (15 Tiles)', 'الخطوة ب · خريطة المسار المهني المتدرجة من ٥ مراحل (١٥ محطة)')}</span>
             <h3>{T(`${state.completedNodes.length} of ${ALL_BOARD_NODES.length} tiles resolved`, `تم إنجاز ${state.completedNodes.length} من ${ALL_BOARD_NODES.length} محطة`)}</h3>
+          </div>
+          <div className="life-map__progress" aria-label="Board progress">
+            <div
+              className="life-map__progress-fill"
+              style={{ width: `${Math.round((state.completedNodes.length / ALL_BOARD_NODES.length) * 100)}%` }}
+            />
           </div>
         </div>
 
-        <div className="board-track">
-          {BOARD_LEVELS.map((lvl) => {
+        <div className="life-map">
+          {BOARD_LEVELS.map((lvl, lvlIdx) => {
             const isCurrentLevel = !state.boardCompleted && state.currentLevel === lvl.level;
+            const isLevelDone = state.currentLevel > lvl.level || state.boardCompleted;
+            const levelDoneCount = lvl.nodes.filter((n) => completedMap.has(n.id)).length;
+            const isReversed = lvlIdx % 2 === 1;
+            const showTurnConnector = lvlIdx < BOARD_LEVELS.length - 1;
+            const turnSide = isReversed ? 'left' : 'right';
+
             return (
-              <div
-                key={lvl.level}
-                className={`board-level${isCurrentLevel ? ' is-current' : ''}${state.currentLevel > lvl.level || state.boardCompleted ? ' is-done' : ''}`}
-              >
-                <div className="board-level__head">
-                  <strong>L{lvl.level} · {lvl.weeks[lang]}</strong>
-                  <span>{lvl.title[lang]}</span>
-                  <button
-                    type="button"
-                    className="board-level__zone"
-                    onClick={() => onWalkZone?.(reality === 'horizon' && lvl.horizonZoneId ? lvl.horizonZoneId : lvl.zoneId)}
-                  >
-                    {T('Station', 'المحطة')} →
-                  </button>
+              <div key={lvl.level} className="life-map__band">
+                <div
+                  className={`board-level${isCurrentLevel ? ' is-current' : ''}${isLevelDone ? ' is-done' : ''}${isReversed ? ' board-level--reverse' : ''}`}
+                >
+                  <div className="board-level__head">
+                    <span className="board-level__emblem">L{lvl.level}</span>
+                    <div className="board-level__meta">
+                      <strong>{lvl.title[lang]}</strong>
+                      <small>{lvl.weeks[lang]} · {levelDoneCount}/{lvl.nodes.length}</small>
+                    </div>
+                    <button
+                      type="button"
+                      className="board-level__zone"
+                      onClick={() => onWalkZone?.(reality === 'horizon' && lvl.horizonZoneId ? lvl.horizonZoneId : lvl.zoneId)}
+                    >
+                      {T('Walk 3D Station', 'توجيه للمحطة')} →
+                    </button>
+                  </div>
+                  <div className="board-level__tiles">
+                    {lvl.nodes.map((node, tileIdx) => {
+                      const done = completedMap.get(node.id);
+                      const isNext = state.preLocked && !state.boardCompleted && activeNode?.id === node.id;
+                      const isInspected = displayNode?.id === node.id;
+                      const globalStep = lvlIdx * 3 + tileIdx + 1;
+                      const statusIcon = done
+                        ? done.quality === 'grounded'
+                          ? '✓'
+                          : done.quality === 'stretched'
+                            ? '⚡'
+                            : '⚠'
+                        : String(globalStep);
+
+                      return (
+                        <button
+                          key={node.id}
+                          type="button"
+                          className={`board-tile${done ? ` is-${done.quality}` : ''}${isNext ? ' is-next' : ''}${isInspected ? ' is-inspected' : ''}`}
+                          onClick={() => setInspectedNodeId(node.id)}
+                        >
+                          <div className="board-tile__top">
+                            <span className={`tile-step-badge${done ? ` is-${done.quality}` : isNext ? ' is-next' : ''}`}>
+                              {statusIcon}
+                            </span>
+                            <span className="tile-id-label">{node.id}</span>
+                            {isNext && (
+                              <span className="avatar-pawn" title={state.handle}>
+                                <span className="plumbob-diamond" style={{ color: moodEval.colorHex, backgroundColor: moodEval.colorHex }} />
+                                <span className="avatar-token" style={{ backgroundColor: state.coatHex }} />
+                              </span>
+                            )}
+                            {done && <span className="tile-badge">{done.quality}</span>}
+                          </div>
+                          <strong>{node.title[lang]}</strong>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-                <div className="board-level__tiles">
-                  {lvl.nodes.map((node) => {
-                    const done = completedMap.get(node.id);
-                    const isNext = state.preLocked && !state.boardCompleted && activeNode?.id === node.id;
-                    return (
-                      <button
-                        key={node.id}
-                        type="button"
-                        className={`board-tile${done ? ` is-${done.quality}` : ''}${isNext ? ' is-next' : ''}`}
-                        onClick={() => setInspectedNodeId(node.id)}
-                      >
-                        <div className="board-tile__top">
-                          <span>{node.id}</span>
-                          {isNext && (
-                            <span
-                              className="avatar-token"
-                              style={{ backgroundColor: state.coatHex }}
-                              title={state.handle}
-                            />
-                          )}
-                          {done && <span className="tile-badge">{done.quality}</span>}
-                        </div>
-                        <strong>{node.title[lang]}</strong>
-                      </button>
-                    );
-                  })}
-                </div>
+                {showTurnConnector && (
+                  <div className={`board-turn-connector is-${turnSide}${isLevelDone ? ' is-lit' : ''}`} aria-hidden="true">
+                    <svg viewBox="0 0 120 26" preserveAspectRatio="none">
+                      <path
+                        d={turnSide === 'right' ? 'M 96 0 C 96 14, 96 12, 96 26' : 'M 24 0 C 24 14, 24 12, 24 26'}
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        strokeDasharray={isLevelDone ? undefined : '5 5'}
+                      />
+                    </svg>
+                  </div>
+                )}
               </div>
             );
           })}
