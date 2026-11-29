@@ -1,0 +1,127 @@
+import type { ZoneId } from '../content/types';
+
+export type CameraMode = 'orbit' | 'follow' | 'cinematic';
+export type LightingPreset = 'night' | 'dusk' | 'day';
+export type AvatarPersona = 'omar' | 'marian';
+export type InputSource = 'pointer' | 'keyboard' | 'gamepad';
+
+export interface EngineTelemetry {
+  fps: number;
+  frameTimeMs: number;
+  p99FrameMs: number;
+  drawCalls: number;
+  triangles: number;
+  pixelRatio: number;
+  cameraMode: CameraMode;
+  lighting: LightingPreset;
+  activeInput: InputSource;
+  avatarPos: [number, number];
+  avatarHeading: number;
+  nearZone: ZoneId | null;
+}
+
+export const KPI_TARGETS = {
+  targetFps: 60,
+  frameBudgetMs: 16.7,
+  maxDrawCalls: 65,
+  maxTriangles: 25000,
+  initialJsGzipBudgetKb: 120,
+} as const;
+
+export type KpiGrade = 'optimal' | 'pass' | 'warn';
+
+export interface KpiStatusRow {
+  id: string;
+  label: string;
+  actual: string;
+  target: string;
+  grade: KpiGrade;
+}
+
+export function evaluateTelemetryKpis(t: EngineTelemetry): KpiStatusRow[] {
+  const fpsGrade: KpiGrade = t.fps >= 55 ? 'optimal' : t.fps >= 30 ? 'pass' : 'warn';
+  const frameGrade: KpiGrade = t.frameTimeMs <= 10 ? 'optimal' : t.frameTimeMs <= KPI_TARGETS.frameBudgetMs ? 'pass' : 'warn';
+  const drawGrade: KpiGrade = t.drawCalls <= 45 ? 'optimal' : t.drawCalls <= KPI_TARGETS.maxDrawCalls ? 'pass' : 'warn';
+  const triGrade: KpiGrade = t.triangles <= 15000 ? 'optimal' : t.triangles <= KPI_TARGETS.maxTriangles ? 'pass' : 'warn';
+
+  return [
+    {
+      id: 'fps',
+      label: 'Render cadence',
+      actual: `${t.fps} FPS`,
+      target: `≥ ${KPI_TARGETS.targetFps} FPS target`,
+      grade: fpsGrade,
+    },
+    {
+      id: 'frame-time',
+      label: 'Frame budget',
+      actual: `${t.frameTimeMs.toFixed(1)} ms (p99 ${t.p99FrameMs.toFixed(1)} ms)`,
+      target: `≤ ${KPI_TARGETS.frameBudgetMs} ms`,
+      grade: frameGrade,
+    },
+    {
+      id: 'draw-calls',
+      label: 'Instanced draw calls',
+      actual: `${t.drawCalls} calls`,
+      target: `≤ ${KPI_TARGETS.maxDrawCalls} calls`,
+      grade: drawGrade,
+    },
+    {
+      id: 'triangles',
+      label: 'Geometry budget',
+      actual: `${(t.triangles / 1000).toFixed(1)}k tris`,
+      target: `≤ ${KPI_TARGETS.maxTriangles / 1000}k tris`,
+      grade: triGrade,
+    },
+  ];
+}
+
+export interface DevMilestone {
+  id: 'M1' | 'M2' | 'M3' | 'M4' | 'M5';
+  title: string;
+  status: 'complete';
+  deliverables: string;
+  verification: string;
+}
+
+/**
+ * Software & Simulation Engineering milestones only.
+ * Explicitly distinct from HCT institutional pilot gates (G-01..G-09, 0/9 verified).
+ */
+export const DEV_MILESTONES: DevMilestone[] = [
+  {
+    id: 'M1',
+    title: 'Core Architecture & Evidence Discipline',
+    status: 'complete',
+    deliverables: 'Single typed content layer (src/content/), Current Reality vs Future Horizon filtering, 9-gate DAG, zero-score/zero-owner baselines.',
+    verification: 'integrity.test.ts + gates.test.ts',
+  },
+  {
+    id: 'M2',
+    title: 'Bilingual 4-Stage Studio & 7-Domain Moderation',
+    status: 'complete',
+    deliverables: 'English/Arabic RTL rehearsal engine, Omar & Marian role-pack comparator, 7 HCT domains, NACE/VALUE/QFEmirates crosswalk, formula-safe CSV/JSON exports.',
+    verification: 'studio.test.ts + frameworks.test.ts',
+  },
+  {
+    id: 'M3',
+    title: '3-Repo Cryptographic Sync & Zero-Vuln Toolchain',
+    status: 'complete',
+    deliverables: 'Vite 8.4 + Vitest 5.1 + Node 22 CI, 0 npm vulnerabilities, zero-PII vault receipt bridge (sync-evidence-receipt.mjs), cross-repo SHA-256 verifier.',
+    verification: 'npm audit + check-interconnect.py',
+  },
+  {
+    id: 'M4',
+    title: 'AAAA Spatial Campus, A* Pathfinding & Multi-Modal Rig',
+    status: 'complete',
+    deliverables: 'Articulated Omar/Marian avatar, 8-way octile A* pathfinding, WASD/click-to-walk/Gamepad/touch-pinch controls, Orbit/Follow/Tour cameras, Night/Dusk/Day lighting, instanced scenery, procedural Web Audio.',
+    verification: 'navigation.test.ts + Three.js build',
+  },
+  {
+    id: 'M5',
+    title: 'Telemetry HUD, Accessibility & Gold Master CI',
+    status: 'complete',
+    deliverables: 'Interactive SVG minimap, proximity prompt ([E]), live FPS/draw-call/frame-time telemetry HUD, Adaptive DRS, full keyboard/reduced-motion/non-3D parity.',
+    verification: 'kpis.test.ts + GitHub Actions CI',
+  },
+];

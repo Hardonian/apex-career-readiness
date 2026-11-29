@@ -1,21 +1,34 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { TopBar } from './components/TopBar';
 const WorldCanvas = lazy(() => import('./components/WorldCanvas').then((m) => ({ default: m.WorldCanvas })));
 import { ZonePanel } from './components/ZonePanel';
 import { TextFallback } from './components/TextFallback';
 import { Workbench } from './components/Workbench';
 import { EvidenceDrawer } from './components/EvidenceDrawer';
+import { WorldHud } from './components/WorldHud';
+import { KpiMilestoneModal } from './components/KpiMilestoneModal';
 import { MODES } from './content/modes';
 import { GATE_BASELINE } from './content/gates';
 import { EVIDENCE } from './content/evidence';
 import { ZONES } from './content/zones';
 import { VAULT_RECEIPT } from './content/learners';
 import { SCENARIOS, type CommercialInputs, type ScenarioId } from './lib/commercial';
+import { SoundController } from './lib/sound';
+import type { AvatarPersona, CameraMode, EngineTelemetry, LightingPreset } from './lib/kpis';
 import type { ModeId, Reality, ZoneId } from './content/types';
 
 const VALID_MODES = new Set<ModeId>(MODES.map((m) => m.id));
 const VALID_ZONES = new Set<ZoneId>(ZONES.map((z) => z.id));
 const VALID_EVIDENCE = new Set<string>(EVIDENCE.map((e) => e.id));
+
+const ZONE_TO_MODE: Record<ZoneId, ModeId> = {
+  arrival: 'executive',
+  learner: 'learner',
+  'yuta-lab': 'demo',
+  workplace: 'learner',
+  enterprise: 'executive',
+  future: 'future',
+};
 
 function readInitialState(): { mode: ModeId; reality: Reality; zone: ZoneId; ev: string | null } {
   if (typeof window === 'undefined') return { mode: 'executive', reality: 'current', zone: 'arrival', ev: null };
@@ -39,6 +52,17 @@ export function App() {
   const [activeZone, setActiveZone] = useState<ZoneId>(initial.zone);
   const [inspectedEvidence, setInspectedEvidence] = useState<string | null>(initial.ev);
   const [compactStage, setCompactStage] = useState(false);
+  const [cameraMode, setCameraMode] = useState<CameraMode>('orbit');
+  const [lighting, setLighting] = useState<LightingPreset>('night');
+  const [avatar, setAvatar] = useState<AvatarPersona>('omar');
+  const [soundEnabled, setSoundEnabled] = useState(false);
+  const [showTelemetry, setShowTelemetry] = useState(true);
+  const [kpiModalOpen, setKpiModalOpen] = useState(false);
+  const [telemetry, setTelemetry] = useState<EngineTelemetry | null>(null);
+  const [visitedZones, setVisitedZones] = useState<ZoneId[]>([initial.zone]);
+  const [visitedModes, setVisitedModes] = useState<ModeId[]>([initial.mode]);
+  const soundRef = useRef<SoundController | null>(null);
+  if (!soundRef.current) soundRef.current = new SoundController();
   const [reducedMotion, setReducedMotion] = useState(() =>
     typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
   const [quality, setQuality] = useState<'high' | 'low'>('high');
@@ -47,6 +71,12 @@ export function App() {
   const [resetToken, setResetToken] = useState(0);
   const [scenario, setScenario] = useState<ScenarioId>('base');
   const [inputs, setInputs] = useState<CommercialInputs>({ ...SCENARIOS.base });
+
+  useEffect(() => {
+    return () => {
+      soundRef.current?.dispose();
+    };
+  }, []);
 
   useEffect(() => {
     if (!webglReady) setTextMode(true);
@@ -80,8 +110,33 @@ export function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [reality]);
 
+  const markVisitedZone = (z: ZoneId) => {
+    setVisitedZones((prev) => (prev.includes(z) ? prev : [...prev, z]));
+  };
+
+  const handleSelectZone = (z: ZoneId) => {
+    setActiveZone(z);
+    markVisitedZone(z);
+    soundRef.current?.playClick();
+  };
+
+  const handleArriveZone = (z: ZoneId) => {
+    setVisitedZones((prev) => {
+      if (!prev.includes(z)) soundRef.current?.playArrive();
+      return prev.includes(z) ? prev : [...prev, z];
+    });
+  };
+
+  const handleInteractZone = (z: ZoneId) => {
+    handleSelectZone(z);
+    const targetMode = ZONE_TO_MODE[z];
+    handleMode(targetMode);
+    document.getElementById('workbench')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+  };
+
   const handleReality = (next: Reality) => {
     setReality(next);
+    soundRef.current?.playModeSwitch();
     if (next === 'current' && activeZone === 'future') {
       setActiveZone('arrival');
     }
@@ -89,6 +144,8 @@ export function App() {
 
   const handleMode = (next: ModeId) => {
     setMode(next);
+    setVisitedModes((prev) => (prev.includes(next) ? prev : [...prev, next]));
+    soundRef.current?.playModeSwitch();
     if (next === 'future' && reality === 'horizon') {
       setActiveZone('future');
     }
@@ -96,7 +153,15 @@ export function App() {
 
   const handleReset = () => {
     setActiveZone('arrival');
+    setCameraMode('orbit');
     setResetToken((n) => n + 1);
+    soundRef.current?.playClick();
+  };
+
+  const handleSoundToggle = () => {
+    const next = !soundEnabled;
+    setSoundEnabled(next);
+    soundRef.current?.setEnabled(next);
   };
 
   const handleScenario = (s: ScenarioId) => {
@@ -111,37 +176,48 @@ export function App() {
     <div className={`app${reality === 'horizon' ? ' app--horizon' : ''}`}>
       <a className="skip-link" href="#workbench">Skip to content</a>
       <TopBar
-        mode={mode} reality={reality} reducedMotion={reducedMotion} textMode={textMode} compactStage={compactStage} quality={quality}
+        mode={mode} reality={reality} reducedMotion={reducedMotion} textMode={textMode} compactStage={compactStage} soundEnabled={soundEnabled} quality={quality}
         onMode={handleMode} onReality={handleReality}
         onReducedMotion={() => setReducedMotion((v) => !v)}
         onTextMode={() => setTextMode((v) => !v)}
         onCompactStage={() => setCompactStage((v) => !v)}
+        onSoundToggle={handleSoundToggle}
         onQuality={() => setQuality((q) => (q === 'high' ? 'low' : 'high'))}
         onReset={handleReset}
+        onOpenKpis={() => setKpiModalOpen(true)}
       />
 
       <main className={`stage${compactStage && !textMode && webglReady ? ' stage--compact' : ''}`}>
         {textMode || !webglReady ? (
-          <TextFallback activeZone={activeZone} reality={reality} onSelect={setActiveZone} onInspectEvidence={setInspectedEvidence} />
+          <TextFallback activeZone={activeZone} reality={reality} onSelect={handleSelectZone} onInspectEvidence={setInspectedEvidence} />
         ) : (
           <>
-            <div className="stage__world">
+            <div className="stage__world" data-lighting={lighting}>
               <Suspense fallback={<div className="world-loading">Preparing campus view…</div>}>
                 <WorldCanvas
                   activeZone={activeZone} reality={reality} reducedMotion={reducedMotion} quality={quality}
-                  onSelect={setActiveZone} onReady={setWebglReady} resetToken={resetToken}
+                  cameraMode={cameraMode} lighting={lighting} avatar={avatar}
+                  onSelect={handleSelectZone} onArriveZone={handleArriveZone} onInteractZone={handleInteractZone}
+                  onStepSound={() => soundRef.current?.playStep()} onTelemetry={setTelemetry}
+                  onReady={setWebglReady} resetToken={resetToken}
                 />
               </Suspense>
+              <WorldHud
+                activeZone={activeZone} reality={reality} cameraMode={cameraMode} lighting={lighting} avatar={avatar}
+                visitedZones={visitedZones} showTelemetry={showTelemetry} telemetry={telemetry}
+                onCameraMode={setCameraMode} onLighting={setLighting} onAvatar={setAvatar}
+                onSelectZone={handleSelectZone} onInteractZone={handleInteractZone}
+              />
               <div className="world-caption">
                 <span className="eyebrow">Campus · {modeLabel}</span>
-                <p>Drag to orbit · scroll to zoom · keys 1–6 jump stations · click building or marker to open zone</p>
+                <p>WASD or click ground to walk · drag to orbit · keys 1–6 jump stations · [E] enters station</p>
               </div>
               <a className="world-jump" href="#workbench">Workbench · {modeLabel} ↓</a>
             </div>
             <ZonePanel
               zoneId={activeZone}
               reality={reality}
-              onSelect={setActiveZone}
+              onSelect={handleSelectZone}
               onInspectEvidence={setInspectedEvidence}
               onOpenMode={(targetMode) => {
                 handleMode(targetMode);
@@ -159,7 +235,7 @@ export function App() {
         </div>
         <Workbench
           mode={mode} reality={reality} activeZone={activeZone} inputs={inputs} scenario={scenario}
-          onInputs={setInputs} onScenario={handleScenario} onSelectZone={setActiveZone} onReality={handleReality}
+          onInputs={setInputs} onScenario={handleScenario} onSelectZone={handleSelectZone} onReality={handleReality}
           onSelectMode={handleMode} onInspectEvidence={setInspectedEvidence}
         />
       </div>
@@ -170,16 +246,35 @@ export function App() {
         onSelectZone={(z) => {
           const target = ZONES.find((item) => item.id === z);
           if (target?.reality === 'horizon' && reality === 'current') setReality('horizon');
-          setActiveZone(z);
+          handleSelectZone(z);
           setInspectedEvidence(null);
         }}
       />
 
+      <KpiMilestoneModal
+        open={kpiModalOpen}
+        telemetry={telemetry}
+        visitedZones={visitedZones}
+        visitedModes={visitedModes}
+        showTelemetry={showTelemetry}
+        soundEnabled={soundEnabled}
+        reducedMotion={reducedMotion}
+        quality={quality}
+        onToggleTelemetry={() => setShowTelemetry((v) => !v)}
+        onResetExploration={() => {
+          setVisitedZones([activeZone]);
+          setVisitedModes([mode]);
+        }}
+        onClose={() => setKpiModalOpen(false)}
+      />
+
       <footer className="statusbar">
-        <span>APEX · v1.0.0</span>
+        <span>APEX · v1.1.0</span>
         <span>Pilot gates <strong>{GATE_BASELINE.verified}/{GATE_BASELINE.total}</strong> verified</span>
         <span>Evidence records <strong>{GATE_BASELINE.recordsVerified}/{GATE_BASELINE.recordsTotal}</strong> verified</span>
         <span>Vault PDFs <strong>{VAULT_RECEIPT.present}/{VAULT_RECEIPT.required}</strong> present</span>
+        <span>Visited <strong>{visitedZones.length}/6</strong> stations</span>
+        {telemetry && !textMode && <span>Engine <strong>{telemetry.fps} FPS</strong> · {telemetry.drawCalls} draws</span>}
         <span>Register states <strong>{verifiedEvidence}/{EVIDENCE.length}</strong> verified in this build</span>
         <span>Baseline {GATE_BASELINE.asOf} · production readiness not assessed</span>
       </footer>

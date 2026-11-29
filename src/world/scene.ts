@@ -1,15 +1,37 @@
 import * as THREE from 'three';
 import { ZONES } from '../content/zones';
 import type { Reality, ZoneId } from '../content/types';
+import type {
+  AvatarPersona,
+  CameraMode,
+  EngineTelemetry,
+  InputSource,
+  LightingPreset,
+} from '../lib/kpis';
+import {
+  CAMPUS_RADIUS,
+  findCampusPath,
+  isBlockedPoint,
+  nearestZoneInReach,
+  stepAvatar,
+  zoneArrivalPoint,
+} from './navigation';
 
 export type Quality = 'high' | 'low';
 
 export interface WorldOptions {
   onSelect: (id: ZoneId) => void;
+  onArriveZone?: (id: ZoneId) => void;
+  onInteractZone?: (id: ZoneId) => void;
+  onStepSound?: () => void;
+  onTelemetry?: (t: EngineTelemetry) => void;
   reducedMotion: boolean;
   quality: Quality;
   reality: Reality;
   activeZone: ZoneId;
+  cameraMode: CameraMode;
+  lighting: LightingPreset;
+  avatar: AvatarPersona;
 }
 
 export interface WorldHandle {
@@ -17,6 +39,10 @@ export interface WorldHandle {
   setReality: (reality: Reality) => void;
   setReducedMotion: (value: boolean) => void;
   setQuality: (quality: Quality) => void;
+  setCameraMode: (mode: CameraMode) => void;
+  setLighting: (lighting: LightingPreset) => void;
+  setAvatarPersona: (avatar: AvatarPersona) => void;
+  walkToZone: (id: ZoneId) => void;
   resetView: () => void;
   dispose: () => void;
 }
@@ -40,7 +66,48 @@ const COLORS = {
   path: '#2b323a',
   structure: '#4a545e',
   structureDark: '#353d46',
-  highlight: '#ffffff',
+};
+
+const LIGHTING_CONFIGS: Record<
+  LightingPreset,
+  { fog: string; hemiSky: string; hemiGround: string; hemiInt: number; sunColor: string; sunInt: number; sunPos: [number, number, number]; fillColor: string; fillInt: number; exposure: number }
+> = {
+  night: {
+    fog: '#0B0E12',
+    hemiSky: '#a9c0d2',
+    hemiGround: '#22201c',
+    hemiInt: 1.15,
+    sunColor: '#fff0d6',
+    sunInt: 2.3,
+    sunPos: [-32, 52, 24],
+    fillColor: '#7fa6cc',
+    fillInt: 0.8,
+    exposure: 1.35,
+  },
+  dusk: {
+    fog: '#181421',
+    hemiSky: '#f2b885',
+    hemiGround: '#261e2e',
+    hemiInt: 1.35,
+    sunColor: '#ffae6d',
+    sunInt: 2.65,
+    sunPos: [-48, 22, 32],
+    fillColor: '#7994c7',
+    fillInt: 0.95,
+    exposure: 1.42,
+  },
+  day: {
+    fog: '#192938',
+    hemiSky: '#e4f2fb',
+    hemiGround: '#3d464a',
+    hemiInt: 1.55,
+    sunColor: '#fff9ec',
+    sunInt: 2.95,
+    sunPos: [-24, 64, 28],
+    fillColor: '#a2c6e8',
+    fillInt: 1.05,
+    exposure: 1.48,
+  },
 };
 
 function concreteTexture(): THREE.CanvasTexture {
@@ -51,7 +118,6 @@ function concreteTexture(): THREE.CanvasTexture {
   if (!ctx) throw new Error('Canvas 2D unavailable');
   ctx.fillStyle = COLORS.ground;
   ctx.fillRect(0, 0, 512, 512);
-  // deterministic grain, no randomness dependency
   for (let i = 0; i < 2600; i++) {
     const x = (i * 73) % 512;
     const y = (i * 149) % 512;
@@ -67,7 +133,7 @@ function concreteTexture(): THREE.CanvasTexture {
   }
   const tex = new THREE.CanvasTexture(canvas);
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(14, 14);
+  tex.repeat.set(12, 12);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
   return tex;
@@ -172,6 +238,47 @@ function buildZone(zoneIndex: number, accent: string): {
   return { group, materials, core };
 }
 
+function buildAvatar(persona: AvatarPersona) {
+  const root = new THREE.Group();
+  const coatHex = persona === 'omar' ? '#E0A458' : '#a897c8';
+  const coatMat = standard(coatHex, { emissive: new THREE.Color(coatHex), emissiveIntensity: 0.18, roughness: 0.5 });
+  const skinMat = standard('#c99774', { roughness: 0.72 });
+  const pantsMat = standard('#2b3642', { roughness: 0.85 });
+  const hairMat = standard('#272b33', { roughness: 0.85 });
+
+  const leftLeg = new THREE.Group();
+  leftLeg.position.set(-0.22, 0.9, 0);
+  const leftLegMesh = box(0.26, 0.9, 0.28, pantsMat, 0, -0.45, 0);
+  leftLeg.add(leftLegMesh);
+
+  const rightLeg = new THREE.Group();
+  rightLeg.position.set(0.22, 0.9, 0);
+  const rightLegMesh = box(0.26, 0.9, 0.28, pantsMat, 0, -0.45, 0);
+  rightLeg.add(rightLegMesh);
+
+  const torso = box(0.84, 1.0, 0.46, coatMat, 0, 1.4, 0);
+  const head = box(0.56, 0.56, 0.52, skinMat, 0, 2.22, 0);
+  const hair = box(0.6, 0.22, 0.56, hairMat, 0, 2.52, -0.02);
+
+  const leftArm = new THREE.Group();
+  leftArm.position.set(-0.56, 1.82, 0);
+  leftArm.add(box(0.22, 0.82, 0.24, coatMat, 0, -0.35, 0));
+
+  const rightArm = new THREE.Group();
+  rightArm.position.set(0.56, 1.82, 0);
+  rightArm.add(box(0.22, 0.82, 0.24, coatMat, 0, -0.35, 0));
+
+  const beacon = new THREE.Mesh(
+    new THREE.RingGeometry(0.68, 0.85, 32),
+    standard(coatHex, { emissive: new THREE.Color(coatHex), emissiveIntensity: 0.9, side: THREE.DoubleSide, transparent: true, opacity: 0.85 }),
+  );
+  beacon.rotation.x = -Math.PI / 2;
+  beacon.position.y = 0.08;
+
+  root.add(leftLeg, rightLeg, torso, head, hair, leftArm, rightArm, beacon);
+  return { root, leftLeg, rightLeg, leftArm, rightArm, coatMat, beaconMat: beacon.material as THREE.MeshStandardMaterial };
+}
+
 export function createWorld(container: HTMLElement, options: WorldOptions): WorldHandle | null {
   let renderer: THREE.WebGLRenderer;
   try {
@@ -179,19 +286,22 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
   } catch {
     return null;
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, options.quality === 'high' ? 2 : 1));
+
+  let qualityMode: Quality = options.quality;
+  let currentDprCap = qualityMode === 'high' ? 2 : 1;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, currentDprCap));
   renderer.setClearColor(0x000000, 0);
   renderer.setSize(container.clientWidth, container.clientHeight);
-  renderer.shadowMap.enabled = options.quality === 'high';
+  renderer.shadowMap.enabled = qualityMode === 'high';
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.35;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.domElement.className = 'world-canvas';
   container.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2('#0B0E12', 0.007);
+  const fog = new THREE.FogExp2('#0B0E12', 0.0065);
+  scene.fog = fog;
 
   const camera = new THREE.PerspectiveCamera(48, container.clientWidth / Math.max(1, container.clientHeight), 0.1, 500);
 
@@ -199,8 +309,7 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
   scene.add(hemi);
   scene.add(new THREE.AmbientLight('#93a7b8', 0.32));
   const sun = new THREE.DirectionalLight('#fff0d6', 2.3);
-  sun.position.set(-32, 52, 24);
-  sun.castShadow = options.quality === 'high';
+  sun.castShadow = qualityMode === 'high';
   sun.shadow.mapSize.set(2048, 2048);
   sun.shadow.camera.left = -70; sun.shadow.camera.right = 70;
   sun.shadow.camera.top = 70; sun.shadow.camera.bottom = -70;
@@ -211,11 +320,27 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
   fill.position.set(40, 22, -30);
   scene.add(fill);
 
-  const groundMat = new THREE.MeshStandardMaterial({ map: concreteTexture(), roughness: 0.95, metalness: 0.02 });
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(240, 240), groundMat);
+  // Circular campus island & waterfront harbor ring
+  const groundMat = new THREE.MeshStandardMaterial({ map: concreteTexture(), roughness: 0.94, metalness: 0.03 });
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(CAMPUS_RADIUS + 0.8, 72), groundMat);
   ground.rotation.x = -Math.PI / 2;
   ground.receiveShadow = true;
   scene.add(ground);
+
+  const shore = new THREE.Mesh(
+    new THREE.RingGeometry(CAMPUS_RADIUS + 0.7, CAMPUS_RADIUS + 1.4, 72),
+    standard('#3b4652', { roughness: 0.7 }),
+  );
+  shore.rotation.x = -Math.PI / 2;
+  shore.position.y = 0.01;
+  scene.add(shore);
+
+  const waterMat = standard('#102631', { roughness: 0.22, metalness: 0.68 });
+  const water = new THREE.Mesh(new THREE.RingGeometry(CAMPUS_RADIUS + 1.3, 140, 72), waterMat);
+  water.rotation.x = -Math.PI / 2;
+  water.position.y = -0.14;
+  water.receiveShadow = true;
+  scene.add(water);
 
   const plaza = new THREE.Mesh(new THREE.CircleGeometry(26, 72), standard(COLORS.plaza, { roughness: 0.9 }));
   plaza.rotation.x = -Math.PI / 2;
@@ -237,6 +362,73 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
   crown.rotation.x = Math.PI / 2;
   crown.position.y = 11;
   scene.add(crown);
+
+  // Instanced pathway bollards (1 draw call) and courtyard trees (2 draw calls)
+  const bollardPositions: [number, number][] = [];
+  ZONES.forEach((zone) => {
+    if (zone.reality === 'horizon') return;
+    const [zx, zz] = zone.position;
+    const dist = Math.hypot(zx, zz);
+    const angle = Math.atan2(zz, zx);
+    const nx = -Math.sin(angle) * 1.65;
+    const nz = Math.cos(angle) * 1.65;
+    for (const r of [6.5, 11.2]) {
+      const cx = Math.cos(angle) * r;
+      const cz = Math.sin(angle) * r;
+      bollardPositions.push([cx + nx, cz + nz], [cx - nx, cz - nz]);
+    }
+    void dist;
+  });
+  const bollardInst = new THREE.InstancedMesh(
+    new THREE.CylinderGeometry(0.14, 0.16, 0.85, 8),
+    standard('#d9a75f', { emissive: new THREE.Color('#e0a458'), emissiveIntensity: 0.35 }),
+    bollardPositions.length,
+  );
+  const dummy = new THREE.Object3D();
+  bollardPositions.forEach(([bx, bz], i) => {
+    dummy.position.set(bx, 0.425, bz);
+    dummy.scale.set(1, 1, 1);
+    dummy.updateMatrix();
+    bollardInst.setMatrixAt(i, dummy.matrix);
+  });
+  bollardInst.castShadow = true;
+  scene.add(bollardInst);
+
+  const treeCoords: [number, number, number][] = [];
+  for (let i = 0; i < 24; i++) {
+    const a = (i / 24) * Math.PI * 2 + 0.21;
+    const r = 27 + (i % 3) * 4.8;
+    const tx = Math.cos(a) * r;
+    const tz = Math.sin(a) * r;
+    if (!isBlockedPoint(tx, tz, 'horizon', 2.2)) {
+      treeCoords.push([tx, tz, 0.85 + (i % 3) * 0.22]);
+    }
+  }
+  const trunkInst = new THREE.InstancedMesh(
+    new THREE.CylinderGeometry(0.18, 0.24, 1.8, 6),
+    standard('#5c4a38', { roughness: 0.9 }),
+    treeCoords.length,
+  );
+  const canopyInst = new THREE.InstancedMesh(
+    new THREE.ConeGeometry(1.35, 3.2, 7),
+    standard('#3b6e5c', { roughness: 0.82 }),
+    treeCoords.length,
+  );
+  treeCoords.forEach(([tx, tz, sc], i) => {
+    dummy.position.set(tx, 0.9 * sc, tz);
+    dummy.scale.set(sc, sc, sc);
+    dummy.updateMatrix();
+    trunkInst.setMatrixAt(i, dummy.matrix);
+
+    dummy.position.set(tx, 2.9 * sc, tz);
+    dummy.scale.set(sc, sc, sc);
+    dummy.updateMatrix();
+    canopyInst.setMatrixAt(i, dummy.matrix);
+  });
+  trunkInst.castShadow = true;
+  canopyInst.castShadow = true;
+  canopyInst.receiveShadow = true;
+  scene.add(trunkInst, canopyInst);
 
   const objects = new Map<ZoneId, ZoneObject>();
 
@@ -293,22 +485,72 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
     });
   });
 
+  // Articulated walkable avatar & ground click-to-walk waypoint ring
+  const avatar = buildAvatar(options.avatar);
+  const startZone = ZONES.find((z) => z.id === options.activeZone) ?? ZONES[0];
+  let avatarPos: [number, number] = zoneArrivalPoint(startZone, options.reality);
+  let avatarHeading = 0;
+  let avatarWalkCycle = 0;
+  let avatarPath: [number, number][] = [];
+  avatar.root.position.set(avatarPos[0], 0, avatarPos[1]);
+  scene.add(avatar.root);
+
+  const waypointMat = standard('#4fb8b0', { emissive: new THREE.Color('#4fb8b0'), emissiveIntensity: 1.2, side: THREE.DoubleSide, transparent: true, opacity: 0.85 });
+  const waypointRing = new THREE.Mesh(new THREE.RingGeometry(0.65, 0.9, 32), waypointMat);
+  waypointRing.rotation.x = -Math.PI / 2;
+  waypointRing.position.y = 0.08;
+  waypointRing.visible = false;
+  scene.add(waypointRing);
+
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2(-10, -10);
   let hovered: ZoneId | null = null;
   let active: ZoneId = options.activeZone;
   let reduced = options.reducedMotion;
   let reality = options.reality;
+  let cameraMode: CameraMode = options.cameraMode;
+  let lighting: LightingPreset = options.lighting;
+  let activeInput: InputSource = 'pointer';
+  let nearZone: ZoneId | null = nearestZoneInReach(avatarPos, reality);
+  let prevNearZone: ZoneId | null = nearZone;
+  let prevGamepadInteract = false;
   let disposed = false;
 
   const desired = { target: new THREE.Vector3(0, 0, 0), radius: 62, theta: -0.85, phi: 0.92 };
   const current = { target: new THREE.Vector3(0, 0, 0), radius: 62, theta: -0.85, phi: 0.92 };
 
+  function applyLighting(preset: LightingPreset) {
+    lighting = preset;
+    const cfg = LIGHTING_CONFIGS[preset];
+    fog.color.set(cfg.fog);
+    hemi.color.set(cfg.hemiSky);
+    hemi.groundColor.set(cfg.hemiGround);
+    hemi.intensity = cfg.hemiInt;
+    sun.color.set(cfg.sunColor);
+    sun.intensity = cfg.sunInt;
+    sun.position.set(...cfg.sunPos);
+    fill.color.set(cfg.fillColor);
+    fill.intensity = cfg.fillInt;
+    renderer.toneMappingExposure = cfg.exposure;
+  }
+  applyLighting(options.lighting);
+
   function applyCamera() {
-    current.target.lerp(desired.target, reduced ? 1 : 0.07);
-    current.radius += (desired.radius - current.radius) * (reduced ? 1 : 0.07);
-    current.theta += (desired.theta - current.theta) * (reduced ? 1 : 0.07);
-    current.phi += (desired.phi - current.phi) * (reduced ? 1 : 0.07);
+    if (cameraMode === 'follow') {
+      desired.target.set(avatarPos[0], 1.6, avatarPos[1]);
+      desired.radius = Math.min(38, Math.max(16, desired.radius));
+    } else if (cameraMode === 'cinematic' && !reduced) {
+      desired.target.set(0, 1.5, 0);
+      desired.radius = 56;
+      desired.theta += 0.0025;
+      desired.phi = 0.96;
+    }
+
+    const lerpFactor = reduced ? 1 : 0.08;
+    current.target.lerp(desired.target, lerpFactor);
+    current.radius += (desired.radius - current.radius) * lerpFactor;
+    current.theta += (desired.theta - current.theta) * lerpFactor;
+    current.phi += (desired.phi - current.phi) * lerpFactor;
     const sinPhi = Math.sin(current.phi);
     camera.position.set(
       current.target.x + current.radius * sinPhi * Math.cos(current.theta),
@@ -329,13 +571,26 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
     });
   }
 
+  function walkToZone(id: ZoneId) {
+    const zone = ZONES.find((z) => z.id === id);
+    if (!zone) return;
+    if (reality === 'current' && zone.reality === 'horizon') return;
+    const goal = zoneArrivalPoint(zone, reality);
+    avatarPath = findCampusPath(avatarPos, goal, reality);
+    waypointRing.position.set(goal[0], 0.08, goal[1]);
+    waypointRing.visible = true;
+  }
+
   function setActiveZone(id: ZoneId, focus = true) {
     active = id;
     const zone = ZONES.find((z) => z.id === id);
     if (!zone) return;
     if (focus) {
-      desired.target.set(zone.position[0], 2, zone.position[1]);
-      desired.radius = 33;
+      if (cameraMode === 'orbit') {
+        desired.target.set(zone.position[0], 2, zone.position[1]);
+        desired.radius = 33;
+      }
+      walkToZone(id);
     }
     applyZoneEmphasizing();
   }
@@ -358,10 +613,29 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
 
   function setReducedMotion(value: boolean) { reduced = value; }
 
-  function setQuality(quality: Quality) {
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, quality === 'high' ? 2 : 1));
-    renderer.shadowMap.enabled = quality === 'high';
-    sun.castShadow = quality === 'high';
+  function setQuality(q: Quality) {
+    qualityMode = q;
+    currentDprCap = q === 'high' ? 2 : 1;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, currentDprCap));
+    renderer.shadowMap.enabled = q === 'high';
+    sun.castShadow = q === 'high';
+  }
+
+  function setCameraMode(mode: CameraMode) {
+    cameraMode = mode;
+    if (mode === 'follow') desired.radius = 24;
+    else if (mode === 'orbit') {
+      desired.target.set(0, 0, 0);
+      desired.radius = 58;
+    }
+  }
+
+  function setAvatarPersona(persona: AvatarPersona) {
+    const hex = persona === 'omar' ? '#E0A458' : '#a897c8';
+    avatar.coatMat.color.set(hex);
+    avatar.coatMat.emissive.set(hex);
+    avatar.beaconMat.color.set(hex);
+    avatar.beaconMat.emissive.set(hex);
   }
 
   function resetView() {
@@ -370,6 +644,10 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
     desired.theta = -0.85;
     desired.phi = 0.92;
     active = 'arrival';
+    avatarPath = [];
+    waypointRing.visible = false;
+    avatarPos = zoneArrivalPoint(ZONES[0], reality);
+    avatar.root.position.set(avatarPos[0], 0, avatarPos[1]);
     applyZoneEmphasizing();
   }
 
@@ -384,18 +662,32 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
   let downY = 0;
   let lastX = 0;
   let lastY = 0;
+  const activePointers = new Map<number, { x: number; y: number }>();
+  let lastPinchDist = 0;
+  const walkKeys = new Set<string>();
 
   const visibleZoneGroups = () =>
     [...objects.values()].filter((o) => o.group.visible).map((o) => o.group);
 
   const onPointerDown = (e: PointerEvent) => {
+    activeInput = 'pointer';
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (activePointers.size === 2) {
+      const pts = [...activePointers.values()];
+      lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      dragging = false;
+      return;
+    }
     dragging = true;
     downX = e.clientX;
     downY = e.clientY;
     lastX = e.clientX;
     lastY = e.clientY;
   };
+
   const onPointerUp = (e: PointerEvent) => {
+    activePointers.delete(e.pointerId);
+    if (activePointers.size < 2) lastPinchDist = 0;
     const wasDragging = dragging;
     dragging = false;
     if (!wasDragging || e.target !== renderer.domElement) return;
@@ -405,54 +697,227 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
       const hits = raycaster.intersectObjects(visibleZoneGroups(), true);
       if (hits.length) {
         const hitId = hits[0].object.userData.zoneId as ZoneId | undefined;
-        if (hitId) options.onSelect(hitId);
+        if (hitId) {
+          options.onSelect(hitId);
+          return;
+        }
+      }
+      // Otherwise check ground/plaza click-to-walk via A*
+      const groundHits = raycaster.intersectObjects([ground, plaza], false);
+      if (groundHits.length) {
+        const pt = groundHits[0].point;
+        if (Math.hypot(pt.x, pt.z) <= CAMPUS_RADIUS) {
+          avatarPath = findCampusPath(avatarPos, [pt.x, pt.z], reality);
+          const finalPt = avatarPath[avatarPath.length - 1];
+          if (finalPt) {
+            waypointRing.position.set(finalPt[0], 0.08, finalPt[1]);
+            waypointRing.visible = true;
+          }
+        }
       }
     }
   };
+
   const onPointerMove = (e: PointerEvent) => {
     updatePointer(e);
+    if (activePointers.has(e.pointerId)) {
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    }
+    if (activePointers.size === 2) {
+      const pts = [...activePointers.values()];
+      const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      if (lastPinchDist > 0) {
+        desired.radius = Math.min(95, Math.max(16, desired.radius - (dist - lastPinchDist) * 0.14));
+      }
+      lastPinchDist = dist;
+      return;
+    }
     if (dragging) {
       desired.theta -= (e.clientX - lastX) * 0.005;
       desired.phi = Math.min(1.45, Math.max(0.35, desired.phi - (e.clientY - lastY) * 0.004));
-      lastX = e.clientX; lastY = e.clientY;
+      lastX = e.clientX;
+      lastY = e.clientY;
     }
   };
+
   const onWheel = (e: WheelEvent) => {
     e.preventDefault();
-    desired.radius = Math.min(95, Math.max(20, desired.radius + e.deltaY * 0.045));
+    activeInput = 'pointer';
+    desired.radius = Math.min(95, Math.max(16, desired.radius + e.deltaY * 0.045));
   };
-  const onKey = (e: KeyboardEvent) => {
+
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
     const tag = (e.target as HTMLElement)?.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    const k = e.key.toLowerCase();
+    if (k === 'w' || k === 'a' || k === 's' || k === 'd') {
+      activeInput = 'keyboard';
+      walkKeys.add(k);
+      avatarPath = [];
+      waypointRing.visible = false;
+      return;
+    }
+    if ((k === 'e' || (e.key === 'Enter' && tag !== 'BUTTON' && tag !== 'A')) && nearZone) {
+      e.preventDefault();
+      options.onInteractZone?.(nearZone);
+      return;
+    }
     if (e.key === 'ArrowLeft') desired.theta -= 0.12;
     else if (e.key === 'ArrowRight') desired.theta += 0.12;
     else if (e.key === 'ArrowUp') desired.phi = Math.max(0.35, desired.phi - 0.08);
     else if (e.key === 'ArrowDown') desired.phi = Math.min(1.45, desired.phi + 0.08);
-    else if (e.key === '+' || e.key === '=') desired.radius = Math.max(20, desired.radius - 4);
+    else if (e.key === '+' || e.key === '=') desired.radius = Math.max(16, desired.radius - 4);
     else if (e.key === '-') desired.radius = Math.min(95, desired.radius + 4);
     else return;
+    activeInput = 'keyboard';
     e.preventDefault();
   };
+
+  const onKeyUp = (e: KeyboardEvent) => {
+    walkKeys.delete(e.key.toLowerCase());
+  };
+
+  const onBlur = () => {
+    walkKeys.clear();
+    dragging = false;
+    activePointers.clear();
+  };
+
   const onResize = () => {
-    const w = container.clientWidth; const h = Math.max(1, container.clientHeight);
-    camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h);
+    const w = container.clientWidth;
+    const h = Math.max(1, container.clientHeight);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
   };
 
   renderer.domElement.addEventListener('pointerdown', onPointerDown);
   window.addEventListener('pointerup', onPointerUp);
+  window.addEventListener('pointercancel', onPointerUp);
   renderer.domElement.addEventListener('pointermove', onPointerMove);
   renderer.domElement.addEventListener('wheel', onWheel, { passive: false });
-  window.addEventListener('keydown', onKey);
+  window.addEventListener('keydown', onKeyDown);
+  window.addEventListener('keyup', onKeyUp);
+  window.addEventListener('blur', onBlur);
   window.addEventListener('resize', onResize);
   const resizeObserver = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(onResize) : null;
   resizeObserver?.observe(container);
 
   const projected = new THREE.Vector3();
+  const frameSamples: number[] = [];
   let frame = 0;
+  let lastTime = performance.now();
+  let lastTelemetryAt = 0;
 
-  function animate() {
+  function animate(now = performance.now()) {
     if (disposed) return;
     frame = requestAnimationFrame(animate);
+    if (typeof document !== 'undefined' && document.hidden) {
+      lastTime = now;
+      return;
+    }
+
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+    const frameMs = now - lastTime;
+    lastTime = now;
+
+    if (frameMs > 0 && frameMs < 250) {
+      frameSamples.push(frameMs);
+      if (frameSamples.length > 60) frameSamples.shift();
+    }
+
+    // Read optional Gamepad API sticks
+    let gpX = 0;
+    let gpZ = 0;
+    const pads = typeof navigator !== 'undefined' ? navigator.getGamepads?.() : null;
+    const pad = pads?.[0];
+    if (pad) {
+      const lx = Math.abs(pad.axes[0] ?? 0) > 0.18 ? pad.axes[0] : 0;
+      const ly = Math.abs(pad.axes[1] ?? 0) > 0.18 ? pad.axes[1] : 0;
+      const rx = Math.abs(pad.axes[2] ?? 0) > 0.18 ? pad.axes[2] : 0;
+      const ry = Math.abs(pad.axes[3] ?? 0) > 0.18 ? pad.axes[3] : 0;
+      if (lx || ly) {
+        activeInput = 'gamepad';
+        gpX = lx;
+        gpZ = ly;
+        avatarPath = [];
+        waypointRing.visible = false;
+      }
+      if (rx || ry) {
+        activeInput = 'gamepad';
+        desired.theta -= rx * 2.2 * dt;
+        desired.phi = Math.min(1.45, Math.max(0.35, desired.phi + ry * 1.6 * dt));
+      }
+      const btnPressed = Boolean(pad.buttons[0]?.pressed);
+      if (btnPressed && !prevGamepadInteract && nearZone) {
+        options.onInteractZone?.(nearZone);
+      }
+      prevGamepadInteract = btnPressed;
+    }
+
+    // Avatar locomotion (WASD / Gamepad / A* Pathfinding)
+    let moveX = 0;
+    let moveZ = 0;
+    const fwdInput = (walkKeys.has('w') ? 1 : 0) - (walkKeys.has('s') ? 1 : 0) - gpZ;
+    const strafeInput = (walkKeys.has('d') ? 1 : 0) - (walkKeys.has('a') ? 1 : 0) + gpX;
+
+    if (Math.abs(fwdInput) > 0.01 || Math.abs(strafeInput) > 0.01) {
+      const fx = -Math.cos(current.theta);
+      const fz = -Math.sin(current.theta);
+      const rx = -fz;
+      const rz = fx;
+      const vx = fx * fwdInput + rx * strafeInput;
+      const vz = fz * fwdInput + rz * strafeInput;
+      const len = Math.hypot(vx, vz) || 1;
+      const speed = 10.5 * dt;
+      moveX = (vx / len) * speed;
+      moveZ = (vz / len) * speed;
+      avatarPos = stepAvatar(avatarPos, moveX, moveZ, reality);
+    } else if (avatarPath.length > 0) {
+      const targetPt = avatarPath[0];
+      const dx = targetPt[0] - avatarPos[0];
+      const dz = targetPt[1] - avatarPos[1];
+      const dist = Math.hypot(dx, dz);
+      const stepDist = 11.2 * dt;
+      if (dist <= stepDist || dist < 0.25) {
+        avatarPos = targetPt;
+        avatarPath.shift();
+        if (avatarPath.length === 0) waypointRing.visible = false;
+      } else {
+        moveX = (dx / dist) * stepDist;
+        moveZ = (dz / dist) * stepDist;
+        avatarPos = [avatarPos[0] + moveX, avatarPos[1] + moveZ];
+      }
+    }
+
+    const moving = Math.hypot(moveX, moveZ) > 0.002;
+    avatar.root.position.set(avatarPos[0], 0, avatarPos[1]);
+    if (moving) {
+      const desiredHeading = Math.atan2(moveX, moveZ);
+      avatarHeading = desiredHeading;
+      avatar.root.rotation.y = avatarHeading;
+      avatarWalkCycle += dt * 11;
+      const swing = Math.sin(avatarWalkCycle) * 0.55;
+      avatar.leftLeg.rotation.x = swing;
+      avatar.rightLeg.rotation.x = -swing;
+      avatar.leftArm.rotation.x = -swing * 0.7;
+      avatar.rightArm.rotation.x = swing * 0.7;
+      options.onStepSound?.();
+    } else {
+      avatar.leftLeg.rotation.x *= 0.8;
+      avatar.rightLeg.rotation.x *= 0.8;
+      avatar.leftArm.rotation.x *= 0.8;
+      avatar.rightArm.rotation.x *= 0.8;
+    }
+
+    // Proximity arrival check
+    nearZone = nearestZoneInReach(avatarPos, reality);
+    if (nearZone && nearZone !== prevNearZone) {
+      options.onArriveZone?.(nearZone);
+    }
+    prevNearZone = nearZone;
+
     applyCamera();
 
     raycaster.setFromCamera(pointer, camera);
@@ -466,8 +931,8 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
       });
       applyZoneEmphasizing();
     }
+
     if (!reduced) {
-      const now = performance.now();
       const t = now * 0.0004;
       const pulse = 0.22 * Math.sin(now * 0.0028);
       objects.forEach((obj, key) => {
@@ -477,6 +942,10 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
           obj.stripMat.emissiveIntensity = 1.6 + pulse * 1.4;
         }
       });
+      if (waypointRing.visible) {
+        const s = 1 + 0.16 * Math.sin(now * 0.006);
+        waypointRing.scale.set(s, s, 1);
+      }
     }
 
     objects.forEach((obj) => {
@@ -492,6 +961,39 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
     });
 
     renderer.render(scene, camera);
+
+    // Emit telemetry at 2Hz + Adaptive DRS
+    if (now - lastTelemetryAt >= 500) {
+      lastTelemetryAt = now;
+      const avgMs = frameSamples.length ? frameSamples.reduce((a, b) => a + b, 0) / frameSamples.length : 16.7;
+      const sorted = [...frameSamples].sort((a, b) => a - b);
+      const p99Ms = sorted.length ? sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.99))] : avgMs;
+
+      if (qualityMode === 'high') {
+        if (avgMs > 24 && currentDprCap > 1.25) {
+          currentDprCap = 1.25;
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, currentDprCap));
+        } else if (avgMs < 12 && currentDprCap < 2) {
+          currentDprCap = 2;
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, currentDprCap));
+        }
+      }
+
+      options.onTelemetry?.({
+        fps: Math.min(120, Math.max(1, Math.round(1000 / avgMs))),
+        frameTimeMs: Number(avgMs.toFixed(1)),
+        p99FrameMs: Number(p99Ms.toFixed(1)),
+        drawCalls: renderer.info.render.calls,
+        triangles: renderer.info.render.triangles,
+        pixelRatio: Number(renderer.getPixelRatio().toFixed(2)),
+        cameraMode,
+        lighting,
+        activeInput,
+        avatarPos: [Number(avatarPos[0].toFixed(1)), Number(avatarPos[1].toFixed(1))],
+        avatarHeading,
+        nearZone,
+      });
+    }
   }
 
   setReality(options.reality);
@@ -501,17 +1003,24 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
   return {
     setActiveZone,
     setReality,
-    setReducedMotion: setReducedMotion,
+    setReducedMotion,
     setQuality,
+    setCameraMode,
+    setLighting: applyLighting,
+    setAvatarPersona,
+    walkToZone,
     resetView,
     dispose() {
       disposed = true;
       cancelAnimationFrame(frame);
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerUp);
       renderer.domElement.removeEventListener('pointermove', onPointerMove);
       renderer.domElement.removeEventListener('wheel', onWheel);
-      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', onBlur);
       window.removeEventListener('resize', onResize);
       resizeObserver?.disconnect();
       objects.forEach((obj) => obj.marker.remove());

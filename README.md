@@ -38,17 +38,17 @@ When approved source PDFs are verified in `Hardonian/apex-readiness-evidence`, s
 npm run sync:evidence -- ../apex-readiness-evidence/verification.json
 ```
 
-URL deep-linking is supported via `?mode=<executive|demo|explore|technical|learner|future>&reality=<current|horizon>&zone=<arrival|learner|yuta-lab|workplace|enterprise|future>&ev=<EV-001..EV-024>`. Keys `1`–`6` jump directly between campus stations, and clicking any `EV-xxx` chip opens the provenance inspector drawer.
+URL deep-linking is supported via `?mode=<executive|demo|explore|technical|learner|future>&reality=<current|horizon>&zone=<arrival|learner|yuta-lab|workplace|enterprise|future>&ev=<EV-001..EV-024>`. Keys `1`–`6` jump directly between campus stations, `WASD` / arrow keys or click-to-walk move the articulated avatar via octile A* pathfinding, `[E]` interacts at proximity, and clicking any `EV-xxx` chip opens the provenance inspector drawer. The HUD rig provides Orbit/Follow/Tour camera modes, Night/Dusk/Day lighting presets, clickable minimap navigation, Web Audio toggle, and live KPI / `M1`–`M5` milestone telemetry.
 
 ## Architecture
 
 ```
 src/
   content/     single source of truth (evidence, zones, gates, learners, strategy, modes)
-  lib/         pure calculation and formatting logic (unit tested)
-  world/       Three.js scene: procedural campus, camera, raycast interaction
-  components/  React shell, six modes, panels, simulator, gate board, learner journeys
-  styles.css   design tokens + layout (no UI framework)
+  lib/         pure calculation, KPI/milestone evaluation, Web Audio synth, formatting (unit tested)
+  world/       Three.js scene: island campus, instanced scenery, avatar, octile A* navigation, DRS
+  components/  React shell, spatial HUD & minimap, KPI modal, six modes, simulator, gate board
+  styles.css   design tokens, lighting themes + layout (no UI framework)
 docs/          architecture, evidence register, presenter guide, release notes, limitations
 ```
 

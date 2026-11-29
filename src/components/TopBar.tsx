@@ -7,14 +7,17 @@ interface Props {
   reducedMotion: boolean;
   textMode: boolean;
   compactStage: boolean;
+  soundEnabled: boolean;
   quality: 'high' | 'low';
   onMode: (m: ModeId) => void;
   onReality: (r: Reality) => void;
   onReducedMotion: () => void;
   onTextMode: () => void;
   onCompactStage: () => void;
+  onSoundToggle: () => void;
   onQuality: () => void;
   onReset: () => void;
+  onOpenKpis: () => void;
 }
 
 export function TopBar(p: Props) {
@@ -61,6 +64,10 @@ export function TopBar(p: Props) {
             {p.compactStage ? 'Full stage' : 'Compact stage'}
           </button>
           <button className={`mini-control${p.textMode ? ' is-active' : ''}`} onClick={p.onTextMode} aria-pressed={p.textMode}>Text mode</button>
+          <button className={`mini-control${p.soundEnabled ? ' is-active' : ''}`} onClick={p.onSoundToggle} aria-pressed={p.soundEnabled}>
+            Sound {p.soundEnabled ? 'on' : 'off'}
+          </button>
+          <button className="mini-control" onClick={p.onOpenKpis}>KPIs &amp; Milestones</button>
           <button className="mini-control" onClick={p.onReset}>Reset view</button>
         </div>
       </div>

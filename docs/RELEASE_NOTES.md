@@ -1,5 +1,13 @@
 # Release notes
 
+## v1.1.0 — AAAA spatial campus, A* pathfinding, audio/lighting & KPI milestones
+
+Spatial simulation, telemetry, and developer-milestone release (preserves 0 / 9 verified HCT institutional pilot gates verbatim):
+
+- **Walkable articulated avatar & octile A* pathfinding**: `src/world/navigation.ts` adds 8-way octile A* with string-pulling, wall-sliding collision, click-to-walk pulsing ground waypoint ring, `WASD`/arrows, Gamepad API, touch pinch-to-zoom, and `[E]` proximity interaction for Omar and Marian.
+- **Island campus, camera rig & lighting presets**: `src/world/scene.ts` adds circular campus island & waterfront harbor ring, `InstancedMesh` bollards & courtyard trees, `Orbit` / `Follow` / `Tour` camera modes, `Night` / `Dusk` / `Day` lighting presets, Adaptive DRS, and `document.hidden` loop pause.
+- **Spatial HUD, procedural audio & KPI milestone tracker**: `WorldHud.tsx`, `KpiMilestoneModal.tsx`, `src/lib/kpis.ts`, and `src/lib/sound.ts` deliver a clickable 112px SVG minimap, opt-in muted-by-default Web Audio synth, 2Hz FPS/frame-time/p99/draw-call/triangle telemetry, and `M1`–`M5` engineering milestones cleanly separated from HCT pilot gates.
+
 ## v1.0.0 — end-to-end learner rehearsal studio, role-pack comparator & cohesive UX
 
 - **Interactive Bilingual Learner & Faculty Studio (`05 Learner`)**: Implemented the complete 4-stage workflow (`Baseline` → `Placement & Coaching` → `Debrief` → `Faculty 7-Domain Moderation`) in English and Arabic (`dir="rtl"`), with `My practice` persistence, pre-seeded `Worked example` sessions (Omar `24/28` and Marian `18/24 + 1 IE`), facilitator live/replay observations, optional browser-local audio/video practice recorder (zero upload), and formula-safe JSON/CSV exports.
