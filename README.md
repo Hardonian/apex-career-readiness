@@ -78,6 +78,11 @@ The canonical relationship and trust boundaries are in `docs/REPO-MAP.md`. Verif
 
 ## Deployment
 
+Live: https://hardonian.github.io/apex-career-readiness/
+
+Redeploy from main: `gh workflow run deploy-pages.yml -R Hardonian/apex-career-readiness --ref main`. Rollback: `gh api -X DELETE repos/Hardonian/apex-career-readiness/pages` or revert the commit and redeploy.
+
+
 Static output in `dist/`. Any static host works; no server-side secret is required. See `docs/ARCHITECTURE.md` for deployment and rollback notes.
 
 ## Baseline / rollback
