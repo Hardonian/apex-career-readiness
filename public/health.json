@@ -1,0 +1,15 @@
+{
+  "status": "ok",
+  "appVersion": "1.3.0",
+  "schemaVersion": "1.0.0",
+  "zeroPii": true,
+  "pilotGatesVerified": 0,
+  "pilotGatesTotal": 9,
+  "vaultPresent": 0,
+  "vaultRequired": 6,
+  "endpoints": [
+    "./apex-content.json",
+    "./health.json",
+    "./manifest.webmanifest"
+  ]
+}
