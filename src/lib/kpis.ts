@@ -113,7 +113,7 @@ export function evaluateTelemetryKpis(t: EngineTelemetry): KpiStatusRow[] {
 }
 
 export interface DevMilestone {
-  id: 'M1' | 'M2' | 'M3' | 'M4' | 'M5' | 'M6';
+  id: 'M1' | 'M2' | 'M3' | 'M4' | 'M5' | 'M6' | 'M7' | 'M8' | 'M9';
   title: string;
   status: 'complete';
   deliverables: string;
@@ -166,5 +166,26 @@ export const DEV_MILESTONES: DevMilestone[] = [
     status: 'complete',
     deliverables: 'Bilingual 5-level/15-tile co-op life board, Focus Hours + CAD/AED currency economy, 4 Sims socio-emotional motives, 3D Plumbob mood indicator, and Pre/Post personalization synthesis.',
     verification: 'lifeBoard.test.ts + bundle budget check',
+  },
+  {
+    id: 'M7',
+    title: 'Infrastructure Blueprint, Sovereign FinOps & Health/CSP/PWA',
+    status: 'complete',
+    deliverables: 'Three inspectable hosting topologies (Static Live, LTI Staging, UAE Sovereign Prod), cohort FinOps calculator synced to Commercial Simulator, strict CSP, manifest.webmanifest, and CI-verified health.json.',
+    verification: 'infraDesignGtm.test.ts + Playwright live endpoint check',
+  },
+  {
+    id: 'M8',
+    title: 'Dual-Surface Design System, Print Brief & Accessibility Governance',
+    status: 'complete',
+    deliverables: 'Dark Obsidian & Daylight Archival dual-theme token switch, seven semantic evidence-state tokens, WCAG 2.2 AA contrast, EN/AR RTL parity, and clean @media print executive brief.',
+    verification: 'infraDesignGtm.test.ts + theme toggle E2E QA',
+  },
+  {
+    id: 'M9',
+    title: 'End-to-End Tri-Party GTM Playbook & 3-Year Funnel Deal Desk',
+    status: 'complete',
+    deliverables: 'Four gate-governed rollout waves (W0-W3), 3-year institutional funnel & packaging desk with payback estimator, HCT x Ametros x McGraw Hill RACI, stakeholder objection playbook, and CSV/Markdown exports.',
+    verification: 'infraDesignGtm.test.ts + GTM UI E2E QA',
   },
 ];

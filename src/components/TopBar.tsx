@@ -4,6 +4,7 @@ import type { ModeId, Reality } from '../content/types';
 interface Props {
   mode: ModeId;
   reality: Reality;
+  theme: 'dark' | 'light';
   reducedMotion: boolean;
   textMode: boolean;
   compactStage: boolean;
@@ -11,11 +12,13 @@ interface Props {
   quality: 'high' | 'low';
   onMode: (m: ModeId) => void;
   onReality: (r: Reality) => void;
+  onToggleTheme: () => void;
   onReducedMotion: () => void;
   onTextMode: () => void;
   onCompactStage: () => void;
   onSoundToggle: () => void;
   onQuality: () => void;
+  onPrint: () => void;
   onReset: () => void;
   onOpenKpis: () => void;
 }
@@ -67,6 +70,10 @@ export function TopBar(p: Props) {
           <button className={`mini-control${p.soundEnabled ? ' is-active' : ''}`} onClick={p.onSoundToggle} aria-pressed={p.soundEnabled}>
             Sound {p.soundEnabled ? 'on' : 'off'}
           </button>
+          <button className={`mini-control${p.theme === 'light' ? ' is-active' : ''}`} onClick={p.onToggleTheme} aria-pressed={p.theme === 'light'}>
+            Theme {p.theme === 'light' ? 'light' : 'dark'}
+          </button>
+          <button className="mini-control" onClick={p.onPrint}>Print brief</button>
           <button className="mini-control" onClick={p.onOpenKpis}>KPIs &amp; Milestones</button>
           <button className="mini-control" onClick={p.onReset}>Reset view</button>
         </div>

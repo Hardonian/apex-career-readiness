@@ -38,18 +38,19 @@ When approved source PDFs are verified in `Hardonian/apex-readiness-evidence`, s
 npm run sync:evidence -- ../apex-readiness-evidence/verification.json
 ```
 
-URL deep-linking is supported via `?mode=<executive|demo|explore|technical|learner|future>&reality=<current|horizon>&zone=<arrival|learner|yuta-lab|workplace|enterprise|future>&ev=<EV-001..EV-024>`. Keys `1`–`6` jump directly between campus stations, `WASD` / arrow keys or click-to-walk move the articulated avatar via octile A* pathfinding, `[E]` interacts at proximity, and clicking any `EV-xxx` chip opens the provenance inspector drawer. The HUD rig provides Orbit/Follow/Tour camera modes, Night/Dusk/Day lighting presets, clickable minimap navigation, Web Audio toggle, live Career Life Board pill, and KPI / `M1`–`M6` milestone telemetry.
+URL deep-linking is supported via `?mode=<executive|demo|explore|technical|learner|future>&reality=<current|horizon>&zone=<arrival|learner|yuta-lab|workplace|enterprise|future>&ev=<EV-001..EV-024>`. Keys `1`–`6` jump directly between campus stations, `WASD` / arrow keys or click-to-walk move the articulated avatar via octile A* pathfinding, `[E]` interacts at proximity, and clicking any `EV-xxx` chip opens the provenance inspector drawer. The HUD rig provides Orbit/Follow/Tour camera modes, Night/Dusk/Day lighting presets, clickable minimap navigation, Web Audio toggle, live Career Life Board pill, Dark/Light archival theme toggle, print-brief stylesheet, and KPI / `M1`–`M9` milestone telemetry.
 
 ## Architecture
 
 ```
 src/
-  content/     single source of truth (evidence, zones, gates, learners, lifeBoard, strategy, modes)
-  lib/         pure calculation, Career Life Board Sims engine, KPI/milestone evaluator, Web Audio synth (unit tested)
-  world/       Three.js scene: island campus, instanced scenery, Plumbob avatar, octile A* navigation, DRS
-  components/  React shell, spatial HUD & minimap, CareerLifeBoard, KPI modal, six modes, simulator, gate board
-  styles.css   design tokens, lighting themes + layout (no UI framework)
-docs/          architecture, evidence register, presenter guide, release notes, limitations
+  content/     single source of truth (evidence, zones, gates, learners, lifeBoard, infraDesignGtm, strategy, modes)
+  lib/         pure calculation, Career Life Board Sims engine, GTM/FinOps engine, KPI/milestone evaluator, Web Audio synth
+  world/       Three.js scene: island campus, sky/PMREM lighting, batched zone meshes, Plumbob avatar, A* nav, DRS
+  components/  React shell, spatial HUD & minimap, CareerLifeBoard, InfraBlueprintPanel, GtmPlaybookPanel, KPI modal
+  styles.css   Dark Obsidian & Daylight Archival tokens, RTL & @media print brief (no UI framework)
+public/        static machine-readable contract (apex-content.json), health.json, manifest.webmanifest, robots.txt
+docs/          architecture, infra/design/GTM spec, evidence register, presenter guide, release notes, limitations
 ```
 
 One rule governs the whole codebase: **content is defined once in `src/content/` and consumed by every mode.** No mode contains its own copy of a strategic claim or evidence state.

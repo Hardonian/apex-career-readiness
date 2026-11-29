@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { EVIDENCE, isCurrent } from '../content/evidence';
 import { ZONES } from '../content/zones';
 import { MODES } from '../content/modes';
@@ -9,7 +10,7 @@ import { FILM_ROOM_MEDIA } from '../content/media';
 import { CONTINUATION_CRITERIA, PILOT_MILESTONES, TIMED_RUN_SHEET } from '../content/pilotPlaybook';
 import { GTM_PHASES, PILLAR_MILESTONES, STAKEHOLDER_MATRIX } from '../content/gtm';
 import type { ModeId, Reality, ZoneId } from '../content/types';
-import type { CommercialInputs, ScenarioId } from '../lib/commercial';
+import { calculate, type CommercialInputs, type ScenarioId } from '../lib/commercial';
 import type { AvatarPersona, BoardHudSummary } from '../lib/kpis';
 import { CommercialSimulator } from './CommercialSimulator';
 import { DecisionNoteBuilder } from './DecisionNoteBuilder';
@@ -18,6 +19,9 @@ import { LearnerJourneys } from './LearnerJourneys';
 import { EvidenceBadge } from './EvidenceBadge';
 import { EvidenceChip } from './EvidenceChip';
 import { FrameworkPanel } from './FrameworkPanel';
+
+const GtmPlaybookPanel = lazy(() => import('./GtmPlaybookPanel').then((m) => ({ default: m.GtmPlaybookPanel })));
+const InfraBlueprintPanel = lazy(() => import('./InfraBlueprintPanel').then((m) => ({ default: m.InfraBlueprintPanel })));
 
 const LIVE = 'https://hct-ametros-readiness.hardonia.chatgpt.site';
 
@@ -33,6 +37,8 @@ interface Props {
   onReality: (r: Reality) => void;
   onSelectMode: (m: ModeId) => void;
   onInspectEvidence: (id: string) => void;
+  theme?: 'dark' | 'light';
+  onToggleTheme?: () => void;
   persona?: AvatarPersona;
   openBoardToken?: number;
   onPersonaChange?: (p: AvatarPersona) => void;
@@ -87,6 +93,10 @@ function Executive({
       </section>
 
       <CommercialSimulator inputs={inputs} scenario={scenario} onInputs={onInputs} onScenario={onScenario} />
+
+      <Suspense fallback={<div className="notice">Loading GTM playbook &amp; deal desk…</div>}>
+        <GtmPlaybookPanel inputs={inputs} onApplyInputs={onInputs} onInspectEvidence={onInspectEvidence} />
+      </Suspense>
 
       <section className="work-panel">
         <div className="work-panel__head"><div><span className="eyebrow">Partnership and corporate development</span><h2>Pathways, kept open</h2></div></div>
@@ -427,7 +437,22 @@ function SourceRepositories({ reality }: { reality: Reality }) {
   );
 }
 
-function Technical({ reality, onInspectEvidence }: { reality: Reality; onInspectEvidence: (id: string) => void }) {
+function Technical({
+  reality,
+  inputs,
+  theme = 'dark',
+  onToggleTheme,
+  onInputs,
+  onInspectEvidence,
+}: {
+  reality: Reality;
+  inputs: CommercialInputs;
+  theme?: 'dark' | 'light';
+  onToggleTheme?: () => void;
+  onInputs: (i: CommercialInputs) => void;
+  onInspectEvidence: (id: string) => void;
+}) {
+  const initialLearners = calculate(inputs).activeLearners;
   return (
     <>
       <section className="work-panel">
@@ -447,6 +472,14 @@ function Technical({ reality, onInspectEvidence }: { reality: Reality; onInspect
           Blackboard, deep linking, AGS and NRPS remain vendor-reported and require institutional validation before production approval.
         </div>
       </section>
+      <Suspense fallback={<div className="notice">Loading infrastructure blueprint &amp; FinOps estimator…</div>}>
+        <InfraBlueprintPanel
+          theme={theme}
+          initialLearners={initialLearners}
+          onToggleTheme={() => onToggleTheme?.()}
+          onApplyInfraCost={(annualUsd) => onInputs({ ...inputs, infrastructureCost: annualUsd })}
+        />
+      </Suspense>
       <FrameworkPanel onInspectEvidence={onInspectEvidence} />
       <GateBoard onInspectEvidence={onInspectEvidence} />
       <EvidenceRegister reality={reality} onInspectEvidence={onInspectEvidence} />
@@ -455,33 +488,48 @@ function Technical({ reality, onInspectEvidence }: { reality: Reality; onInspect
   );
 }
 
-function Future({ reality }: { reality: Reality }) {
+function Future({
+  reality,
+  inputs,
+  onInspectEvidence,
+}: {
+  reality: Reality;
+  inputs: CommercialInputs;
+  onInspectEvidence: (id: string) => void;
+}) {
   const futureCaps = ZONES.flatMap((z) => z.capabilities.filter((c) => c.state === 'illustrative' || c.state === 'planned').map((c) => ({ zone: z.title, ...c })));
   return (
-    <section className="work-panel horizon-panel">
-      <div className="work-panel__head">
-        <div><span className="eyebrow">Explicitly labelled exploration</span><h2>Future horizon</h2></div>
-        <span className="horizon-tag">Not shipped capability</span>
-      </div>
-      <p className="assumption-note">Every item below is illustrative or planned. Future capabilities are shown in a distinct state so they cannot be mistaken for a currently functioning product.</p>
-      <div className="future-grid">
-        {futureCaps.map((c) => (
-          <article className="future-card" key={`${c.zone}-${c.label}`}>
-            <span className="future-card__zone">{c.zone}</span>
-            <h3>{c.label}</h3>
-            <p>{c.note}</p>
-            <EvidenceBadge state={c.state} compact />
-          </article>
-        ))}
-      </div>
-      <div className="work-panel__head subhead"><div><h2>Expansion markets</h2><p className="muted">Prospective only. No confirmed relationship is asserted.</p></div></div>
-      <div className="market-grid">
-        {EXPANSION_MARKETS.map((m) => (
-          <div className="market" key={m.name}><strong>{m.name}</strong><span className="market__status">{m.status}</span><p>{m.note}</p></div>
-        ))}
-      </div>
-      {reality === 'current' && <div className="notice">Switch to Future horizon in the top bar to explore these alongside the current reality.</div>}
-    </section>
+    <>
+      <section className="work-panel horizon-panel">
+        <div className="work-panel__head">
+          <div><span className="eyebrow">Explicitly labelled exploration</span><h2>Future horizon</h2></div>
+          <span className="horizon-tag">Not shipped capability</span>
+        </div>
+        <p className="assumption-note">Every item below is illustrative or planned. Future capabilities are shown in a distinct state so they cannot be mistaken for a currently functioning product.</p>
+        <div className="future-grid">
+          {futureCaps.map((c) => (
+            <article className="future-card" key={`${c.zone}-${c.label}`}>
+              <span className="future-card__zone">{c.zone}</span>
+              <h3>{c.label}</h3>
+              <p>{c.note}</p>
+              <EvidenceBadge state={c.state} compact />
+            </article>
+          ))}
+        </div>
+        <div className="work-panel__head subhead"><div><h2>Expansion markets</h2><p className="muted">Prospective only. No confirmed relationship is asserted.</p></div></div>
+        <div className="market-grid">
+          {EXPANSION_MARKETS.map((m) => (
+            <div className="market" key={m.name}><strong>{m.name}</strong><span className="market__status">{m.status}</span><p>{m.note}</p></div>
+          ))}
+        </div>
+        {reality === 'current' && <div className="notice">Switch to Future horizon in the top bar to explore these alongside the current reality.</div>}
+      </section>
+      {reality === 'horizon' && (
+        <Suspense fallback={<div className="notice">Loading GTM rollout horizon…</div>}>
+          <GtmPlaybookPanel inputs={inputs} compactHorizonOnly onInspectEvidence={onInspectEvidence} />
+        </Suspense>
+      )}
+    </>
   );
 }
 
@@ -495,7 +543,17 @@ export function Workbench(p: Props) {
       case 'executive': return <Executive {...p} />;
       case 'demo': return <Demo activeZone={p.activeZone} reality={p.reality} onSelectZone={p.onSelectZone} onReality={p.onReality} onInspectEvidence={p.onInspectEvidence} />;
       case 'explore': return <><EvidenceRegister reality={p.reality} onInspectEvidence={p.onInspectEvidence} /><GateBoard onInspectEvidence={p.onInspectEvidence} /></>;
-      case 'technical': return <Technical reality={p.reality} onInspectEvidence={p.onInspectEvidence} />;
+      case 'technical':
+        return (
+          <Technical
+            reality={p.reality}
+            inputs={p.inputs}
+            theme={p.theme}
+            onToggleTheme={p.onToggleTheme}
+            onInputs={p.onInputs}
+            onInspectEvidence={p.onInspectEvidence}
+          />
+        );
       case 'learner':
         return (
           <>
@@ -513,7 +571,7 @@ export function Workbench(p: Props) {
             />
           </>
         );
-      case 'future': return <Future reality={p.reality} />;
+      case 'future': return <Future reality={p.reality} inputs={p.inputs} onInspectEvidence={p.onInspectEvidence} />;
     }
   })();
 

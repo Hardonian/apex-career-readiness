@@ -1,5 +1,13 @@
 # Release notes
 
+## v1.3.0 — complete infrastructure blueprint, dual-theme design system & end-to-end GTM playbook (`M7`–`M9`)
+
+Completes infrastructure, design governance, and go-to-market milestones `M7`–`M9` while preserving `0 / 9` HCT institutional pilot gates verbatim and keeping initial JS gzip below `120 kB`:
+
+- **Infrastructure Blueprint, Sovereign FinOps & Edge Manifests (`M7`)**: `src/content/infraDesignGtm.ts`, `src/lib/gtmEngine.ts`, and `InfraBlueprintPanel.tsx` model all three hosting topologies (`Static Rehearsal Host [Verified]`, `LTI 1.3 Staging Sandbox [Proposed]`, `UAE Sovereign Production [Planned]`), add a cohort FinOps sizing calculator that pushes directly into the Commercial Simulator, and ship strict browser CSP, PWA `manifest.webmanifest`, `robots.txt`, and CI-verified `public/health.json`.
+- **Dual-Theme Design System & Print Brief (`M8`)**: Added `Dark Obsidian` / `Daylight Archival` live theme switching (`[data-theme="light"]`), clean `@media print` brief output from `TopBar`, semantic 7-state token inspector, and full WCAG 2.2 AA / RTL / keyboard documentation.
+- **Tri-Party GTM Playbook & 3-Year Funnel Deal Desk (`M9`)**: Added `GtmPlaybookPanel.tsx` in Executive mode featuring 4 gate-governed rollout waves (`W0`–`W3`), packaging presets synced to commercial inputs, 3-year revenue/payback funnel projection, HCT × Ametros × McGraw Hill operating RACI, stakeholder objection playbook, and formula-safe CSV/Markdown exports.
+
 ## v1.2.1 — static mesh batching, PBR sky/facade polish & automated Pages deployment
 
 Visual polish, WebGL draw-call optimization, and automated delivery release (preserves `0 / 9` verified HCT institutional pilot gates verbatim):

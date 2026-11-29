@@ -24,10 +24,17 @@ import {
   STUDIO_RUBRIC_LABEL, STUDIO_STAGES, STAGE_LABELS, STUDIO_TASKS, HCT_DOMAINS,
   RUBRIC_ANCHORS, STUDIO_PERSONAS,
 } from './rehearsalStudio';
+import {
+  BOARD_LEVELS, CAREER_TRACKS, LIFE_BOARD_PERSONAS, READINESS_DIMENSIONS, SCHEDULE_RHYTHMS,
+} from './lifeBoard';
+import {
+  DESIGN_SYSTEM_SPEC, GTM_PACKAGES, GTM_PERSONAS, GTM_RACI, GTM_WAVES, INFRA_ENVIRONMENTS,
+} from './infraDesignGtm';
 import vaultVerification from './vaultVerification.json';
 
 export const APEX_CONTENT = {
   schemaVersion: '1.0.0',
+  appVersion: '1.3.0',
   sourceRepository: 'Hardonian/apex-career-readiness',
   generatedBy: 'scripts/export-content.mjs',
   rule: 'Single source of truth. A Next.js or any other build must consume this, not duplicate claims.',
@@ -73,6 +80,19 @@ export const APEX_CONTENT = {
     milestones: PILLAR_MILESTONES,
     phases: GTM_PHASES,
     stakeholders: STAKEHOLDER_MATRIX,
+    waves: GTM_WAVES,
+    raci: GTM_RACI,
+    personas: GTM_PERSONAS,
+    packages: GTM_PACKAGES,
+  },
+  infrastructure: { environments: INFRA_ENVIRONMENTS },
+  designSystem: DESIGN_SYSTEM_SPEC,
+  lifeBoard: {
+    personas: LIFE_BOARD_PERSONAS,
+    tracks: CAREER_TRACKS,
+    rhythms: SCHEDULE_RHYTHMS,
+    dimensions: READINESS_DIMENSIONS,
+    levels: BOARD_LEVELS,
   },
   presenter: { opening: PRESENTER_OPENING, talkingPoints: TALKING_POINTS, doNotSay: DO_NOT_SAY },
   rolePacks: ROLE_PACKS,

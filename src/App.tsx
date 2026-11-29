@@ -75,11 +75,18 @@ export function App() {
   const [reducedMotion, setReducedMotion] = useState(() =>
     typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
   const [quality, setQuality] = useState<'high' | 'low'>('high');
+  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [textMode, setTextMode] = useState(false);
   const [webglReady, setWebglReady] = useState(true);
   const [resetToken, setResetToken] = useState(0);
   const [scenario, setScenario] = useState<ScenarioId>('base');
   const [inputs, setInputs] = useState<CommercialInputs>({ ...SCENARIOS.base });
+
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.dataset.theme = theme;
+    }
+  }, [theme]);
 
   useEffect(() => {
     return () => {
@@ -199,13 +206,15 @@ export function App() {
     <div className={`app${reality === 'horizon' ? ' app--horizon' : ''}`}>
       <a className="skip-link" href="#workbench">Skip to content</a>
       <TopBar
-        mode={mode} reality={reality} reducedMotion={reducedMotion} textMode={textMode} compactStage={compactStage} soundEnabled={soundEnabled} quality={quality}
+        mode={mode} reality={reality} theme={theme} reducedMotion={reducedMotion} textMode={textMode} compactStage={compactStage} soundEnabled={soundEnabled} quality={quality}
         onMode={handleMode} onReality={handleReality}
+        onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
         onReducedMotion={() => setReducedMotion((v) => !v)}
         onTextMode={() => setTextMode((v) => !v)}
         onCompactStage={() => setCompactStage((v) => !v)}
         onSoundToggle={handleSoundToggle}
         onQuality={() => setQuality((q) => (q === 'high' ? 'low' : 'high'))}
+        onPrint={() => window.print()}
         onReset={handleReset}
         onOpenKpis={() => setKpiModalOpen(true)}
       />
@@ -263,6 +272,7 @@ export function App() {
           mode={mode} reality={reality} activeZone={activeZone} inputs={inputs} scenario={scenario}
           onInputs={setInputs} onScenario={handleScenario} onSelectZone={handleSelectZone} onReality={handleReality}
           onSelectMode={handleMode} onInspectEvidence={setInspectedEvidence}
+          theme={theme} onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
           persona={avatar} openBoardToken={openBoardToken}
           onPersonaChange={handleAvatarChange}
           onSyncHud={setBoardHud}
@@ -300,7 +310,7 @@ export function App() {
       />
 
       <footer className="statusbar">
-        <span>APEX · v1.2.1</span>
+        <span>APEX · v1.3.0</span>
         <span>Pilot gates <strong>{GATE_BASELINE.verified}/{GATE_BASELINE.total}</strong> verified</span>
         <span>Evidence records <strong>{GATE_BASELINE.recordsVerified}/{GATE_BASELINE.recordsTotal}</strong> verified</span>
         <span>Vault PDFs <strong>{VAULT_RECEIPT.present}/{VAULT_RECEIPT.required}</strong> present</span>

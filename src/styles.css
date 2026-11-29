@@ -1306,3 +1306,109 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width: 680px) {
   .hud-life-pill { top: auto; bottom: 56px; left: 12px; }
 }
+
+/* v1.3.0 Dual-Theme Design System, Print Brief & Infra / GTM Panels */
+[data-theme="light"] {
+  --bg: #f5f2eb;
+  --bg-deep: #ece7dc;
+  --panel: #ffffff;
+  --panel-2: #f8f5ef;
+  --panel-3: #efeae0;
+  --line: #d4cdbf;
+  --line-soft: #e2dcd0;
+  --ink: #161c22;
+  --ink-2: #2e3740;
+  --muted: #525e68;
+  --faint: #6c7782;
+  --amber: #9a5f16;
+  --amber-dim: #7a4b10;
+  --teal: #187a74;
+  --blue: #23658a;
+  --red: #a93b2a;
+  --green: #386f34;
+  --violet: #624e8a;
+}
+
+[data-theme="light"] body { background: var(--bg); color: var(--ink); }
+[data-theme="light"] .topbar { background: rgba(245, 242, 235, 0.96); }
+[data-theme="light"] .app { background: radial-gradient(1200px 600px at 15% -10%, #eae3d5 0%, transparent 60%), var(--bg); }
+[data-theme="light"] .reality-switch button.is-active { background: var(--ink); color: #ffffff; }
+[data-theme="light"] .field-block input,
+[data-theme="light"] .field-block select { background: var(--panel); color: var(--ink); }
+[data-theme="light"] .hud-life-pill,
+[data-theme="light"] .world-hud__rig,
+[data-theme="light"] .world-minimap,
+[data-theme="light"] .world-telemetry { color: #e9e5dd; }
+
+.infra-slo-strip,
+.plane-grid,
+.wave-grid,
+.token-theme-grid,
+.token-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.infra-panel,
+.design-panel,
+.gtm-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.finops-bar {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.finops-bar__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.finops-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.is-current-theme {
+  border-color: var(--amber);
+}
+.raci-table code {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--panel-3);
+}
+
+@media print {
+  .topbar,
+  .stage,
+  .flow-footer,
+  .ev-drawer-backdrop,
+  .world-jump,
+  .skip-link,
+  button.mini-control,
+  .scenario-tabs,
+  .subnav-tabs {
+    display: none !important;
+  }
+  body,
+  .app,
+  .workbench,
+  .work-panel,
+  .qa-card,
+  .decision-card {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border-color: #cccccc !important;
+  }
+  .work-panel { break-inside: avoid; }
+}
