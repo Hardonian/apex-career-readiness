@@ -26,6 +26,10 @@ type ZoneObject = {
   group: THREE.Group;
   materials: THREE.MeshStandardMaterial[];
   ring: THREE.Mesh;
+  path: THREE.Mesh;
+  strip: THREE.Mesh;
+  stripMat: THREE.MeshStandardMaterial;
+  light: THREE.PointLight;
   marker: HTMLButtonElement;
   core?: THREE.Object3D;
 };
@@ -275,7 +279,18 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
     marker.addEventListener('click', () => { options.onSelect(zone.id); });
     container.appendChild(marker);
 
-    objects.set(zone.id, { id: zone.id, group: built.group, materials: built.materials, ring, marker, core: built.core });
+    objects.set(zone.id, {
+      id: zone.id,
+      group: built.group,
+      materials: built.materials,
+      ring,
+      path,
+      strip,
+      stripMat,
+      light,
+      marker,
+      core: built.core,
+    });
   });
 
   const raycaster = new THREE.Raycaster();
@@ -303,6 +318,17 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
     camera.lookAt(current.target);
   }
 
+  function applyZoneEmphasizing() {
+    objects.forEach((obj, key) => {
+      const isActive = key === active;
+      const isHovered = key === hovered;
+      obj.marker.classList.toggle('is-active', isActive);
+      (obj.ring.material as THREE.MeshStandardMaterial).emissiveIntensity = isActive ? 1.15 : 0.25;
+      obj.stripMat.emissiveIntensity = isActive ? 1.6 : isHovered ? 1.2 : 0.35;
+      obj.light.intensity = isActive ? 18 : 9;
+    });
+  }
+
   function setActiveZone(id: ZoneId, focus = true) {
     active = id;
     const zone = ZONES.find((z) => z.id === id);
@@ -311,11 +337,7 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
       desired.target.set(zone.position[0], 2, zone.position[1]);
       desired.radius = 33;
     }
-    objects.forEach((obj, key) => {
-      const isActive = key === id;
-      obj.marker.classList.toggle('is-active', isActive);
-      (obj.ring.material as THREE.MeshStandardMaterial).emissiveIntensity = isActive ? 1.1 : 0.25;
-    });
+    applyZoneEmphasizing();
   }
 
   function setReality(next: Reality) {
@@ -326,6 +348,9 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
       const hidden = next === 'current' && zone.reality === 'horizon';
       obj.group.visible = !hidden;
       obj.ring.visible = !hidden;
+      obj.path.visible = !hidden;
+      obj.strip.visible = !hidden;
+      obj.light.visible = !hidden;
       obj.marker.classList.toggle('is-dimmed', hidden);
       obj.marker.disabled = hidden;
     });
@@ -345,10 +370,7 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
     desired.theta = -0.85;
     desired.phi = 0.92;
     active = 'arrival';
-    objects.forEach((obj, key) => {
-      obj.marker.classList.toggle('is-active', key === 'arrival');
-      (obj.ring.material as THREE.MeshStandardMaterial).emissiveIntensity = 0.25;
-    });
+    applyZoneEmphasizing();
   }
 
   function updatePointer(event: PointerEvent) {
@@ -422,6 +444,8 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
   renderer.domElement.addEventListener('wheel', onWheel, { passive: false });
   window.addEventListener('keydown', onKey);
   window.addEventListener('resize', onResize);
+  const resizeObserver = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(onResize) : null;
+  resizeObserver?.observe(container);
 
   const projected = new THREE.Vector3();
   let frame = 0;
@@ -440,10 +464,19 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
       objects.forEach((obj, key) => {
         obj.materials.forEach((m) => { m.emissiveIntensity = key === hovered ? 0.9 : key === active ? 0.55 : 0.28; });
       });
+      applyZoneEmphasizing();
     }
     if (!reduced) {
-      const t = performance.now() * 0.0004;
-      objects.forEach((obj) => { if (obj.core && obj.core.rotation) { obj.core.rotation.y = t; obj.core.rotation.x = t * 0.4; } });
+      const now = performance.now();
+      const t = now * 0.0004;
+      const pulse = 0.22 * Math.sin(now * 0.0028);
+      objects.forEach((obj, key) => {
+        if (obj.core && obj.core.rotation) { obj.core.rotation.y = t; obj.core.rotation.x = t * 0.4; }
+        if (key === active) {
+          (obj.ring.material as THREE.MeshStandardMaterial).emissiveIntensity = 1.15 + pulse;
+          obj.stripMat.emissiveIntensity = 1.6 + pulse * 1.4;
+        }
+      });
     }
 
     objects.forEach((obj) => {
@@ -480,6 +513,7 @@ export function createWorld(container: HTMLElement, options: WorldOptions): Worl
       renderer.domElement.removeEventListener('wheel', onWheel);
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('resize', onResize);
+      resizeObserver?.disconnect();
       objects.forEach((obj) => obj.marker.remove());
       scene.traverse((child) => {
         if (child instanceof THREE.Mesh) {

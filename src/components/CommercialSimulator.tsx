@@ -6,6 +6,7 @@ import {
   UNRESOLVED_TERMS,
   calculate,
   detectScenario,
+  exportCommercialCsv,
   type CommercialInputs,
   type ScenarioId,
 } from '../lib/commercial';
@@ -32,6 +33,8 @@ const FIELDS: Field[] = [
   { key: 'localizationCost', label: 'Localisation cost', hint: 'Fixed annual', step: 500 },
   { key: 'infrastructureCost', label: 'Infrastructure cost', hint: 'Fixed annual', step: 500 },
   { key: 'renewalRate', label: 'Renewal rate', hint: '0–1, assumption only', step: 0.01, max: 1 },
+  { key: 'manualReviewMinutes', label: 'Manual faculty review (min)', hint: 'Baseline minutes / learner', step: 0.5 },
+  { key: 'assistedReviewMinutes', label: 'Assisted faculty review (min)', hint: 'Pilot target minutes / learner', step: 0.5 },
 ];
 
 export function CommercialSimulator({
@@ -60,7 +63,22 @@ export function CommercialSimulator({
     { label: 'Break-even institutions', value: r.breakEvenInstitutions === null ? 'not reached at these inputs' : String(r.breakEvenInstitutions) },
     { label: 'Pilot cost (1 institution)', value: currency(r.pilotCost) },
     { label: 'Year-two net at renewal', value: currency(r.yearTwoNetRevenue) },
+    { label: 'Manual faculty review', value: `${number(r.manualFacultyHours)} h` },
+    { label: 'Assisted faculty review', value: `${number(r.assistedFacultyHours)} h` },
+    { label: 'Faculty time delta', value: `${r.facultyHoursSaved >= 0 ? '' : '-'}${number(Math.abs(r.facultyHoursSaved))} h saved` },
   ];
+
+  const handleDownloadCsv = () => {
+    const csv = exportCommercialCsv(inputs, r);
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `apex-commercial-${activePreset}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  };
 
   const handleFieldChange = (key: keyof CommercialInputs, rawValue: string) => {
     const parsed = rawValue === '' ? 0 : Number(rawValue);
@@ -90,6 +108,7 @@ export function CommercialSimulator({
               <button type="button" key={s} className={activePreset === s ? 'is-active' : ''} onClick={() => onScenario(s)}>{s}</button>
             ))}
           </div>
+          <button type="button" className="mini-control" onClick={handleDownloadCsv}>Download CSV</button>
         </div>
       </div>
       <p className="assumption-note"><strong>Assumption, not research.</strong> {ASSUMPTION_NOTE}</p>

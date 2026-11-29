@@ -34,7 +34,7 @@ When approved source PDFs are verified in `Hardonian/apex-readiness-evidence`, s
 npm run sync:evidence -- ../apex-readiness-evidence/verification.json
 ```
 
-URL deep-linking is supported via `?mode=<executive|demo|explore|technical|learner|future>&reality=<current|horizon>&zone=<arrival|learner|yuta-lab|workplace|enterprise|future>`. Keys `1`–`6` jump directly between campus stations.
+URL deep-linking is supported via `?mode=<executive|demo|explore|technical|learner|future>&reality=<current|horizon>&zone=<arrival|learner|yuta-lab|workplace|enterprise|future>&ev=<EV-001..EV-021>`. Keys `1`–`6` jump directly between campus stations, and clicking any `EV-xxx` chip opens the provenance inspector drawer.
 
 ## Architecture
 
@@ -54,12 +54,12 @@ One rule governs the whole codebase: **content is defined once in `src/content/`
 
 | Mode | Purpose |
 |---|---|
-| Executive | Guided strategic read of the decision, evidence and gates |
-| Live demo | Presenter-led route through the six stations |
-| Explore | Free navigation of the 3D world with contextual panels |
-| Technical | Integration boundaries, evidence states, gate criteria |
-| Learner | Omar and Mariam preparation → coaching → outcome journeys |
-| Future horizon | Explicitly labelled adjacent possibilities only |
+| Executive | Guided strategic read of decision, faculty workload & commercial simulator, 16-week playbook, and decision note builder |
+| Live demo | Interactive 6-station presenter route, guardrails, 7-minute run sheet, and Film Room media/transcripts |
+| Explore | Free navigation of the 3D campus with clickable evidence provenance and the 9-gate DAG board |
+| Technical | Integration boundaries, connected repository map, gate DAG, and evidence register |
+| Learner | Bilingual 4-stage Rehearsal & 7-domain Moderation Studio, Pre/Post Role-Pack Comparator, Vault receipt & journey maps |
+| Future horizon | Explicitly labelled adjacent possibilities and non-pilot reference repos only |
 
 A persistent **Current Reality / Future Horizon** switch filters every capability by evidence state. Future items never inherit current-product styling.
 

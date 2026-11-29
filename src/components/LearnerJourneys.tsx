@@ -1,13 +1,22 @@
+import { useState } from 'react';
 import { DOCUMENTS, JOURNEYS, VAULT_RECEIPT, RECOVERED_DOCUMENTS, ILLUSTRATIVE_ASSESSMENT, DEMO_COUNTS } from '../content/learners';
+import { FILM_ROOM_MEDIA, recoveredDocUrl } from '../content/media';
 import { evidenceById } from '../content/evidence';
 import { EvidenceBadge } from './EvidenceBadge';
+import { EvidenceChip } from './EvidenceChip';
+import { RehearsalStudio } from './RehearsalStudio';
+import { RolePackReader } from './RolePackReader';
 
-export function LearnerJourneys() {
+type LearnerTab = 'studio' | 'rolepacks' | 'evidence';
+
+export function LearnerJourneys({ onInspectEvidence }: { onInspectEvidence: (id: string) => void }) {
+  const [tab, setTab] = useState<LearnerTab>('studio');
+
   return (
     <section className="work-panel" id="learners">
       <div className="work-panel__head">
         <div>
-          <span className="eyebrow">Authentic learner journeys</span>
+          <span className="eyebrow">Learner &amp; faculty readiness studio</span>
           <h2>Preparation → coaching → outcome</h2>
         </div>
         <div className="count-block">
@@ -15,17 +24,36 @@ export function LearnerJourneys() {
           <span>in private vault</span>
         </div>
       </div>
-      <div className="notice notice--warn">
-        <strong>Source material recovered, not validated.</strong> Omar and Marian document sets, three videos with captions and
-        transcripts, and a worked scorecard were recovered from the shipped presentation pack. The pack explicitly states that
-        all names, figures and responses are fictional and that no Yuta or HCT grade was generated. The six named vault slots
-        remain source-required.
+
+      <div className="subnav-tabs" role="tablist" aria-label="Learner mode sections">
+        <button type="button" role="tab" aria-selected={tab === 'studio'} className={tab === 'studio' ? 'is-active' : ''} onClick={() => setTab('studio')}>
+          01 · Interactive Rehearsal &amp; Faculty Studio
+        </button>
+        <button type="button" role="tab" aria-selected={tab === 'rolepacks'} className={tab === 'rolepacks' ? 'is-active' : ''} onClick={() => setTab('rolepacks')}>
+          02 · Role Packs &amp; Pre/Post Comparator
+        </button>
+        <button type="button" role="tab" aria-selected={tab === 'evidence'} className={tab === 'evidence' ? 'is-active' : ''} onClick={() => setTab('evidence')}>
+          03 · Vault Slots, Exhibits &amp; Journey Maps
+        </button>
       </div>
-      <div className="vault-strip">
-        <span>Private vault: <code>{VAULT_RECEIPT.repo}</code></span>
-        <span>Receipt: <code>{VAULT_RECEIPT.verifiedAt.slice(0, 10)}</code></span>
-        <span>Zero-PII boundary: hashes only · {VAULT_RECEIPT.note}</span>
-      </div>
+
+      {tab === 'studio' ? (
+        <RehearsalStudio />
+      ) : tab === 'rolepacks' ? (
+        <RolePackReader />
+      ) : (
+        <>
+          <div className="notice notice--warn">
+            <strong>Source material recovered, not validated.</strong> Omar and Marian document sets, three videos with captions and
+            transcripts, and a worked scorecard were recovered from the shipped presentation pack. The pack explicitly states that
+            all names, figures and responses are fictional and that no Yuta or HCT grade was generated. The six named vault slots
+            remain source-required.
+          </div>
+          <div className="vault-strip">
+            <span>Private vault: <code>{VAULT_RECEIPT.repo}</code></span>
+            <span>Receipt: <code>{VAULT_RECEIPT.verifiedAt.slice(0, 10)}</code></span>
+            <span>Zero-PII boundary: hashes only · {VAULT_RECEIPT.note}</span>
+          </div>
 
       <section className="assessment-block">
         <div className="assessment-block__head">
@@ -40,7 +68,12 @@ export function LearnerJourneys() {
         <div className="assessment-block__refs">
           {ILLUSTRATIVE_ASSESSMENT.evidenceIds.map((id) => {
             const ev = evidenceById(id);
-            return ev ? <span key={id}><code>{id}</code> {ev.claim}</span> : null;
+            return ev ? (
+              <span key={id} className="ref-inline">
+                <EvidenceChip id={id} onInspect={onInspectEvidence} compact />
+                <span>{ev.claim}</span>
+              </span>
+            ) : null;
           })}
         </div>
       </section>
@@ -74,7 +107,34 @@ export function LearnerJourneys() {
           <div className="doc-slot" key={d.file}>
             <span className="doc-slot__status doc-slot__status--ok">Recovered</span>
             <strong>{d.label}</strong><code>{d.file}</code>
+            <a className="doc-slot__link" href={recoveredDocUrl(d.file)} target="_blank" rel="noreferrer">View in mirror ↗</a>
           </div>
+        ))}
+      </div>
+
+      <div className="work-panel__head subhead"><div>
+        <span className="eyebrow">Film room recordings &amp; transcripts · EV-008</span>
+        <h3>Demonstrated video &amp; transcript provenance</h3>
+      </div></div>
+      <div className="media-grid">
+        {FILM_ROOM_MEDIA.map((m) => (
+          <article className="media-card" key={m.id}>
+            <div className="media-card__top">
+              <EvidenceChip id={m.evidenceId} onInspect={onInspectEvidence} compact />
+              <EvidenceBadge state={m.state} compact />
+            </div>
+            <h4>{m.title}</h4>
+            <p>{m.role}</p>
+            <div className="media-card__files">
+              <code>{m.video}</code>
+              <code>{m.captions}</code>
+              <code>sha256:{m.sha256Prefix}…</code>
+            </div>
+            <div className="media-card__links">
+              <a href={m.liveUrl} target="_blank" rel="noreferrer">Watch in Film Room ↗</a>
+              <a href={m.transcriptUrl} target="_blank" rel="noreferrer">Transcript ({m.transcript}) ↗</a>
+            </div>
+          </article>
         ))}
       </div>
 
@@ -118,7 +178,12 @@ export function LearnerJourneys() {
                 <div className="stage__evidence">
                   {s.evidenceIds.map((id) => {
                     const ev = evidenceById(id);
-                    return ev ? <span key={id}>{id}: {ev.claim}</span> : null;
+                    return ev ? (
+                      <span key={id} className="ref-inline">
+                        <EvidenceChip id={id} onInspect={onInspectEvidence} compact />
+                        <span>{ev.claim}</span>
+                      </span>
+                    ) : null;
                   })}
                 </div>
               </li>
@@ -136,6 +201,8 @@ export function LearnerJourneys() {
         <code>apex-fieldwork-mirror</code> are demonstration exhibits only and do not satisfy <code>DOC-01</code>–<code>DOC-06</code>
         in the private vault. Mariam is the archive guide; Marian is the adapted learner.
       </p>
+        </>
+      )}
     </section>
   );
 }

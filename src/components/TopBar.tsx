@@ -6,11 +6,13 @@ interface Props {
   reality: Reality;
   reducedMotion: boolean;
   textMode: boolean;
+  compactStage: boolean;
   quality: 'high' | 'low';
   onMode: (m: ModeId) => void;
   onReality: (r: Reality) => void;
   onReducedMotion: () => void;
   onTextMode: () => void;
+  onCompactStage: () => void;
   onQuality: () => void;
   onReset: () => void;
 }
@@ -49,6 +51,15 @@ export function TopBar(p: Props) {
         <div className="control-row">
           <button className="mini-control" onClick={p.onReducedMotion} aria-pressed={p.reducedMotion}>Motion {p.reducedMotion ? 'off' : 'on'}</button>
           <button className="mini-control" onClick={p.onQuality}>Graphics {p.quality === 'high' ? 'high' : 'low'}</button>
+          <button
+            className={`mini-control${p.compactStage ? ' is-active' : ''}`}
+            onClick={p.onCompactStage}
+            disabled={p.textMode}
+            aria-pressed={p.compactStage}
+            title={p.textMode ? 'Available in 3D campus view' : 'Toggle compact 3D stage height so the workbench stays above the fold'}
+          >
+            {p.compactStage ? 'Full stage' : 'Compact stage'}
+          </button>
           <button className={`mini-control${p.textMode ? ' is-active' : ''}`} onClick={p.onTextMode} aria-pressed={p.textMode}>Text mode</button>
           <button className="mini-control" onClick={p.onReset}>Reset view</button>
         </div>

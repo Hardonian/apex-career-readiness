@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import evidenceRegisterMd from '../../docs/EVIDENCE_REGISTER.md?raw';
 import { GATES, GATE_BASELINE, gateCounts } from '../content/gates';
 import { EVIDENCE, evidenceById, isCurrent } from '../content/evidence';
 import { ZONES } from '../content/zones';
@@ -7,6 +8,9 @@ import { PATHWAYS } from '../content/strategy';
 import { MODES } from '../content/modes';
 import { REPOS, ADJACENT_REPOS } from '../content/repos';
 import { PRESENTER_OPENING, TALKING_POINTS, DO_NOT_SAY } from '../content/presenter';
+import { FILM_ROOM_MEDIA } from '../content/media';
+import { ROLE_PACKS } from '../content/rolePacks';
+import { getEvidenceUsage } from '../lib/evidenceGraph';
 
 describe('evidence integrity', () => {
   it('preserves the live 0-of-9 baseline without promotion', () => {
@@ -137,6 +141,29 @@ describe('recovered shipped-pack facts', () => {
     expect(evidenceById('EV-009')?.state).toBe('blocked');
     expect(evidenceById('EV-007')?.state).toBe('blocked');
     expect(gateCounts(GATES).verified).toBe(0);
+  });
+
+  it('keeps docs/EVIDENCE_REGISTER.md synchronized with all EVIDENCE IDs', () => {
+    EVIDENCE.forEach((ev) => {
+      expect(evidenceRegisterMd, `${ev.id} missing from docs/EVIDENCE_REGISTER.md`).toContain(ev.id);
+    });
+  });
+
+  it('exposes complete film room media metadata, role packs, and evidence reverse-index', () => {
+    expect(FILM_ROOM_MEDIA).toHaveLength(3);
+    expect(FILM_ROOM_MEDIA.every((m) => m.state === 'available-unvalidated' && m.evidenceId === 'EV-008')).toBe(true);
+    expect(FILM_ROOM_MEDIA.every((m) => m.transcriptUrl.startsWith('https://'))).toBe(true);
+
+    expect(ROLE_PACKS).toHaveLength(2);
+    expect(ROLE_PACKS.every((p) => p.documents.length === 4)).toBe(true);
+
+    const usage = getEvidenceUsage('EV-002');
+    expect(usage.evidence?.id).toBe('EV-002');
+    expect(usage.gates.map((g) => g.id)).toContain('G-01');
+    expect(usage.zones.map((z) => z.id)).toContain('enterprise');
+
+    const mariamStage1 = JOURNEYS.find((j) => j.id === 'mariam')?.stages[0];
+    expect(mariamStage1?.description).toContain('Fieldwork mirror');
   });
 });
 

@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   calculate,
   detectScenario,
+  exportCommercialCsv,
   matchesScenario,
   SCENARIOS,
   BASE_INPUTS,
@@ -99,5 +100,16 @@ describe('commercial simulator', () => {
     expect(detectScenario(BASE_INPUTS)).toBe('unresolved');
     expect(detectScenario(SCENARIOS.base)).toBe('base');
     expect(detectScenario({ ...SCENARIOS.base, institutions: 7 })).toBe('custom');
+  });
+
+  it('computes faculty review hours saved and generates formula-safe CSV', () => {
+    const r = calculate(SCENARIOS.base);
+    expect(r.manualFacultyHours).toBeCloseTo((r.activeLearners * 25) / 60);
+    expect(r.assistedFacultyHours).toBeCloseTo((r.activeLearners * 17.5) / 60);
+    expect(r.facultyHoursSaved).toBeCloseTo(r.manualFacultyHours - r.assistedFacultyHours);
+
+    const csv = exportCommercialCsv(SCENARIOS.base, r);
+    expect(csv.startsWith('\uFEFF')).toBe(true);
+    expect(csv).toContain('Faculty hours saved (hours)');
   });
 });

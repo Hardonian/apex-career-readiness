@@ -5,11 +5,11 @@
 Vite + React + TypeScript front end. Three.js is the only runtime 3D dependency. No UI framework, no CSS-in-JS, no external font or asset fetch at runtime.
 
 ```
-src/content/   typed single source of truth. Every mode reads from here.
-src/lib/       pure functions (commercial model, formatting). Unit tested.
-src/world/     procedural campus geometry, camera, raycasting, DOM markers.
-src/components/React shell and mode panels.
-src/tests/     integrity and calculation tests.
+src/content/   typed single source of truth (evidence, zones, gates, learners, rolePacks, rehearsalStudio, media, pilotPlaybook, strategy, modes, repos).
+src/lib/       pure functions (commercial model, gate DAG, rehearsal studio engine, evidence reverse-index, formatting). Unit tested.
+src/world/     procedural campus geometry, camera, raycasting, DOM markers, ResizeObserver.
+src/components/React shell, six modes, evidence drawer, role-pack comparator, bilingual studio, simulator, gate board.
+src/tests/     integrity, commercial, gate DAG, and rehearsal studio tests.
 ```
 
 ## Why these choices
@@ -25,10 +25,9 @@ src/tests/     integrity and calculation tests.
 
 ## Runtime behaviour
 
-- Camera: constrained spherical orbit with damped interpolation, wheel zoom, arrow keys, plus/minus zoom.
-- Picking: raycaster against visible zone groups (hover highlights, click selects zone); markers are real focusable buttons.
-- Keyboard & deep-links: keys `1`–`6` jump stations; `?mode=...&reality=...&zone=...` URL parameters stay synchronized via `history.replaceState`.
-- Reduced motion disables interpolation and idle rotation; graphics toggle disables shadows and caps DPR at 1.
+- Picking: raycaster against visible zone groups (hover highlights, click selects zone); markers are real focusable buttons; hidden Horizon zones (`Z-06`) also hide their radial walkway, strip, and point light in Current Reality.
+- Keyboard & deep-links: keys `1`–`6` jump stations; `?mode=...&reality=...&zone=...&ev=...` URL parameters stay synchronized via `history.replaceState`.
+- Reduced motion disables interpolation, idle rotation, and active walkway pulse; graphics toggle disables shadows and caps DPR at 1; `Compact stage` toggles stage height so the workbench stays above the fold.
 - WebGL creation is caught; failure switches to the equivalent text view. Text mode is always user-selectable and filters by `isCurrent` identically to 3D mode.
 - Core interaction is keyboard operable; a skip link targets the workbench.
 

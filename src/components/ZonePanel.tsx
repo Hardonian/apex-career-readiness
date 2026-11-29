@@ -1,14 +1,36 @@
 import { ZONES } from '../content/zones';
-import { evidenceById } from '../content/evidence';
-import { isCurrent } from '../content/evidence';
-import type { Reality, ZoneId } from '../content/types';
+import { evidenceById, isCurrent } from '../content/evidence';
+import type { ModeId, Reality, ZoneId } from '../content/types';
 import { EvidenceBadge } from './EvidenceBadge';
+import { EvidenceChip } from './EvidenceChip';
 
 const LIVE = 'https://hct-ametros-readiness.hardonia.chatgpt.site';
 
-export function ZonePanel({ zoneId, reality, onSelect }: { zoneId: ZoneId; reality: Reality; onSelect: (id: ZoneId) => void }) {
+const ZONE_WORKBENCH_TARGET: Record<ZoneId, { mode: ModeId; label: string }> = {
+  arrival: { mode: 'executive', label: 'Open Executive decision ↓' },
+  learner: { mode: 'learner', label: 'Open Learner & Studio workbench ↓' },
+  'yuta-lab': { mode: 'demo', label: 'Open Film Room & Presenter route ↓' },
+  workplace: { mode: 'learner', label: 'Open Workplace Role Packs ↓' },
+  enterprise: { mode: 'executive', label: 'Open Commercial & Playbook ↓' },
+  future: { mode: 'future', label: 'Open Future Horizon ↓' },
+};
+
+export function ZonePanel({
+  zoneId,
+  reality,
+  onSelect,
+  onInspectEvidence,
+  onOpenMode,
+}: {
+  zoneId: ZoneId;
+  reality: Reality;
+  onSelect: (id: ZoneId) => void;
+  onInspectEvidence: (id: string) => void;
+  onOpenMode: (mode: ModeId) => void;
+}) {
   const zone = ZONES.find((z) => z.id === zoneId) ?? ZONES[0];
   const capabilities = zone.capabilities.filter((c) => reality === 'horizon' || isCurrent(c.state));
+  const cta = ZONE_WORKBENCH_TARGET[zone.id];
 
   return (
     <aside className="zone-panel" aria-live="polite">
@@ -44,7 +66,7 @@ export function ZonePanel({ zoneId, reality, onSelect }: { zoneId: ZoneId; reali
             if (!ev) return null;
             return (
               <li key={id}>
-                <span className="evidence-links__id">{id}</span>
+                <EvidenceChip id={id} onInspect={onInspectEvidence} compact />
                 <span><EvidenceBadge state={ev.state} compact /> {ev.claim}</span>
               </li>
             );
@@ -60,6 +82,10 @@ export function ZonePanel({ zoneId, reality, onSelect }: { zoneId: ZoneId; reali
           <a href={LIVE + '/workspace'} target="_blank" rel="noreferrer">Pilot workspace ↗</a>
         </div>
       </div>
+
+      <button type="button" className="zone-cta" onClick={() => onOpenMode(cta.mode)}>
+        {cta.label}
+      </button>
 
       <div className="zone-nav" aria-label="Zones">
         {ZONES.map((z) => {

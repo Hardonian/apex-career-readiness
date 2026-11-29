@@ -4,6 +4,7 @@ const WorldCanvas = lazy(() => import('./components/WorldCanvas').then((m) => ({
 import { ZonePanel } from './components/ZonePanel';
 import { TextFallback } from './components/TextFallback';
 import { Workbench } from './components/Workbench';
+import { EvidenceDrawer } from './components/EvidenceDrawer';
 import { MODES } from './content/modes';
 import { GATE_BASELINE } from './content/gates';
 import { EVIDENCE } from './content/evidence';
@@ -14,18 +15,21 @@ import type { ModeId, Reality, ZoneId } from './content/types';
 
 const VALID_MODES = new Set<ModeId>(MODES.map((m) => m.id));
 const VALID_ZONES = new Set<ZoneId>(ZONES.map((z) => z.id));
+const VALID_EVIDENCE = new Set<string>(EVIDENCE.map((e) => e.id));
 
-function readInitialState(): { mode: ModeId; reality: Reality; zone: ZoneId } {
-  if (typeof window === 'undefined') return { mode: 'executive', reality: 'current', zone: 'arrival' };
+function readInitialState(): { mode: ModeId; reality: Reality; zone: ZoneId; ev: string | null } {
+  if (typeof window === 'undefined') return { mode: 'executive', reality: 'current', zone: 'arrival', ev: null };
   const params = new URLSearchParams(window.location.search);
   const rawMode = params.get('mode') as ModeId | null;
   const rawReality = params.get('reality') as Reality | null;
   const rawZone = params.get('zone') as ZoneId | null;
+  const rawEv = params.get('ev');
   const reality: Reality = rawReality === 'horizon' ? 'horizon' : 'current';
   const mode: ModeId = rawMode && VALID_MODES.has(rawMode) ? rawMode : 'executive';
   let zone: ZoneId = rawZone && VALID_ZONES.has(rawZone) ? rawZone : 'arrival';
   if (reality === 'current' && zone === 'future') zone = 'arrival';
-  return { mode, reality, zone };
+  const ev = rawEv && VALID_EVIDENCE.has(rawEv) ? rawEv : null;
+  return { mode, reality, zone, ev };
 }
 
 export function App() {
@@ -33,6 +37,8 @@ export function App() {
   const [mode, setMode] = useState<ModeId>(initial.mode);
   const [reality, setReality] = useState<Reality>(initial.reality);
   const [activeZone, setActiveZone] = useState<ZoneId>(initial.zone);
+  const [inspectedEvidence, setInspectedEvidence] = useState<string | null>(initial.ev);
+  const [compactStage, setCompactStage] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(() =>
     typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
   const [quality, setQuality] = useState<'high' | 'low'>('high');
@@ -52,9 +58,11 @@ export function App() {
     params.set('mode', mode);
     params.set('reality', reality);
     params.set('zone', activeZone);
+    if (inspectedEvidence) params.set('ev', inspectedEvidence);
+    else params.delete('ev');
     const nextUrl = `${window.location.pathname}?${params.toString()}${window.location.hash}`;
     window.history.replaceState(null, '', nextUrl);
-  }, [mode, reality, activeZone]);
+  }, [mode, reality, activeZone, inspectedEvidence]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -103,17 +111,18 @@ export function App() {
     <div className={`app${reality === 'horizon' ? ' app--horizon' : ''}`}>
       <a className="skip-link" href="#workbench">Skip to content</a>
       <TopBar
-        mode={mode} reality={reality} reducedMotion={reducedMotion} textMode={textMode} quality={quality}
+        mode={mode} reality={reality} reducedMotion={reducedMotion} textMode={textMode} compactStage={compactStage} quality={quality}
         onMode={handleMode} onReality={handleReality}
         onReducedMotion={() => setReducedMotion((v) => !v)}
         onTextMode={() => setTextMode((v) => !v)}
+        onCompactStage={() => setCompactStage((v) => !v)}
         onQuality={() => setQuality((q) => (q === 'high' ? 'low' : 'high'))}
         onReset={handleReset}
       />
 
-      <main className="stage">
+      <main className={`stage${compactStage && !textMode && webglReady ? ' stage--compact' : ''}`}>
         {textMode || !webglReady ? (
-          <TextFallback activeZone={activeZone} reality={reality} onSelect={setActiveZone} />
+          <TextFallback activeZone={activeZone} reality={reality} onSelect={setActiveZone} onInspectEvidence={setInspectedEvidence} />
         ) : (
           <>
             <div className="stage__world">
@@ -127,8 +136,18 @@ export function App() {
                 <span className="eyebrow">Campus · {modeLabel}</span>
                 <p>Drag to orbit · scroll to zoom · keys 1–6 jump stations · click building or marker to open zone</p>
               </div>
+              <a className="world-jump" href="#workbench">Workbench · {modeLabel} ↓</a>
             </div>
-            <ZonePanel zoneId={activeZone} reality={reality} onSelect={setActiveZone} />
+            <ZonePanel
+              zoneId={activeZone}
+              reality={reality}
+              onSelect={setActiveZone}
+              onInspectEvidence={setInspectedEvidence}
+              onOpenMode={(targetMode) => {
+                handleMode(targetMode);
+                document.getElementById('workbench')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+              }}
+            />
           </>
         )}
       </main>
@@ -141,11 +160,23 @@ export function App() {
         <Workbench
           mode={mode} reality={reality} activeZone={activeZone} inputs={inputs} scenario={scenario}
           onInputs={setInputs} onScenario={handleScenario} onSelectZone={setActiveZone} onReality={handleReality}
+          onSelectMode={handleMode} onInspectEvidence={setInspectedEvidence}
         />
       </div>
 
+      <EvidenceDrawer
+        evidenceId={inspectedEvidence}
+        onClose={() => setInspectedEvidence(null)}
+        onSelectZone={(z) => {
+          const target = ZONES.find((item) => item.id === z);
+          if (target?.reality === 'horizon' && reality === 'current') setReality('horizon');
+          setActiveZone(z);
+          setInspectedEvidence(null);
+        }}
+      />
+
       <footer className="statusbar">
-        <span>APEX · v0.2.0</span>
+        <span>APEX · v1.0.0</span>
         <span>Pilot gates <strong>{GATE_BASELINE.verified}/{GATE_BASELINE.total}</strong> verified</span>
         <span>Evidence records <strong>{GATE_BASELINE.recordsVerified}/{GATE_BASELINE.recordsTotal}</strong> verified</span>
         <span>Vault PDFs <strong>{VAULT_RECEIPT.present}/{VAULT_RECEIPT.required}</strong> present</span>

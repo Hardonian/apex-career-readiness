@@ -1,5 +1,14 @@
 # Release notes
 
+## v1.0.0 — end-to-end learner rehearsal studio, role-pack comparator & cohesive UX
+
+- **Interactive Bilingual Learner & Faculty Studio (`05 Learner`)**: Implemented the complete 4-stage workflow (`Baseline` → `Placement & Coaching` → `Debrief` → `Faculty 7-Domain Moderation`) in English and Arabic (`dir="rtl"`), with `My practice` persistence, pre-seeded `Worked example` sessions (Omar `24/28` and Marian `18/24 + 1 IE`), facilitator live/replay observations, optional browser-local audio/video practice recorder (zero upload), and formula-safe JSON/CSV exports.
+- **Role-Pack Reader & Pre/Post Comparator**: Embedded Omar Haddad and Marian Mansour's pre/post role descriptions, résumés, placement reports, and Marian's draft Arabic parity exchange with side-by-side comparison and direct Fieldwork mirror links.
+- **Evidence Provenance Drawer & Film Room Catalog**: Added clickable `EV-001`–`EV-021` provenance chips across zones, gates, Q&A cards, and learner journeys opening a slide-over reverse-index inspector, plus `FILM_ROOM_MEDIA` cards linking to the hosted Film Room and recovered transcripts.
+- **Executive Playbook, Workload Modeling & Decision Register**: Added faculty review time-savings modeling + CSV export to the Commercial Simulator, the proposed 16-week bounded pilot playbook & continuation criteria, and an interactive Leadership Decision Note builder.
+- **Cohesive Flow & 3D Campus Polish**: Added `Compact stage` / `Full stage` toggle, `.world-jump` shortcut, ZonePanel contextual mode CTAs, walkthrough continuity footer across modes `01`–`06`, `ResizeObserver` on the 3D canvas, active walkway pulse, and Current Reality hiding of `Z-06`'s radial path, strip, and point light.
+- **Documentation & Copy Rectification**: Synced `EV-017`–`EV-021` into `docs/EVIDENCE_REGISTER.md` (with CI test enforcement), rectified Mariam/Omar source notes in `src/content/learners.ts`, and clarified `apex-fieldwork-mirror` in `docs/REPO-MAP.md`.
+
 ## v0.3.0 — recovered source facts integrated
 
 - Added evidence EV-017 to EV-021 from the shipped presentation pack: illustrative 24 of 28 scorecard, fictional-data statement, Marian/Mariam crosswalk, no-supervisor-record statement, and the unverified placeholder filenames.

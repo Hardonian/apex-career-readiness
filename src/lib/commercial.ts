@@ -11,6 +11,8 @@ export interface CommercialInputs {
   localizationCost: number;
   infrastructureCost: number;
   renewalRate: number;
+  manualReviewMinutes: number;
+  assistedReviewMinutes: number;
 }
 
 export interface CommercialResult {
@@ -31,6 +33,9 @@ export interface CommercialResult {
   costPerActiveLearner: number | null;
   breakEvenInstitutions: number | null;
   yearTwoNetRevenue: number;
+  manualFacultyHours: number;
+  assistedFacultyHours: number;
+  facultyHoursSaved: number;
 }
 
 const clampRate = (n: number): number => (Number.isFinite(n) ? Math.min(1, Math.max(0, n)) : 0);
@@ -49,6 +54,8 @@ export function calculate(input: CommercialInputs): CommercialResult {
   const localizationCost = nonNeg(input.localizationCost);
   const infrastructureCost = nonNeg(input.infrastructureCost);
   const renewal = clampRate(input.renewalRate);
+  const manualReviewMinutes = nonNeg(input.manualReviewMinutes);
+  const assistedReviewMinutes = nonNeg(input.assistedReviewMinutes);
 
   const eligibleLearners = institutions * eligiblePerInstitution;
   const adoptedLearners = eligibleLearners * adoption;
@@ -82,6 +89,10 @@ export function calculate(input: CommercialInputs): CommercialResult {
   const breakEvenInstitutions =
     contributionPerInstitution > 0 ? Math.ceil(fixedCost / contributionPerInstitution) : null;
 
+  const manualFacultyHours = (activeLearners * manualReviewMinutes) / 60;
+  const assistedFacultyHours = (activeLearners * assistedReviewMinutes) / 60;
+  const facultyHoursSaved = manualFacultyHours - assistedFacultyHours;
+
   return {
     eligibleLearners,
     adoptedLearners,
@@ -100,6 +111,9 @@ export function calculate(input: CommercialInputs): CommercialResult {
     costPerActiveLearner,
     breakEvenInstitutions,
     yearTwoNetRevenue: netRevenue * renewal,
+    manualFacultyHours,
+    assistedFacultyHours,
+    facultyHoursSaved,
   };
 }
 
@@ -128,6 +142,8 @@ export const BASE_INPUTS: CommercialInputs = {
   localizationCost: 0,
   infrastructureCost: 0,
   renewalRate: 0,
+  manualReviewMinutes: 0,
+  assistedReviewMinutes: 0,
 };
 
 export type ScenarioId = 'conservative' | 'base' | 'expansion';
@@ -142,18 +158,21 @@ export const SCENARIOS: Record<ScenarioId, CommercialInputs> = {
     revenuePerActiveLearner: 40, licensePerInstitution: 5000, partnerRevenueShare: 0.20,
     implementationPerInstitution: 8000, supportPerActiveLearner: 8,
     localizationCost: 3000, infrastructureCost: 2000, renewalRate: 0.40,
+    manualReviewMinutes: 25, assistedReviewMinutes: 17.5,
   },
   base: {
     institutions: 3, eligiblePerInstitution: 240, adoptionRate: 0.20, activeRate: 0.65,
     revenuePerActiveLearner: 60, licensePerInstitution: 9000, partnerRevenueShare: 0.25,
     implementationPerInstitution: 10000, supportPerActiveLearner: 10,
     localizationCost: 6000, infrastructureCost: 5000, renewalRate: 0.65,
+    manualReviewMinutes: 25, assistedReviewMinutes: 17.5,
   },
   expansion: {
     institutions: 10, eligiblePerInstitution: 400, adoptionRate: 0.35, activeRate: 0.75,
     revenuePerActiveLearner: 80, licensePerInstitution: 14000, partnerRevenueShare: 0.30,
     implementationPerInstitution: 12000, supportPerActiveLearner: 12,
     localizationCost: 15000, infrastructureCost: 12000, renewalRate: 0.80,
+    manualReviewMinutes: 25, assistedReviewMinutes: 17.5,
   },
 };
 
@@ -183,4 +202,31 @@ export const FORMULAS: { label: string; expression: string }[] = [
   { label: 'Cost per active learner', expression: 'total_cost ÷ active_learners' },
   { label: 'Pilot cost (1 institution)', expression: 'implementation_per_institution + (eligible_per_institution × adoption_rate × active_rate × support_per_active_learner) + localisation' },
   { label: 'Break-even institutions', expression: 'fixed_cost ÷ (net_revenue_per_institution − cost_per_institution), rounded up' },
+  { label: 'Faculty review hours saved', expression: 'active_learners × (manual_review_min − assisted_review_min) ÷ 60' },
 ];
+
+export function exportCommercialCsv(inputs: CommercialInputs, result: CommercialResult): string {
+  const quote = (v: unknown) => {
+    let s = v == null ? '' : String(v);
+    if (/^[\s\uFEFF]*[=+\-@]/.test(s) || /^[\t\r\n]/.test(s)) s = `'${s}`;
+    return `"${s.replace(/"/g, '""')}"`;
+  };
+  const rows: unknown[][] = [
+    ['Section', 'Metric', 'Value', 'Note'],
+    ['Disclaimer', 'Assumption status', 'Editable model only', ASSUMPTION_NOTE],
+    ...Object.entries(inputs).map(([k, v]) => ['Input', k, v, 'User-editable assumption']),
+    ['Output', 'Eligible learners', result.eligibleLearners, ''],
+    ['Output', 'Adopted learners', result.adoptedLearners, ''],
+    ['Output', 'Active learners', result.activeLearners, ''],
+    ['Output', 'Gross revenue ($)', result.grossRevenue.toFixed(2), ''],
+    ['Output', 'Net revenue ($)', result.netRevenue.toFixed(2), ''],
+    ['Output', 'Total cost ($)', result.totalCost.toFixed(2), ''],
+    ['Output', 'Contribution margin ($)', result.contributionMargin.toFixed(2), ''],
+    ['Output', 'Pilot cost 1 institution ($)', result.pilotCost.toFixed(2), ''],
+    ['Output', 'Break-even institutions', result.breakEvenInstitutions ?? 'not reached', ''],
+    ['Output', 'Manual faculty review (hours)', result.manualFacultyHours.toFixed(1), ''],
+    ['Output', 'Assisted faculty review (hours)', result.assistedFacultyHours.toFixed(1), ''],
+    ['Output', 'Faculty hours saved (hours)', result.facultyHoursSaved.toFixed(1), ''],
+  ];
+  return '\uFEFF' + rows.map((r) => r.map(quote).join(',')).join('\r\n') + '\r\n';
+}

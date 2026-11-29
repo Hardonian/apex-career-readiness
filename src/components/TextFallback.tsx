@@ -2,15 +2,18 @@ import { ZONES } from '../content/zones';
 import { GATES, GATE_BASELINE } from '../content/gates';
 import { EVIDENCE, STATE_LABEL, isCurrent } from '../content/evidence';
 import type { Reality, ZoneId } from '../content/types';
+import { EvidenceChip } from './EvidenceChip';
 
 export function TextFallback({
   activeZone,
   reality,
   onSelect,
+  onInspectEvidence,
 }: {
   activeZone: ZoneId;
   reality: Reality;
   onSelect: (id: ZoneId) => void;
+  onInspectEvidence: (id: string) => void;
 }) {
   const visibleZones = ZONES.filter((z) => reality === 'horizon' || z.reality !== 'horizon');
   const visibleEvidence = EVIDENCE.filter((e) => reality === 'horizon' || isCurrent(e.state));
@@ -44,7 +47,12 @@ export function TextFallback({
               <div className="text-card__qa">
                 <strong>{z.question}</strong>
                 <p>{z.answer}</p>
-                <span className="text-card__refs">Evidence: {z.evidenceIds.join(', ')}</span>
+                <span className="text-card__refs">
+                  Evidence:{' '}
+                  {z.evidenceIds.map((id) => (
+                    <EvidenceChip key={id} id={id} onInspect={onInspectEvidence} compact />
+                  ))}
+                </span>
               </div>
             </section>
           );
@@ -60,7 +68,13 @@ export function TextFallback({
       </section>
       <section className="text-card text-card--wide">
         <h3>Evidence register ({visibleEvidence.length} shown in {reality === 'horizon' ? 'Future horizon' : 'Current reality'})</h3>
-        <ul>{visibleEvidence.map((e) => <li key={e.id}><strong>{e.id}</strong> · {STATE_LABEL[e.state]} · {e.claim} <em>{e.source}</em></li>)}</ul>
+        <ul>
+          {visibleEvidence.map((e) => (
+            <li key={e.id}>
+              <EvidenceChip id={e.id} onInspect={onInspectEvidence} compact /> · {STATE_LABEL[e.state]} · {e.claim} <em>{e.source}</em>
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   );

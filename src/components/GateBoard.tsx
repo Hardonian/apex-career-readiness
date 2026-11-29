@@ -8,10 +8,11 @@ import {
   isActionableNow,
 } from '../lib/gates';
 import { EvidenceBadge } from './EvidenceBadge';
+import { EvidenceChip } from './EvidenceChip';
 
 type GateFilter = 'all' | 'actionable' | 'blocked';
 
-export function GateBoard() {
+export function GateBoard({ onInspectEvidence }: { onInspectEvidence: (id: string) => void }) {
   const [filter, setFilter] = useState<GateFilter>('all');
   const [copied, setCopied] = useState(false);
 
@@ -120,7 +121,7 @@ export function GateBoard() {
               </div>
               <div className="gate__body">
                 <div><span className="label">Owner</span><span>{g.owner ?? 'Not assigned'}</span></div>
-                <div><span className="label">Evidence</span><span>{g.evidenceRef}{ev ? ` · ${ev.state}` : ''}</span></div>
+                <div><span className="label">Evidence</span><span className="gate__ev-inline"><EvidenceChip id={g.evidenceRef} onInspect={onInspectEvidence} compact />{ev ? ` · ${ev.state}` : ''}</span></div>
                 <div><span className="label">Waiting on</span><span>{waitingOn.length ? waitingOn.join(', ') : 'None (ready)'}</span></div>
                 <div><span className="label">Unblocks</span><span>{unlocks.length ? `${unlocks.length} gate(s): ${unlocks.join(', ')}` : 'Terminal gate'}</span></div>
               </div>
@@ -129,7 +130,13 @@ export function GateBoard() {
                 <p><span className="label">Outstanding action</span> {g.outstandingAction}</p>
                 <p><span className="label">Decision implication</span> {g.decisionImplication}</p>
               </div>
-              {ev && <div className="gate__evidence"><EvidenceBadge state={ev.state} compact /> <span>{ev.claim}</span></div>}
+              {ev && (
+                <div className="gate__evidence">
+                  <EvidenceChip id={ev.id} onInspect={onInspectEvidence} compact />
+                  <EvidenceBadge state={ev.state} compact />
+                  <span>{ev.claim}</span>
+                </div>
+              )}
             </article>
           );
         })}

@@ -4,9 +4,11 @@ Baseline verified 2026-11-29. This is the single human-readable description of h
 
 | Repository | Visibility | Role | URL |
 |---|---|---|---|
-| `apex-career-readiness` | public | IDE-first application. All strategic claims, gates, modes and calculations come from `src/content/`. | https://github.com/Hardonian/apex-career-readiness |
-| `hct-ametros-fieldwork` | public | Faithful source mirror of the live Fieldwork campus/workspace plus the unpacked portable presentation pack. Raw material, not validation. | https://github.com/Hardonian/hct-ametros-fieldwork |
+| `apex-career-readiness` | public | **Core IDE application.** All strategic claims, gates, modes, studio workflows and calculations come from `src/content/`. | https://github.com/Hardonian/apex-career-readiness |
+| `hct-ametros-fieldwork` | public | Faithful public source mirror of the live Fieldwork campus/workspace plus the unpacked portable presentation pack. Raw material, not validation. | https://github.com/Hardonian/hct-ametros-fieldwork |
 | `apex-readiness-evidence` | private | Access-controlled vault for the six named HCT source documents and their SHA-256 verifier. | https://github.com/Hardonian/apex-readiness-evidence |
+
+> **Note on cold-storage backup:** `Hardonian/apex-fieldwork-mirror` (private) holds a byte-exact snapshot of the recovered `Fieldwork-Presentation.zip` (40 files) as an isolated archival backup. All active IDE UI/UX work happens exclusively in `apex-career-readiness`.
 
 ## Trust boundaries
 

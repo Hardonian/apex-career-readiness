@@ -48,7 +48,7 @@ export const JOURNEYS: LearnerJourney[] = [
     name: 'Omar',
     context: 'English-speaking co-op preparation demonstration. The reference recording is the narrated rehearsal in the live film room.',
     language: 'English',
-    source: 'Live film room + named source documents (documents not available in this workspace).',
+    source: 'Live film room + six named vault slots (unverified in private vault; fictional omar-* rehearsal exhibits recovered separately in Fieldwork mirror).',
     stages: [
       {
         id: 'o1', step: 1, title: 'Role input', state: 'blocked',
@@ -91,7 +91,7 @@ export const JOURNEYS: LearnerJourney[] = [
     stages: [
       {
         id: 'm1', step: 1, title: 'Context and role', state: 'available-unvalidated',
-        description: 'Archive recording establishes context. Original file and transcript not retrieved.',
+        description: 'Archive recording (archive.mp4, captions and transcript) recovered in the Fieldwork mirror establishes context; remains demonstration material, not independent validation.',
         evidenceIds: ['EV-008'], documents: [],
       },
       {

@@ -1,15 +1,20 @@
 import { EVIDENCE, isCurrent } from '../content/evidence';
 import { ZONES } from '../content/zones';
+import { MODES } from '../content/modes';
 import { DECISION, STRATEGIC_QUESTIONS, PATHWAYS, EXPANSION_MARKETS, INTEGRATION_LAYERS } from '../content/strategy';
 import { GATE_BASELINE } from '../content/gates';
 import { REPOS, ADJACENT_REPOS } from '../content/repos';
 import { DO_NOT_SAY, PRESENTER_OPENING, TALKING_POINTS } from '../content/presenter';
+import { FILM_ROOM_MEDIA } from '../content/media';
+import { CONTINUATION_CRITERIA, PILOT_MILESTONES, TIMED_RUN_SHEET } from '../content/pilotPlaybook';
 import type { ModeId, Reality, ZoneId } from '../content/types';
 import type { CommercialInputs, ScenarioId } from '../lib/commercial';
 import { CommercialSimulator } from './CommercialSimulator';
+import { DecisionNoteBuilder } from './DecisionNoteBuilder';
 import { GateBoard } from './GateBoard';
 import { LearnerJourneys } from './LearnerJourneys';
 import { EvidenceBadge } from './EvidenceBadge';
+import { EvidenceChip } from './EvidenceChip';
 
 const LIVE = 'https://hct-ametros-readiness.hardonia.chatgpt.site';
 
@@ -23,9 +28,18 @@ interface Props {
   onScenario: (s: ScenarioId) => void;
   onSelectZone: (z: ZoneId) => void;
   onReality: (r: Reality) => void;
+  onSelectMode: (m: ModeId) => void;
+  onInspectEvidence: (id: string) => void;
 }
 
-function Executive({ reality, inputs, scenario, onInputs, onScenario }: Pick<Props, 'reality' | 'inputs' | 'scenario' | 'onInputs' | 'onScenario'>) {
+function Executive({
+  reality,
+  inputs,
+  scenario,
+  onInputs,
+  onScenario,
+  onInspectEvidence,
+}: Pick<Props, 'reality' | 'inputs' | 'scenario' | 'onInputs' | 'onScenario' | 'onInspectEvidence'>) {
   return (
     <>
       <section className="work-panel decision-panel">
@@ -57,7 +71,7 @@ function Executive({ reality, inputs, scenario, onInputs, onScenario }: Pick<Pro
             <article className="qa-card" key={q.id}>
               <h3>{q.question}</h3>
               <p>{q.answer}</p>
-              <div className="qa-card__refs">{q.evidenceIds.map((id) => <span key={id}>{id}</span>)}</div>
+              <div className="qa-card__refs">{q.evidenceIds.map((id) => <EvidenceChip key={id} id={id} onInspect={onInspectEvidence} compact />)}</div>
             </article>
           ))}
         </div>
@@ -83,6 +97,45 @@ function Executive({ reality, inputs, scenario, onInputs, onScenario }: Pick<Pro
         </div>
         <p className="assumption-note">Investment and acquisition scenarios are exploratory strategic options, not approved corporate initiatives.</p>
       </section>
+
+      <section className="work-panel">
+        <div className="work-panel__head">
+          <div>
+            <span className="eyebrow">Proposed bounded pilot cadence</span>
+            <h2>16-week cycle &amp; continuation criteria</h2>
+          </div>
+          <EvidenceBadge state="proposed" />
+        </div>
+        <p className="assumption-note">
+          Weeks begin only after a signed cohort charter and tested Blackboard staging launch (Gates G-01–G-03). All targets below are proposed evaluation thresholds, not committed baselines.
+        </p>
+        <ol className="playbook-grid">
+          {PILOT_MILESTONES.map((m) => (
+            <li key={m.weeks} className="playbook-card">
+              <div className="playbook-card__head">
+                <strong>{m.weeks}</strong>
+                <EvidenceBadge state={m.state} compact />
+              </div>
+              <h3>{m.title}</h3>
+              <span className="playbook-card__owner">{m.owners}</span>
+              <p>{m.detail}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="work-panel__head subhead">
+          <div><h3>Proposed continuation criteria (Gate G-09 evaluation)</h3></div>
+        </div>
+        <div className="criteria-grid">
+          {CONTINUATION_CRITERIA.map((c) => (
+            <div className="criteria-card" key={c.metric}>
+              <strong>{c.metric}</strong>
+              <p>{c.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <DecisionNoteBuilder />
     </>
   );
 }
@@ -92,11 +145,13 @@ function Demo({
   reality,
   onSelectZone,
   onReality,
+  onInspectEvidence,
 }: {
   activeZone: ZoneId;
   reality: Reality;
   onSelectZone: (z: ZoneId) => void;
   onReality: (r: Reality) => void;
+  onInspectEvidence: (id: string) => void;
 }) {
   const availableStations = ZONES.filter((z) => reality === 'horizon' || z.reality !== 'horizon');
   const currentIdx = Math.max(0, availableStations.findIndex((z) => z.id === activeZone));
@@ -167,6 +222,50 @@ function Demo({
         </div>
       </details>
 
+      <details className="disclosure">
+        <summary>Timed 7-minute presenter run sheet (8 beats)</summary>
+        <ol className="runsheet">
+          {TIMED_RUN_SHEET.map((beat) => (
+            <li key={beat.time}>
+              <span className="runsheet__time">{beat.time}</span>
+              <div>
+                <strong>{beat.name}</strong>
+                <p className="muted">{beat.action}</p>
+                <blockquote>“{beat.say}”</blockquote>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </details>
+
+      <div className="work-panel__head subhead">
+        <div>
+          <span className="eyebrow">Film room recordings &amp; transcripts · EV-008</span>
+          <h3>Authentic demonstration media</h3>
+        </div>
+      </div>
+      <div className="media-grid">
+        {FILM_ROOM_MEDIA.map((m) => (
+          <article className="media-card" key={m.id}>
+            <div className="media-card__top">
+              <EvidenceChip id={m.evidenceId} onInspect={onInspectEvidence} compact />
+              <EvidenceBadge state={m.state} compact />
+            </div>
+            <h4>{m.title}</h4>
+            <p>{m.role}</p>
+            <div className="media-card__files">
+              <code>{m.video}</code>
+              <code>{m.captions}</code>
+              <code>sha256:{m.sha256Prefix}…</code>
+            </div>
+            <div className="media-card__links">
+              <a href={m.liveUrl} target="_blank" rel="noreferrer">Watch in Film Room ↗</a>
+              <a href={m.transcriptUrl} target="_blank" rel="noreferrer">Transcript ({m.transcript}) ↗</a>
+            </div>
+          </article>
+        ))}
+      </div>
+
       <div className="demo-links">
         <a href={LIVE + '/campus/#cinema'} target="_blank" rel="noreferrer">Film room · authentic recordings ↗</a>
         <a href={LIVE + '/campus/files/Fieldwork-Presentation.zip'} target="_blank" rel="noreferrer">Portable presentation ZIP ↗</a>
@@ -181,12 +280,12 @@ function Demo({
   );
 }
 
-function EvidenceRegister({ reality }: { reality: Reality }) {
+function EvidenceRegister({ reality, onInspectEvidence }: { reality: Reality; onInspectEvidence: (id: string) => void }) {
   const visible = EVIDENCE.filter((e) => reality === 'horizon' || isCurrent(e.state));
   return (
     <section className="work-panel">
       <div className="work-panel__head">
-        <div><span className="eyebrow">Source integrity</span><h2>Evidence register</h2></div>
+        <div><span className="eyebrow">Source integrity · click any ID for provenance</span><h2>Evidence register</h2></div>
         <span className="count-block"><strong>{visible.length}</strong><span>records shown</span></span>
       </div>
       <div className="table-wrap">
@@ -195,7 +294,7 @@ function EvidenceRegister({ reality }: { reality: Reality }) {
           <tbody>
             {visible.map((e) => (
               <tr key={e.id}>
-                <td><code>{e.id}</code></td>
+                <td><EvidenceChip id={e.id} onInspect={onInspectEvidence} compact /></td>
                 <td><EvidenceBadge state={e.state} compact /></td>
                 <td>{e.claim}</td>
                 <td className="source-cell">{e.source}</td>
@@ -255,7 +354,7 @@ function SourceRepositories({ reality }: { reality: Reality }) {
   );
 }
 
-function Technical({ reality }: { reality: Reality }) {
+function Technical({ reality, onInspectEvidence }: { reality: Reality; onInspectEvidence: (id: string) => void }) {
   return (
     <>
       <section className="work-panel">
@@ -275,8 +374,8 @@ function Technical({ reality }: { reality: Reality }) {
           Blackboard, deep linking, AGS and NRPS remain vendor-reported and require institutional validation before production approval.
         </div>
       </section>
-      <GateBoard />
-      <EvidenceRegister reality={reality} />
+      <GateBoard onInspectEvidence={onInspectEvidence} />
+      <EvidenceRegister reality={reality} onInspectEvidence={onInspectEvidence} />
       <SourceRepositories reality={reality} />
     </>
   );
@@ -313,12 +412,41 @@ function Future({ reality }: { reality: Reality }) {
 }
 
 export function Workbench(p: Props) {
-  switch (p.mode) {
-    case 'executive': return <Executive {...p} />;
-    case 'demo': return <Demo activeZone={p.activeZone} reality={p.reality} onSelectZone={p.onSelectZone} onReality={p.onReality} />;
-    case 'explore': return <><EvidenceRegister reality={p.reality} /><GateBoard /></>;
-    case 'technical': return <Technical reality={p.reality} />;
-    case 'learner': return <LearnerJourneys />;
-    case 'future': return <Future reality={p.reality} />;
-  }
+  const modeIndex = MODES.findIndex((m) => m.id === p.mode);
+  const prevMode = modeIndex > 0 ? MODES[modeIndex - 1] : null;
+  const nextMode = modeIndex >= 0 && modeIndex < MODES.length - 1 ? MODES[modeIndex + 1] : null;
+
+  const body = (() => {
+    switch (p.mode) {
+      case 'executive': return <Executive {...p} />;
+      case 'demo': return <Demo activeZone={p.activeZone} reality={p.reality} onSelectZone={p.onSelectZone} onReality={p.onReality} onInspectEvidence={p.onInspectEvidence} />;
+      case 'explore': return <><EvidenceRegister reality={p.reality} onInspectEvidence={p.onInspectEvidence} /><GateBoard onInspectEvidence={p.onInspectEvidence} /></>;
+      case 'technical': return <Technical reality={p.reality} onInspectEvidence={p.onInspectEvidence} />;
+      case 'learner': return <LearnerJourneys onInspectEvidence={p.onInspectEvidence} />;
+      case 'future': return <Future reality={p.reality} />;
+    }
+  })();
+
+  return (
+    <>
+      {body}
+      <nav className="flow-footer" aria-label="Walkthrough continuity">
+        <div>
+          {prevMode && (
+            <button type="button" className="mini-control" onClick={() => p.onSelectMode(prevMode.id)}>
+              ← {prevMode.code} · {prevMode.label}
+            </button>
+          )}
+        </div>
+        <span className="flow-footer__pos">Mode {MODES[modeIndex]?.code ?? '01'} of {MODES.length} · {MODES[modeIndex]?.label}</span>
+        <div>
+          {nextMode && (
+            <button type="button" className="mini-control is-active" onClick={() => p.onSelectMode(nextMode.id)}>
+              Continue: {nextMode.code} · {nextMode.label} →
+            </button>
+          )}
+        </div>
+      </nav>
+    </>
+  );
 }

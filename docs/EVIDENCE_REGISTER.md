@@ -20,6 +20,11 @@ Baseline captured 2026-11-28 from the live pilot workspace and campus. This regi
 | EV-014 | Blocked | Production readiness not assessed | live workspace |
 | EV-015 | Verified | Recoverable Fieldwork source mirror exists with per-file hashes | hct-ametros-fieldwork repo |
 | EV-016 | Blocked | Live deployment out of sync with repaired mirror (12 downloads + 2 modules) | mirror evidence gaps |
+| EV-017 | Verified | Illustrative worked score of 24 of 28 (85.7%) exists for Omar (non-authoritative) | shipped presentation pack (`omar-07-scorecard.pdf`, `START_HERE.txt`) |
+| EV-018 | Verified | Shipped pack explicitly labels all people, employers and figures as fictional | shipped presentation pack (`START_HERE.txt`) |
+| EV-019 | Verified | Marian Mansour is the adapted learner; Mariam is the archive avatar guide | shipped presentation pack crosswalk |
+| EV-020 | Verified | No independent supervisor record is included in the supplied evidence | `START_HERE.txt` & `omar-07-scorecard.pdf` |
+| EV-021 | Blocked | Six directive placeholder filenames (`DOC-01`–`DOC-06`) were not shipped | master directive vs. shipped ZIP inventory |
 
 ## Repository interconnection
 
