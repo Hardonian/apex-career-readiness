@@ -17,6 +17,10 @@ This repository is the IDE-first source of truth for an experience that currentl
 - No commercial figure is presented as verified market research. Every model input is an explicit, editable assumption.
 - No source PDF is bundled. The six named documents (`DOC-01`–`DOC-06`) live in the private companion vault [`Hardonian/apex-readiness-evidence`](https://github.com/Hardonian/apex-readiness-evidence) and are reflected here strictly via a zero-PII SHA-256 receipt (`src/content/vaultVerification.json`).
 
+## Recognised frameworks
+
+`src/content/frameworks.ts` maps the illustrative HCT domains to three primary-sourced frameworks: the eight NACE Career Readiness Competencies, AAC&U VALUE rubrics (CC BY-NC-SA 4.0), and the UAE Qualifications Framework (Cabinet Resolution 106/2024). Full citations, licence limits and the honest count discrepancy are in `docs/FRAMEWORK_SOURCES.md`. Framework alignment supplies vocabulary only; it does not close gate G-05.
+
 ## Run locally
 
 ```bash

@@ -18,6 +18,9 @@ Baseline captured 2026-11-28 from the live pilot workspace and campus. This regi
 | EV-012 | Vendor-reported | LTI 1.3, Blackboard, AGS, NRPS require testing | directive section 11 |
 | EV-013 | Blocked | Historical reports await original source verification | live workspace |
 | EV-014 | Blocked | Production readiness not assessed | live workspace |
+| EV-022 | Verified | NACE eight competencies; 83.3% of 448 colleges implementing | naceweb.org primary pages |
+| EV-023 | Verified | AAC&U VALUE OER under CC BY-NC-SA 4.0; 875k+ downloads | aacu.org primary pages |
+| EV-024 | Verified | QFEmirates eight levels under Cabinet Resolution 106/2024; HCT alignment | uaelegislation.gov.ae, hctcatalog.hct.ac.ae |
 | EV-015 | Verified | Recoverable Fieldwork source mirror exists with per-file hashes | hct-ametros-fieldwork repo |
 | EV-016 | Blocked | Live deployment out of sync with repaired mirror (12 downloads + 2 modules) | mirror evidence gaps |
 

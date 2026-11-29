@@ -163,6 +163,30 @@ export const EVIDENCE: EvidenceRef[] = [
     detail: '01_Pre_Job_Description.pdf and its five siblings do not appear in the shipped ZIP. The recovered omar-* and marian-* documents are equivalent demonstration exhibits, not those six named slots.',
     verifiedOn: '2026-11-29',
   },
+  {
+    id: 'EV-022',
+    claim: 'NACE publishes eight career readiness competencies and is the most widely used framework in US higher education career services.',
+    state: 'verified',
+    source: 'https://www.naceweb.org/career-readiness/competencies/career-readiness-defined/ and https://www.naceweb.org/career-readiness/competencies/nace-quick-poll-more-than-83-percent-of-respondents-implementing-career-readiness-competencies',
+    detail: 'Primary pages accessed 2026-11-29. Eight competencies confirmed. NACE reports 83.3% of 448 responding colleges implementing competencies in the 2025 poll. NACE materials are noncommercial use only; no NACE document is bundled here.',
+    verifiedOn: '2026-11-29',
+  },
+  {
+    id: 'EV-023',
+    claim: 'AAC&U VALUE rubrics are open educational resources licensed CC BY-NC-SA 4.0 for authentic assessment.',
+    state: 'verified',
+    source: 'https://www.aacu.org/value/rubrics and https://www.aacu.org/value/how-to-cite',
+    detail: 'Primary pages accessed 2026-11-29. AAC&U reports 875,000+ downloads, 3,000+ institutions and 160+ countries; field-tested on 150+ campuses. The collection is described as 16 rubrics while the current page lists 17 named entries including Quantitative Literacy 2.0.',
+    verifiedOn: '2026-11-29',
+  },
+  {
+    id: 'EV-024',
+    claim: 'QFEmirates is the UAE national qualification reference and HCT reports program alignment to it.',
+    state: 'verified',
+    source: 'https://www.uaelegislation.gov.ae/en/legislations/2615/download and https://hctcatalog.hct.ac.ae/overview/academic-framework/',
+    detail: 'Cabinet Resolution No. (106) of 2024 establishes an eight-level national framework. HCT states bachelor programs are aligned to QFE levels. Neither source supplies a competency assessment rubric for this pilot.',
+    verifiedOn: '2026-11-29',
+  },
 ];
 
 export const evidenceById = (id: string): EvidenceRef | undefined =>

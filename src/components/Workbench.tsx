@@ -10,6 +10,7 @@ import { CommercialSimulator } from './CommercialSimulator';
 import { GateBoard } from './GateBoard';
 import { LearnerJourneys } from './LearnerJourneys';
 import { EvidenceBadge } from './EvidenceBadge';
+import { FrameworkPanel } from './FrameworkPanel';
 
 const LIVE = 'https://hct-ametros-readiness.hardonia.chatgpt.site';
 
@@ -275,6 +276,7 @@ function Technical({ reality }: { reality: Reality }) {
           Blackboard, deep linking, AGS and NRPS remain vendor-reported and require institutional validation before production approval.
         </div>
       </section>
+      <FrameworkPanel />
       <GateBoard />
       <EvidenceRegister reality={reality} />
       <SourceRepositories reality={reality} />
@@ -318,7 +320,7 @@ export function Workbench(p: Props) {
     case 'demo': return <Demo activeZone={p.activeZone} reality={p.reality} onSelectZone={p.onSelectZone} onReality={p.onReality} />;
     case 'explore': return <><EvidenceRegister reality={p.reality} /><GateBoard /></>;
     case 'technical': return <Technical reality={p.reality} />;
-    case 'learner': return <LearnerJourneys />;
+    case 'learner': return <><FrameworkPanel compact /><LearnerJourneys /></>;
     case 'future': return <Future reality={p.reality} />;
   }
 }

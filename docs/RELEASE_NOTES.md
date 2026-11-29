@@ -1,5 +1,12 @@
 # Release notes
 
+## v0.4.0 — recognised frameworks sourced and crosswalked
+
+- Added primary-sourced NACE, AAC&U VALUE and QFEmirates framework data with access dates, adoption evidence and licence limits.
+- Added an analytic crosswalk from the seven illustrative HCT domains to NACE competencies and VALUE rubrics, explicitly marking the unsampled Equity + Inclusion competency and forbidding score conversion between performance scales.
+- Added an integrity suite asserting that framework alignment never promotes gate G-05 or assigns an owner.
+- Documented all sources and the AAC&U 16-versus-17 rubric discrepancy in `docs/FRAMEWORK_SOURCES.md`.
+
 ## v0.3.0 — recovered source facts integrated
 
 - Added evidence EV-017 to EV-021 from the shipped presentation pack: illustrative 24 of 28 scorecard, fictional-data statement, Marian/Mariam crosswalk, no-supervisor-record statement, and the unverified placeholder filenames.
