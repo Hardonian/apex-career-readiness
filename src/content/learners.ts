@@ -1,0 +1,86 @@
+import type { LearnerJourney } from './types';
+
+export const DOCUMENTS = [
+  { file: '01_Pre_Job_Description.pdf', label: 'Pre · job description', status: 'required' as const, use: 'Defines the target role and competency demand.' },
+  { file: '02_Pre_Resume.pdf', label: 'Pre · resume', status: 'required' as const, use: 'Baseline learner document before coaching.' },
+  { file: '03_Post_Resume.pdf', label: 'Post · resume', status: 'required' as const, use: 'Revised document for documented comparison.' },
+  { file: '04_Post_Placement_Report.pdf', label: 'Post · placement report', status: 'required' as const, use: 'Documented outcome of the placement process.' },
+  { file: '05_Presenter_Cue_Card.pdf', label: 'Presenter cue card', status: 'required' as const, use: 'Authorised presenter talking points.' },
+  { file: '06_Facilitator_Run_Sheet.pdf', label: 'Facilitator run sheet', status: 'required' as const, use: 'Session procedure and facilitation controls.' },
+];
+
+export const JOURNEYS: LearnerJourney[] = [
+  {
+    id: 'omar',
+    name: 'Omar',
+    context: 'English-speaking co-op preparation demonstration. The reference recording is the narrated rehearsal in the live film room.',
+    language: 'English',
+    source: 'Live film room + named source documents (documents not available in this workspace).',
+    stages: [
+      {
+        id: 'o1', step: 1, title: 'Role input', state: 'blocked',
+        description: 'Open the target job description and identify the role requirements. The workflow is observable; the source document is not available here.',
+        evidenceIds: ['EV-007'], documents: ['01_Pre_Job_Description.pdf'],
+      },
+      {
+        id: 'o2', step: 2, title: 'Baseline resume', state: 'blocked',
+        description: 'Review the initial resume against the role. No gap is asserted without the document.',
+        evidenceIds: ['EV-007'], documents: ['02_Pre_Resume.pdf'],
+      },
+      {
+        id: 'o3', step: 3, title: 'Coaching rehearsal', state: 'available-unvalidated',
+        description: 'The narrated rehearsal demonstrates adaptive conversational coaching. It is demonstration material, not independent validation.',
+        evidenceIds: ['EV-008', 'EV-009'], documents: ['06_Facilitator_Run_Sheet.pdf'],
+      },
+      {
+        id: 'o4', step: 4, title: 'Revised resume', state: 'blocked',
+        description: 'Compare the revised document with the baseline. Differences are shown as a workflow, not as a measured improvement.',
+        evidenceIds: ['EV-007'], documents: ['03_Post_Resume.pdf'],
+      },
+      {
+        id: 'o5', step: 5, title: 'Placement outcome', state: 'blocked',
+        description: 'Inspect the documented placement report when the original is supplied.',
+        evidenceIds: ['EV-007', 'EV-010'], documents: ['04_Post_Placement_Report.pdf'],
+      },
+      {
+        id: 'o6', step: 6, title: 'Assessment', state: 'blocked',
+        description: 'A validated score requires the HCT rubric and a calibration result. Neither is available; no percentage is displayed.',
+        evidenceIds: ['EV-010'], documents: [],
+      },
+    ],
+  },
+  {
+    id: 'mariam',
+    name: 'Mariam',
+    context: 'Illustrated archive journey referenced in the live film room alongside Ahmed. Structured here as a workflow only; no claim is made about documented outcomes.',
+    language: 'Source language to be confirmed',
+    source: 'Live film room listing "Ahmed & Mariam · Illustrated archive".',
+    stages: [
+      {
+        id: 'm1', step: 1, title: 'Context and role', state: 'available-unvalidated',
+        description: 'Archive recording establishes context. Original file and transcript not retrieved.',
+        evidenceIds: ['EV-008'], documents: [],
+      },
+      {
+        id: 'm2', step: 2, title: 'Preparation', state: 'blocked',
+        description: 'Preparation materials require source confirmation; no documents are assumed.',
+        evidenceIds: ['EV-007'], documents: [],
+      },
+      {
+        id: 'm3', step: 3, title: 'Coaching interaction', state: 'available-unvalidated',
+        description: 'Illustrated archive is demonstration material. Language parity remains an open gate.',
+        evidenceIds: ['EV-008'], documents: [],
+      },
+      {
+        id: 'm4', step: 4, title: 'Language parity check', state: 'blocked',
+        description: 'Gate G-08 requires documented accessibility and language support testing.',
+        evidenceIds: ['EV-008'], documents: [],
+      },
+      {
+        id: 'm5', step: 5, title: 'Outcome evidence', state: 'blocked',
+        description: 'No validated outcome is available. The journey stops at evidence request rather than inventing a result.',
+        evidenceIds: ['EV-010'], documents: [],
+      },
+    ],
+  },
+];

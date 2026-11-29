@@ -1,0 +1,164 @@
+export interface CommercialInputs {
+  institutions: number;
+  eligiblePerInstitution: number;
+  adoptionRate: number;
+  activeRate: number;
+  revenuePerActiveLearner: number;
+  licensePerInstitution: number;
+  partnerRevenueShare: number;
+  implementationPerInstitution: number;
+  supportPerActiveLearner: number;
+  localizationCost: number;
+  infrastructureCost: number;
+  renewalRate: number;
+}
+
+export interface CommercialResult {
+  eligibleLearners: number;
+  adoptedLearners: number;
+  activeLearners: number;
+  learnerRevenue: number;
+  licenseRevenue: number;
+  grossRevenue: number;
+  partnerRevenue: number;
+  netRevenue: number;
+  implementationCost: number;
+  supportCost: number;
+  totalCost: number;
+  contributionMargin: number;
+  marginPct: number;
+  pilotCost: number;
+  costPerActiveLearner: number | null;
+  breakEvenInstitutions: number | null;
+  yearTwoNetRevenue: number;
+}
+
+const clampRate = (n: number) => Math.min(1, Math.max(0, n));
+
+export function calculate(input: CommercialInputs): CommercialResult {
+  const adoption = clampRate(input.adoptionRate);
+  const active = clampRate(input.activeRate);
+  const share = clampRate(input.partnerRevenueShare);
+  const renewal = clampRate(input.renewalRate);
+
+  const eligibleLearners = input.institutions * input.eligiblePerInstitution;
+  const adoptedLearners = eligibleLearners * adoption;
+  const activeLearners = adoptedLearners * active;
+
+  const learnerRevenue = activeLearners * input.revenuePerActiveLearner;
+  const licenseRevenue = input.institutions * input.licensePerInstitution;
+  const grossRevenue = learnerRevenue + licenseRevenue;
+  const partnerRevenue = grossRevenue * share;
+  const netRevenue = grossRevenue - partnerRevenue;
+
+  const implementationCost = input.institutions * input.implementationPerInstitution;
+  const supportCost = activeLearners * input.supportPerActiveLearner;
+  const totalCost = implementationCost + supportCost + input.localizationCost + input.infrastructureCost;
+
+  const contributionMargin = netRevenue - totalCost;
+  const marginPct = grossRevenue > 0 ? contributionMargin / grossRevenue : 0;
+
+  const pilotCost = input.implementationPerInstitution + input.supportPerActiveLearner * 1 + input.localizationCost;
+  const costPerActiveLearner = activeLearners > 0 ? totalCost / activeLearners : null;
+
+  const perInstitutionNet =
+    input.eligiblePerInstitution * adoption * active * input.revenuePerActiveLearner * (1 - share) +
+    input.licensePerInstitution * (1 - share);
+  const perInstitutionCost =
+    input.eligiblePerInstitution * adoption * active * input.supportPerActiveLearner +
+    input.implementationPerInstitution;
+  const contributionPerInstitution = perInstitutionNet - perInstitutionCost;
+  const fixedCost = input.localizationCost + input.infrastructureCost;
+  const breakEvenInstitutions =
+    contributionPerInstitution > 0 ? Math.ceil(fixedCost / contributionPerInstitution) : null;
+
+  return {
+    eligibleLearners,
+    adoptedLearners,
+    activeLearners,
+    learnerRevenue,
+    licenseRevenue,
+    grossRevenue,
+    partnerRevenue,
+    netRevenue,
+    implementationCost,
+    supportCost,
+    totalCost,
+    contributionMargin,
+    marginPct,
+    pilotCost,
+    costPerActiveLearner,
+    breakEvenInstitutions,
+    yearTwoNetRevenue: netRevenue * renewal,
+  };
+}
+
+
+export const ASSUMPTION_NOTE =
+  'All inputs are editable assumptions, not verified market research. No commercial term in the source materials is confirmed.';
+
+export const UNRESOLVED_TERMS = [
+  'Confirmed eligible learner population at HCT',
+  'Agreed revenue per active learner',
+  'Platform licence structure and fee',
+  'Partner revenue share',
+  'Implementation, support, localisation and infrastructure costs',
+  'Renewal behaviour and expansion assumptions',
+];
+
+export const BASE_INPUTS: CommercialInputs = {
+  institutions: 1,
+  eligiblePerInstitution: 0,
+  adoptionRate: 0,
+  activeRate: 0,
+  revenuePerActiveLearner: 0,
+  licensePerInstitution: 0,
+  partnerRevenueShare: 0,
+  implementationPerInstitution: 0,
+  supportPerActiveLearner: 0,
+  localizationCost: 0,
+  infrastructureCost: 0,
+  renewalRate: 0,
+};
+
+export type ScenarioId = 'conservative' | 'base' | 'expansion';
+
+/**
+ * Scenario sets are illustrative parameter sets supplied for modelling only.
+ * They are NOT market data, not quotes, and not institutional commitments.
+ */
+export const SCENARIOS: Record<ScenarioId, CommercialInputs> = {
+  conservative: {
+    institutions: 1, eligiblePerInstitution: 120, adoptionRate: 0.10, activeRate: 0.50,
+    revenuePerActiveLearner: 40, licensePerInstitution: 5000, partnerRevenueShare: 0.20,
+    implementationPerInstitution: 8000, supportPerActiveLearner: 8,
+    localizationCost: 3000, infrastructureCost: 2000, renewalRate: 0.40,
+  },
+  base: {
+    institutions: 3, eligiblePerInstitution: 240, adoptionRate: 0.20, activeRate: 0.65,
+    revenuePerActiveLearner: 60, licensePerInstitution: 9000, partnerRevenueShare: 0.25,
+    implementationPerInstitution: 10000, supportPerActiveLearner: 10,
+    localizationCost: 6000, infrastructureCost: 5000, renewalRate: 0.65,
+  },
+  expansion: {
+    institutions: 10, eligiblePerInstitution: 400, adoptionRate: 0.35, activeRate: 0.75,
+    revenuePerActiveLearner: 80, licensePerInstitution: 14000, partnerRevenueShare: 0.30,
+    implementationPerInstitution: 12000, supportPerActiveLearner: 12,
+    localizationCost: 15000, infrastructureCost: 12000, renewalRate: 0.80,
+  },
+};
+
+export const FORMULAS: { label: string; expression: string }[] = [
+  { label: 'Eligible learners', expression: 'institutions × eligible_per_institution' },
+  { label: 'Adopted learners', expression: 'eligible × adoption_rate' },
+  { label: 'Active learners', expression: 'adopted × active_rate' },
+  { label: 'Learner revenue', expression: 'active × revenue_per_active_learner' },
+  { label: 'Licence revenue', expression: 'institutions × licence_per_institution' },
+  { label: 'Gross revenue', expression: 'learner_revenue + licence_revenue' },
+  { label: 'Partner revenue', expression: 'gross_revenue × partner_revenue_share' },
+  { label: 'Net revenue', expression: 'gross_revenue − partner_revenue' },
+  { label: 'Total cost', expression: 'implementation + support + localisation + infrastructure' },
+  { label: 'Contribution margin', expression: 'net_revenue − total_cost' },
+  { label: 'Cost per active learner', expression: 'total_cost ÷ active_learners' },
+  { label: 'Break-even institutions', expression: 'fixed_cost ÷ (net_revenue_per_institution − cost_per_institution), rounded up' },
+];

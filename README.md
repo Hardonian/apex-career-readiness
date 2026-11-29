@@ -1,0 +1,63 @@
+# Project APEX — Career Readiness Intelligence Environment
+
+An evidence-grounded, interactive career-readiness environment for the HCT × Ametros Learning × McGraw Hill evaluation.
+
+This repository is the IDE-first source of truth for an experience that currently exists as a hosted ChatGPT.site artifact (`Fieldwork · HCT × Ametros Pilot Readiness`). It preserves the verified structure of that artifact and rebuilds it as a maintainable, testable application.
+
+## What is real here
+
+- The hosted site was inspected live on 2026-11-28. Its six stations (Briefing dock, Interview studio, Placement quay, Debrief lab, Faculty desk, Council hall), film room, presenter controls and pilot-readiness workspace are real and reachable.
+- The live pilot workspace reports **0 of 9** gates verified and **0 of 21** evidence records verified. Those numbers are preserved, not improved by assumption.
+- The shared ChatGPT conversation is login-walled. Only the visible portion of the originating request was recovered; nothing from the hidden portion is invented.
+
+## What is explicitly not claimed
+
+- No competency score, improvement percentage or assessment result is invented.
+- No live Yuta API integration or credentials are present. Recorded material is labelled as demonstration.
+- No commercial figure is presented as verified market research. Every model input is an explicit, editable assumption.
+- No source PDF is bundled. The six named documents are tracked as required sources in `src/content/evidence.ts`.
+
+## Run locally
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run typecheck
+npm test
+npm run build
+```
+
+## Architecture
+
+```
+src/
+  content/     single source of truth (evidence, zones, gates, learners, strategy, modes)
+  lib/         pure calculation and formatting logic (unit tested)
+  world/       Three.js scene: procedural campus, camera, raycast interaction
+  components/  React shell, six modes, panels, simulator, gate board, learner journeys
+  styles.css   design tokens + layout (no UI framework)
+docs/          architecture, evidence register, presenter guide, release notes, limitations
+```
+
+One rule governs the whole codebase: **content is defined once in `src/content/` and consumed by every mode.** No mode contains its own copy of a strategic claim or evidence state.
+
+## Modes
+
+| Mode | Purpose |
+|---|---|
+| Executive | Guided strategic read of the decision, evidence and gates |
+| Live demo | Presenter-led route through the six stations |
+| Explore | Free navigation of the 3D world with contextual panels |
+| Technical | Integration boundaries, evidence states, gate criteria |
+| Learner | Omar and Mariam preparation → coaching → outcome journeys |
+| Future horizon | Explicitly labelled adjacent possibilities only |
+
+A persistent **Current Reality / Future Horizon** switch filters every capability by evidence state. Future items never inherit current-product styling.
+
+## Deployment
+
+Static output in `dist/`. Any static host works; no server-side secret is required. See `docs/ARCHITECTURE.md` for deployment and rollback notes.
+
+## Baseline / rollback
+
+This is a new repository. The recoverable baseline is the live artifact URL above plus the evidence snapshot in `docs/EVIDENCE_REGISTER.md`. Git history provides rollback after the first commit.

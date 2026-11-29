@@ -1,0 +1,57 @@
+import { describe, it, expect } from 'vitest';
+import { GATES, GATE_BASELINE, gateCounts } from '../content/gates';
+import { EVIDENCE, evidenceById } from '../content/evidence';
+import { ZONES } from '../content/zones';
+import { JOURNEYS, DOCUMENTS } from '../content/learners';
+import { PATHWAYS } from '../content/strategy';
+import { MODES } from '../content/modes';
+
+describe('evidence integrity', () => {
+  it('preserves the live 0-of-9 baseline without promotion', () => {
+    expect(GATE_BASELINE.verified).toBe(0);
+    expect(GATE_BASELINE.total).toBe(9);
+    expect(GATE_BASELINE.recordsVerified).toBe(0);
+    expect(gateCounts(GATES).verified).toBe(0);
+    expect(GATES).toHaveLength(9);
+  });
+
+  it('leaves every gate owner unassigned unless confirmed', () => {
+    GATES.forEach((g) => expect(g.owner).toBeNull());
+  });
+
+  it('resolves every evidence reference used by zones and gates', () => {
+    ZONES.forEach((z) => z.evidenceIds.forEach((id) => expect(evidenceById(id), `zone ${z.id} -> ${id}`).toBeDefined()));
+    GATES.forEach((g) => expect(evidenceById(g.evidenceRef), `gate ${g.id} -> ${g.evidenceRef}`).toBeDefined());
+    JOURNEYS.forEach((j) => j.stages.forEach((s) => s.evidenceIds.forEach((id) => expect(evidenceById(id)).toBeDefined())));
+  });
+
+  it('contains no invented assessment score in learner journeys', () => {
+    const text = JSON.stringify(JOURNEYS);
+    expect(text).not.toMatch(/\d+\s*%/);
+    expect(text).not.toMatch(/score\s*[:=]\s*\d/i);
+  });
+
+  it('tracks all six source documents as required', () => {
+    expect(DOCUMENTS).toHaveLength(6);
+    expect(DOCUMENTS.every((d) => d.status === 'required')).toBe(true);
+  });
+
+  it('keeps corporate development pathways explicitly exploratory', () => {
+    expect(PATHWAYS).toHaveLength(7);
+    expect(PATHWAYS.filter((p) => p.nature === 'operational')).toHaveLength(1);
+    expect(PATHWAYS.find((p) => p.id === 'p7')?.nature).toBe('exploratory');
+  });
+
+  it('exposes six modes and six zones with consistent identifiers', () => {
+    expect(MODES).toHaveLength(6);
+    expect(ZONES).toHaveLength(6);
+    expect(new Set(ZONES.map((z) => z.id)).size).toBe(6);
+    expect(new Set(MODES.map((m) => m.id)).size).toBe(6);
+  });
+
+  it('never marks the live Yuta login or source PDFs as verified', () => {
+    expect(EVIDENCE.find((e) => e.id === 'EV-009')?.state).toBe('blocked');
+    expect(EVIDENCE.find((e) => e.id === 'EV-007')?.state).toBe('blocked');
+    expect(EVIDENCE.find((e) => e.id === 'EV-010')?.state).toBe('blocked');
+  });
+});

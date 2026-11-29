@@ -1,0 +1,44 @@
+# Architecture
+
+## Shape
+
+Vite + React + TypeScript front end. Three.js is the only runtime 3D dependency. No UI framework, no CSS-in-JS, no external font or asset fetch at runtime.
+
+```
+src/content/   typed single source of truth. Every mode reads from here.
+src/lib/       pure functions (commercial model, formatting). Unit tested.
+src/world/     procedural campus geometry, camera, raycasting, DOM markers.
+src/components/React shell and mode panels.
+src/tests/     integrity and calculation tests.
+```
+
+## Why these choices
+
+- **One content layer.** The directive requires that modes never duplicate or contradict project information. Zones, evidence, gates, journeys, strategy and modes are defined once and filtered.
+- **Procedural geometry.** No authentic GLB, texture or video asset was recoverable. Procedural forms avoid shipping borrowed or fake proprietary assets, and keep the bundle small. Authentic footage stays on the authoritative live site.
+- **No live API.** No authorized Yuta API or credentials exist in the source materials. Implementing a fake one would violate the authenticity requirement.
+- **Static output.** `npm run build` produces `dist/`. No server, no secrets, no tenant data.
+
+## Two-mode reality architecture
+
+`EvidenceState` has seven states. `CURRENT_STATES` admits verified, vendor-reported, available-unvalidated and blocked items into Current Reality. Proposed, planned and illustrative items require Future Horizon. Zone geometry and markers are hidden or dimmed when the active reality excludes them, so the future cannot be mistaken for shipped product.
+
+## Runtime behaviour
+
+- Camera: constrained spherical orbit with damped interpolation, wheel zoom, arrow keys, plus/minus zoom.
+- Picking: raycaster against zone groups; hover changes emissive intensity; markers are real focusable buttons.
+- Reduced motion disables interpolation and idle rotation; graphics toggle disables shadows and caps DPR at 1.
+- WebGL creation is caught; failure switches to the equivalent text view. Text mode is always user-selectable.
+- Core interaction is keyboard operable; a skip link targets the workbench.
+
+## Deployment and rollback
+
+```bash
+npm ci
+npm test
+npm run typecheck
+npm run build
+# serve dist/ with any static host; relative base is configured
+```
+
+This repository is new; the recoverable baseline is the live site and the evidence snapshot below. After the first commit, rollback is `git revert <sha>` on the published commit. No environment-specific config or secret is required.
