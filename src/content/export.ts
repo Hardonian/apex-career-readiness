@@ -18,6 +18,7 @@ import { REPOS, ADJACENT_REPOS } from './repos';
 import { FILM_ROOM_MEDIA } from './media';
 import { PILOT_MILESTONES, CONTINUATION_CRITERIA, TIMED_RUN_SHEET, DECISION_OUTCOMES } from './pilotPlaybook';
 import { PILLAR_MILESTONES, GTM_PHASES, STAKEHOLDER_MATRIX } from './gtm';
+import { HORIZON_MILESTONES, DERIVATIVE_BET_MATRIX } from './horizon';
 import { PRESENTER_OPENING, TALKING_POINTS, DO_NOT_SAY } from './presenter';
 import { ROLE_PACKS } from './rolePacks';
 import {
@@ -84,6 +85,10 @@ export const APEX_CONTENT = {
     raci: GTM_RACI,
     personas: GTM_PERSONAS,
     packages: GTM_PACKAGES,
+  },
+  horizon: {
+    milestones: HORIZON_MILESTONES,
+    derivativeBets: DERIVATIVE_BET_MATRIX,
   },
   infrastructure: { environments: INFRA_ENVIRONMENTS },
   designSystem: DESIGN_SYSTEM_SPEC,

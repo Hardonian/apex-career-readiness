@@ -9,6 +9,7 @@ import { MODES } from '../content/modes';
 import { REPOS, ADJACENT_REPOS } from '../content/repos';
 import { PRESENTER_OPENING, TALKING_POINTS, DO_NOT_SAY } from '../content/presenter';
 import { PILLAR_MILESTONES, GTM_PHASES, STAKEHOLDER_MATRIX } from '../content/gtm';
+import { HORIZON_MILESTONES, DERIVATIVE_BET_MATRIX } from '../content/horizon';
 import { FILM_ROOM_MEDIA } from '../content/media';
 import { ROLE_PACKS } from '../content/rolePacks';
 import { getEvidenceUsage } from '../lib/evidenceGraph';
@@ -182,6 +183,16 @@ describe('recovered shipped-pack facts', () => {
     expect(GTM_PHASES.every((p) => p.state === 'proposed')).toBe(true);
     expect(STAKEHOLDER_MATRIX.length).toBeGreaterThanOrEqual(5);
     expect(JSON.stringify({ GTM_PHASES, STAKEHOLDER_MATRIX })).not.toMatch(/score\s*[:=]\s*\d/i);
+  });
+
+  it('isolates H1-H3 horizon milestones and derivative bets as horizon-only illustrative concepts', () => {
+    expect(HORIZON_MILESTONES).toHaveLength(6);
+    expect(new Set(HORIZON_MILESTONES.map((h) => h.horizon))).toEqual(
+      new Set(['H1 · 2027', 'H2 · 2028', 'H3 · 2029+']),
+    );
+    expect(HORIZON_MILESTONES.every((h) => h.reality === 'horizon' && h.state === 'illustrative')).toBe(true);
+    expect(DERIVATIVE_BET_MATRIX.every((b) => b.reality === 'horizon' && b.state === 'illustrative')).toBe(true);
+    expect(JSON.stringify({ HORIZON_MILESTONES, DERIVATIVE_BET_MATRIX })).not.toMatch(/score\s*[:=]\s*\d/i);
   });
 });
 

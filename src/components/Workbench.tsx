@@ -9,6 +9,7 @@ import { DO_NOT_SAY, PRESENTER_OPENING, TALKING_POINTS } from '../content/presen
 import { FILM_ROOM_MEDIA } from '../content/media';
 import { CONTINUATION_CRITERIA, PILOT_MILESTONES, TIMED_RUN_SHEET } from '../content/pilotPlaybook';
 import { GTM_PHASES, PILLAR_MILESTONES, STAKEHOLDER_MATRIX } from '../content/gtm';
+import { HORIZON_MILESTONES, DERIVATIVE_BET_MATRIX } from '../content/horizon';
 import type { ModeId, Reality, ZoneId } from '../content/types';
 import { calculate, type CommercialInputs, type ScenarioId } from '../lib/commercial';
 import type { AvatarPersona, BoardHudSummary } from '../lib/kpis';
@@ -522,6 +523,49 @@ function Future({
             <div className="market" key={m.name}><strong>{m.name}</strong><span className="market__status">{m.status}</span><p>{m.note}</p></div>
           ))}
         </div>
+
+        <div className="work-panel__head subhead">
+          <div>
+            <span className="eyebrow">Long-term strategic compounding</span>
+            <h2>H1 → H3 Horizon &amp; Derivative Milestones</h2>
+          </div>
+          <span className="horizon-tag">Illustrative roadmap</span>
+        </div>
+        <div className="future-grid">
+          {HORIZON_MILESTONES.map((h) => (
+            <article className="future-card" key={h.id}>
+              <span className="future-card__zone">{h.horizon} · {h.unlockGate}</span>
+              <h3>{h.title}</h3>
+              <p>{h.strategicOutcome}</p>
+              <small className="muted">Derivative of: {h.derivativeSource}</small>
+              <EvidenceBadge state={h.state} compact />
+            </article>
+          ))}
+        </div>
+
+        <div className="work-panel__head subhead">
+          <div>
+            <h2>Derivative Bet Matrix</h2>
+            <p className="muted">How existing Hardonian capabilities compound post-pilot without overclaiming current readiness.</p>
+          </div>
+        </div>
+        <div className="table-wrap">
+          <table>
+            <thead><tr><th>Derivative bet</th><th>Source asset</th><th>Strategic moat</th><th>Unlock gate</th><th>Guardrail</th></tr></thead>
+            <tbody>
+              {DERIVATIVE_BET_MATRIX.map((b) => (
+                <tr key={b.id}>
+                  <td><strong>{b.bet}</strong></td>
+                  <td>{b.sourceAsset}</td>
+                  <td>{b.strategicMoat}</td>
+                  <td><code>{b.unlockGate}</code></td>
+                  <td>{b.guardrail}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
         {reality === 'current' && <div className="notice">Switch to Future horizon in the top bar to explore these alongside the current reality.</div>}
       </section>
       {reality === 'horizon' && (
