@@ -78,7 +78,8 @@ The canonical relationship and trust boundaries are in `docs/REPO-MAP.md`. Verif
 
 ## Deployment
 
-Live: https://hardonian.github.io/apex-career-readiness/
+Live app: https://hardonian.github.io/apex-career-readiness/
+Live Fieldwork mirror: https://hardonian.github.io/hct-ametros-fieldwork/ (hub, campus, portable pack; workspace is a static snapshot with a documented API limitation).
 
 Redeploy from main: `gh workflow run deploy-pages.yml -R Hardonian/apex-career-readiness --ref main`. Rollback: `gh api -X DELETE repos/Hardonian/apex-career-readiness/pages` or revert the commit and redeploy.
 

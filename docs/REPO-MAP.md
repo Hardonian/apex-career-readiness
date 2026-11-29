@@ -8,7 +8,10 @@ Baseline verified 2026-11-29. This is the single human-readable description of h
 | `hct-ametros-fieldwork` | public | Faithful public source mirror of the live Fieldwork campus/workspace plus the unpacked portable presentation pack. Raw material, not validation. | https://github.com/Hardonian/hct-ametros-fieldwork |
 | `apex-readiness-evidence` | private | Access-controlled vault for the six named HCT source documents and their SHA-256 verifier. | https://github.com/Hardonian/apex-readiness-evidence |
 
-**Live deployment:** https://hardonian.github.io/apex-career-readiness/ — public GitHub Pages build of `apex-career-readiness` main. Redeploy with `gh workflow run deploy-pages.yml -R Hardonian/apex-career-readiness --ref main`. This is the iterable replacement for the broken `chatgpt.site` host; it is not an HCT production system.
+**Live app:** https://hardonian.github.io/apex-career-readiness/  
+**Live Fieldwork mirror:** https://hardonian.github.io/hct-ametros-fieldwork/ — published from `hct-ametros-fieldwork` with repository-relative paths; the workspace subpage is a static snapshot with a documented API limitation.
+
+**Original live app deployment:** — public GitHub Pages build of `apex-career-readiness` main. Redeploy with `gh workflow run deploy-pages.yml -R Hardonian/apex-career-readiness --ref main`. This is the iterable replacement for the broken `chatgpt.site` host; it is not an HCT production system.
 
 > **Note on cold-storage backup:** `Hardonian/apex-fieldwork-mirror` (private) holds a byte-exact snapshot of the recovered `Fieldwork-Presentation.zip` (40 files) as an isolated archival backup. All active IDE UI/UX work happens exclusively in `apex-career-readiness`.
 
