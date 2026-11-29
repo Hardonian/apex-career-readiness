@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { GATES, GATE_BASELINE, gateCounts } from '../content/gates';
 import { EVIDENCE, evidenceById, isCurrent } from '../content/evidence';
 import { ZONES } from '../content/zones';
-import { JOURNEYS, DOCUMENTS, VAULT_RECEIPT } from '../content/learners';
+import { JOURNEYS, DOCUMENTS, VAULT_RECEIPT, RECOVERED_DOCUMENTS, ILLUSTRATIVE_ASSESSMENT, DEMO_COUNTS } from '../content/learners';
 import { PATHWAYS } from '../content/strategy';
 import { MODES } from '../content/modes';
 import { REPOS, ADJACENT_REPOS } from '../content/repos';
@@ -98,3 +98,45 @@ describe('evidence integrity', () => {
     expect(presenterText).not.toMatch(/\d+\s*%/);
   });
 });
+
+describe('recovered shipped-pack facts', () => {
+  it('keeps the illustrative scorecard documented with all of its caveats', () => {
+    expect(ILLUSTRATIVE_ASSESSMENT.score).toBe('24 of 28');
+    expect(ILLUSTRATIVE_ASSESSMENT.percentage).toBe('85.7%');
+    expect(ILLUSTRATIVE_ASSESSMENT.caveats.length).toBeGreaterThanOrEqual(5);
+    const caveats = ILLUSTRATIVE_ASSESSMENT.caveats.join(' ');
+    expect(caveats).toMatch(/no Yuta grade/i);
+    expect(caveats).toMatch(/no HCT assessment/i);
+    expect(caveats).toMatch(/faculty retain assessment authority/i);
+    expect(caveats).toMatch(/no independent supervisor record/i);
+    ILLUSTRATIVE_ASSESSMENT.evidenceIds.forEach((id) => expect(evidenceById(id), id).toBeDefined());
+  });
+
+  it('separates recovered exhibit filenames from the six vault slots', () => {
+    expect(RECOVERED_DOCUMENTS).toHaveLength(12);
+    expect(RECOVERED_DOCUMENTS.some((d) => d.file === 'omar-07-scorecard.pdf')).toBe(true);
+    expect(RECOVERED_DOCUMENTS.some((d) => d.file === '01_Pre_Job_Description.pdf')).toBe(false);
+    expect(DOCUMENTS.map((d) => d.file)).not.toContain('omar-07-scorecard.pdf');
+    expect(EVIDENCE.find((e) => e.id === 'EV-021')?.state).toBe('blocked');
+  });
+
+  it('records fictional denominator data with only comparable rows marked', () => {
+    expect(DEMO_COUNTS).toHaveLength(3);
+    expect(DEMO_COUNTS.filter((c) => c.comparable)).toHaveLength(2);
+    expect(DEMO_COUNTS.find((c) => c.percent === '90%')?.comparable).toBe(false);
+  });
+
+  it('keeps Marian, the adapted learner, distinct from Mariam, the archive guide', () => {
+    expect(JOURNEYS.map((j) => j.id)).toContain('marian');
+    expect(JOURNEYS.find((j) => j.id === 'marian')?.name).toBe('Marian Mansour');
+    expect(EVIDENCE.find((e) => e.id === 'EV-019')?.state).toBe('verified');
+  });
+
+  it('marks recovered artifacts as verified without promoting live access or the placeholder slots', () => {
+    ['EV-017', 'EV-018', 'EV-019', 'EV-020'].forEach((id) => expect(evidenceById(id)?.state, id).toBe('verified'));
+    expect(evidenceById('EV-009')?.state).toBe('blocked');
+    expect(evidenceById('EV-007')?.state).toBe('blocked');
+    expect(gateCounts(GATES).verified).toBe(0);
+  });
+});
+

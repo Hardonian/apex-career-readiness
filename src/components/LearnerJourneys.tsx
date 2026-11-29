@@ -1,4 +1,4 @@
-import { DOCUMENTS, JOURNEYS, VAULT_RECEIPT } from '../content/learners';
+import { DOCUMENTS, JOURNEYS, VAULT_RECEIPT, RECOVERED_DOCUMENTS, ILLUSTRATIVE_ASSESSMENT, DEMO_COUNTS } from '../content/learners';
 import { evidenceById } from '../content/evidence';
 import { EvidenceBadge } from './EvidenceBadge';
 
@@ -16,14 +16,66 @@ export function LearnerJourneys() {
         </div>
       </div>
       <div className="notice notice--warn">
-        <strong>No scores are displayed.</strong> The originating request asked for a competency score, but no approved rubric,
-        calibration result or source document is available. Every assessment step is therefore shown as source-required rather
-        than inventing a percentage.
+        <strong>Source material recovered, not validated.</strong> Omar and Marian document sets, three videos with captions and
+        transcripts, and a worked scorecard were recovered from the shipped presentation pack. The pack explicitly states that
+        all names, figures and responses are fictional and that no Yuta or HCT grade was generated. The six named vault slots
+        remain source-required.
       </div>
       <div className="vault-strip">
         <span>Private vault: <code>{VAULT_RECEIPT.repo}</code></span>
         <span>Receipt: <code>{VAULT_RECEIPT.verifiedAt.slice(0, 10)}</code></span>
         <span>Zero-PII boundary: hashes only · {VAULT_RECEIPT.note}</span>
+      </div>
+
+      <section className="assessment-block">
+        <div className="assessment-block__head">
+          <div>
+            <span className="eyebrow">{ILLUSTRATIVE_ASSESSMENT.label} · {ILLUSTRATIVE_ASSESSMENT.learner}</span>
+            <h3>{ILLUSTRATIVE_ASSESSMENT.score} <span>({ILLUSTRATIVE_ASSESSMENT.percentage})</span></h3>
+          </div>
+          <EvidenceBadge state="available-unvalidated" compact />
+        </div>
+        <p>{ILLUSTRATIVE_ASSESSMENT.basis}</p>
+        <ul className="caveat-list">{ILLUSTRATIVE_ASSESSMENT.caveats.map((c) => <li key={c}>{c}</li>)}</ul>
+        <div className="assessment-block__refs">
+          {ILLUSTRATIVE_ASSESSMENT.evidenceIds.map((id) => {
+            const ev = evidenceById(id);
+            return ev ? <span key={id}><code>{id}</code> {ev.claim}</span> : null;
+          })}
+        </div>
+      </section>
+
+      <div className="work-panel__head subhead"><div>
+        <span className="eyebrow">Fictional demonstration data · recovered CSV</span>
+        <h3>The denominator comparison</h3>
+      </div></div>
+      <div className="table-wrap">
+        <table>
+          <thead><tr><th>Site</th><th>Period</th><th>Group counted</th><th>Completed</th><th>Denominator</th><th>Rate</th><th>Comparable</th></tr></thead>
+          <tbody>
+            {DEMO_COUNTS.map((c) => (
+              <tr key={`${c.site}-${c.group}`}>
+                <td><strong>{c.site}</strong></td><td>{c.period}</td><td>{c.group}</td>
+                <td>{c.completed}</td><td>{c.denominator}</td><td>{c.percent}</td>
+                <td><span className={c.comparable ? 'nature nature--operational' : 'nature nature--exploratory'}>{c.comparable ? 'comparable' : 'not comparable'}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="assumption-note">The 90% figure counts finishers; the 72% figure counts starters. Only same-denominator rows support a comparison. All figures are fictional demonstration data.</p>
+
+      <div className="work-panel__head subhead"><div>
+        <span className="eyebrow">Recovered from the shipped pack</span>
+        <h3>Demonstration documents in the mirror</h3>
+      </div></div>
+      <div className="doc-grid">
+        {RECOVERED_DOCUMENTS.map((d) => (
+          <div className="doc-slot" key={d.file}>
+            <span className="doc-slot__status doc-slot__status--ok">Recovered</span>
+            <strong>{d.label}</strong><code>{d.file}</code>
+          </div>
+        ))}
       </div>
 
       <div className="doc-grid">
@@ -80,7 +132,9 @@ export function LearnerJourneys() {
         <a href="https://github.com/Hardonian/hct-ametros-fieldwork" target="_blank" rel="noreferrer">Open Fieldwork mirror &amp; fictional rehearsal pack ↗</a>
       </div>
       <p className="assumption-note">
-        Fictional Omar Haddad and Marian Mansour PDFs in <code>hct-ametros-fieldwork</code> are public demonstration exhibits only and do not satisfy <code>DOC-01</code>–<code>DOC-06</code> in the private vault.
+        Recovered fictional Omar Haddad and Marian Mansour PDFs in <code>hct-ametros-fieldwork</code> and byte-exact
+        <code>apex-fieldwork-mirror</code> are demonstration exhibits only and do not satisfy <code>DOC-01</code>–<code>DOC-06</code>
+        in the private vault. Mariam is the archive guide; Marian is the adapted learner.
       </p>
     </section>
   );

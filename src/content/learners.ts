@@ -116,4 +116,76 @@ export const JOURNEYS: LearnerJourney[] = [
       },
     ],
   },
+  {
+    id: 'marian',
+    name: 'Marian Mansour',
+    context: 'The newly adapted learner in the shipped pack, working a Dubai logistics case. Distinct from Mariam, the avatar guide in the Ahmed archive.',
+    language: 'English, with a draft Arabic text exchange',
+    source: 'Hardonian/apex-fieldwork-mirror: marian document set and START_HERE.txt source crosswalk.',
+    stages: [
+      {
+        id: 'ma1', step: 1, title: 'Role and inputs', state: 'verified',
+        description: 'marian-01-role.pdf and marian-02-pre-resume.pdf were recovered from the shipped pack.',
+        evidenceIds: ['EV-018', 'EV-019'], documents: ['marian-01-role.pdf', 'marian-02-pre-resume.pdf'],
+      },
+      {
+        id: 'ma2', step: 2, title: 'Workplace challenge', state: 'available-unvalidated',
+        description: 'The presenter guide describes a delivery where the warehouse record and shipment tracker disagree and the supervisor is unavailable.',
+        evidenceIds: ['EV-018'], documents: ['scott-demo-guide.pdf'],
+      },
+      {
+        id: 'ma3', step: 3, title: 'Language access', state: 'blocked',
+        description: 'A draft Arabic prompt and response are supplied. The source states a bilingual reviewer and HCT staging tests are still needed for official parity; gate G-08 stays open.',
+        evidenceIds: ['EV-019'], documents: [],
+      },
+      {
+        id: 'ma4', step: 4, title: 'Revised resume and report', state: 'verified',
+        description: 'marian-03-post-resume.pdf and marian-04-placement-report.pdf were recovered.',
+        evidenceIds: ['EV-018'], documents: ['marian-03-post-resume.pdf', 'marian-04-placement-report.pdf'],
+      },
+      {
+        id: 'ma5', step: 5, title: 'Outcome evidence', state: 'blocked',
+        description: 'No platform-issued score or independent supervisor record exists for this learner. The journey stops at the evidence request.',
+        evidenceIds: ['EV-020'], documents: [],
+      },
+    ],
+  },
 ];
+
+/** Real filenames recovered from the shipped pack. Not the six directive placeholders. */
+export const RECOVERED_DOCUMENTS = [
+  { file: 'omar-01-role.pdf', label: 'Omar · role description' },
+  { file: 'omar-02-pre-resume.pdf', label: 'Omar · pre-placement resume' },
+  { file: 'omar-03-post-resume.pdf', label: 'Omar · post-placement resume' },
+  { file: 'omar-04-placement-report.pdf', label: 'Omar · placement report' },
+  { file: 'omar-05-partner-brief.pdf', label: 'Omar · partner brief' },
+  { file: 'omar-06-counts.csv', label: 'Omar · aggregate counts' },
+  { file: 'omar-07-scorecard.pdf', label: 'Omar · worked scorecard' },
+  { file: 'scott-demo-guide.pdf', label: 'Presenter guide' },
+  { file: 'marian-01-role.pdf', label: 'Marian · role description' },
+  { file: 'marian-02-pre-resume.pdf', label: 'Marian · pre-placement resume' },
+  { file: 'marian-03-post-resume.pdf', label: 'Marian · post-placement resume' },
+  { file: 'marian-04-placement-report.pdf', label: 'Marian · placement report' },
+];
+
+export const ILLUSTRATIVE_ASSESSMENT = {
+  learner: 'Omar Haddad',
+  label: 'Illustrative worked faculty rehearsal',
+  score: '24 of 28',
+  percentage: '85.7%',
+  basis: 'One sampled criterion in each of seven HCT suggested domains, equally weighted.',
+  caveats: [
+    'Fictional performance provided for teaching; all names, figures and responses in the pack are fictional.',
+    'No Yuta grade and no HCT assessment of a learner was generated.',
+    'Band decisions are teaching examples; faculty retain assessment authority.',
+    'No independent supervisor record is included in the supplied evidence.',
+    'Gate G-05 remains unverified until an approved rubric and calibration evidence exist.',
+  ],
+  evidenceIds: ['EV-017', 'EV-018', 'EV-020'],
+} as const;
+
+export const DEMO_COUNTS = [
+  { site: 'Toronto', period: '2026-04', group: 'starters', completed: 24, denominator: 30, percent: '80%', comparable: true },
+  { site: 'Amman', period: '2026-04', group: 'finishers', completed: 18, denominator: 20, percent: '90%', comparable: false },
+  { site: 'Amman', period: '2026-04', group: 'starters', completed: 18, denominator: 25, percent: '72%', comparable: true },
+] as const;

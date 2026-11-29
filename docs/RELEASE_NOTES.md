@@ -1,5 +1,12 @@
 # Release notes
 
+## v0.3.0 — recovered source facts integrated
+
+- Added evidence EV-017 to EV-021 from the shipped presentation pack: illustrative 24 of 28 scorecard, fictional-data statement, Marian/Mariam crosswalk, no-supervisor-record statement, and the unverified placeholder filenames.
+- Added the third learner journey for Marian Mansour, the 12 real exhibit filenames, the documented denominator comparison and the worked assessment with all five caveats attached.
+- Kept the six-vault-slot receipt, gate DAG, presenter content and repo map from v0.2.0 unchanged; no gate or owner was promoted.
+- Added byte-exact private mirror `Hardonian/apex-fieldwork-mirror` (40 files, manifest verified from a fresh clone) alongside the public `hct-ametros-fieldwork` mirror.
+
 ## v0.2.0 — vault receipt bridge, gate DAG analysis & security upgrade
 
 - **Security & toolchain upgrade**: Upgraded to `vite` 8.4, `@vitejs/plugin-react` 6.3, and `vitest` 5.1 on Node 22, eliminating all 6 npm audit vulnerabilities (`tinypool`, `@vitest/mocker`, `esbuild`, `vite`) and resolving Dependabot CI resolution errors. Added `npm audit` and vault receipt verification to CI plus an opt-in manual GitHub Pages deploy workflow.

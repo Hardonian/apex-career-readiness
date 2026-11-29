@@ -123,6 +123,46 @@ export const EVIDENCE: EvidenceRef[] = [
     source: 'https://github.com/Hardonian/hct-ametros-fieldwork#evidence-gaps-honest-baseline',
     detail: 'Twelve /campus/downloads/* paths plus simulator.js and world.js return 404 on the ChatGPT-hosted site. Exact copies exist in the mirror, but the live host has no reachable deploy path from these repos; republish is an external action and does not promote a gate.',
   },
+  {
+    id: 'EV-017',
+    claim: 'An illustrative worked score of 24 of 28 (85.7%) exists for Omar.',
+    state: 'verified',
+    source: 'Hardonian/apex-fieldwork-mirror, omar-07-scorecard.pdf and START_HERE.txt',
+    detail: 'A documented fictional faculty rehearsal on one sampled criterion in each of seven HCT suggested domains, equally weighted. The source states no Yuta or HCT grade was generated, band decisions are teaching examples, faculty retain assessment authority, and no independent supervisor record exists. This is an illustrative artifact, not an institutional outcome. It does not pass gate G-05.',
+    verifiedOn: '2026-11-29',
+  },
+  {
+    id: 'EV-018',
+    claim: 'The recovered pack explicitly labels its people and figures as fictional.',
+    state: 'verified',
+    source: 'Hardonian/apex-fieldwork-mirror, START_HERE.txt',
+    detail: 'Verbatim: all learner names, employers, assignments, figures and responses in the pack are fictional. No platform-issued score appears in the archive concept.',
+    verifiedOn: '2026-11-29',
+  },
+  {
+    id: 'EV-019',
+    claim: 'Marian Mansour is the adapted learner; Mariam is the archive avatar guide.',
+    state: 'verified',
+    source: 'Hardonian/apex-fieldwork-mirror, START_HERE.txt source crosswalk',
+    detail: 'The crosswalk states that in the earlier logistics concept Mariam guides and Ahmed is the learner, while Marian is the newly adapted learner in the pack. The identities must not be merged.',
+    verifiedOn: '2026-11-29',
+  },
+  {
+    id: 'EV-020',
+    claim: 'No independent supervisor record is included in the supplied evidence.',
+    state: 'verified',
+    source: 'Hardonian/apex-fieldwork-mirror, START_HERE.txt and omar-07-scorecard.pdf',
+    detail: 'Both sources state the absence of an independent supervisor report, so the illustrative score cannot close gate G-05.',
+    verifiedOn: '2026-11-29',
+  },
+  {
+    id: 'EV-021',
+    claim: 'The six placeholder filenames in the master directive were not shipped.',
+    state: 'blocked',
+    source: 'Master directive section 5 versus recovered pack inventory',
+    detail: '01_Pre_Job_Description.pdf and its five siblings do not appear in the shipped ZIP. The recovered omar-* and marian-* documents are equivalent demonstration exhibits, not those six named slots.',
+    verifiedOn: '2026-11-29',
+  },
 ];
 
 export const evidenceById = (id: string): EvidenceRef | undefined =>

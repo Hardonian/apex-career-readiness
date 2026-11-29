@@ -22,9 +22,9 @@ export const ZONES: Zone[] = [
     reality: 'current', accent: '#C8C2B6', position: [-6, -18],
     capabilities: [
       { label: 'Role pack and pre-interview preparation', state: 'verified', note: 'Live site exposes "Open role pack" at the briefing dock.' },
-      { label: 'Pre/post coaching journey', state: 'blocked', note: 'Workflow described; source documents and validated results are absent.' },
+      { label: 'Pre/post coaching journey', state: 'available-unvalidated', note: 'Omar and Marian document sets were recovered from the shipped pack; no validated outcome is claimed.' },
       { label: 'Faculty preparation environment', state: 'proposed', note: 'Proposed for pilot evaluation.' },
-      { label: 'International learner support', state: 'proposed', note: 'Mariam journey structured; source material outstanding.' },
+      { label: 'International learner support', state: 'available-unvalidated', note: 'Draft Arabic exchange recovered; bilingual review and HCT staging tests remain open.' },
     ],
     evidenceIds: ['EV-001', 'EV-007', 'EV-010'],
     question: 'What does a learner actually do?',
@@ -37,7 +37,7 @@ export const ZONES: Zone[] = [
     reality: 'current', accent: '#4FB8B0', position: [6, -18],
     capabilities: [
       { label: 'Film room with three recordings', state: 'verified', note: 'Observed on the live site: narrated rehearsal, illustrated archive, presentation cutaways.' },
-      { label: 'Original video files in this repository', state: 'blocked', note: 'Omitted from this app bundle; mirrored verbatim with SHA-256 hashes in Hardonian/hct-ametros-fieldwork (demonstration only, unvalidated).' },
+      { label: 'Original video files', state: 'verified', note: 'MP4, VTT captions, chapter maps and transcripts recovered and mirrored; this app links to the authoritative film room and re-encodes nothing.' },
       { label: 'Live adaptive API integration', state: 'blocked', note: 'No authorized API integration or credentials available.' },
       { label: 'Local scripted simulation', state: 'illustrative', note: 'Not implemented; scripted replies must never be presented as live AI.' },
     ],
@@ -52,7 +52,7 @@ export const ZONES: Zone[] = [
     reality: 'current', accent: '#8FA6B8', position: [18, -14],
     capabilities: [
       { label: 'Placement quay station', state: 'verified', note: 'Observed on the live site.' },
-      { label: 'Omar co-op debrief recording', state: 'available-unvalidated', note: 'Listed in the live film room; original file not retrieved.' },
+      { label: 'Omar co-op debrief recording', state: 'verified', note: 'omar.mp4 recovered with VTT captions, chapter markers and a full transcript; demonstration material only.' },
       { label: 'Sector scenarios beyond demonstrated material', state: 'illustrative', note: 'Future application, not a shipped scenario library.' },
     ],
     evidenceIds: ['EV-001', 'EV-008'],
