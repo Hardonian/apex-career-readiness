@@ -85,9 +85,9 @@ export const JOURNEYS: LearnerJourney[] = [
   {
     id: 'mariam',
     name: 'Mariam',
-    context: 'Illustrated archive journey referenced in the live film room alongside Ahmed. Structured here as a workflow only; no claim is made about documented outcomes.',
+    context: 'Illustrated archive journey referenced in the live film room alongside Ahmed (archive.mp4, mirrored in hct-ametros-fieldwork). Distinct from Marian Mansour, the fictional Dubai logistics rehearsal learner in the offline portable pack. Structured here as a workflow only; no claim is made about documented outcomes.',
     language: 'Source language to be confirmed',
-    source: 'Live film room listing "Ahmed & Mariam · Illustrated archive".',
+    source: 'Live film room & Fieldwork mirror listing "Ahmed & Mariam · Illustrated archive" (rehearsal pack separately adapts Marian Mansour).',
     stages: [
       {
         id: 'm1', step: 1, title: 'Context and role', state: 'available-unvalidated',

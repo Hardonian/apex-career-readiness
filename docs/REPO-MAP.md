@@ -35,3 +35,5 @@ python3 scripts/check-interconnect.py \
 ```
 
 The verifier checks local path presence, URL reachability, evidence-register corrections, checksum integrity of the mirror, and that no mirror scenario document has leaked into the private vault under a source-document name. It exits non-zero on any failure.
+
+See also `Hardonian/hct-ametros-fieldwork/docs/ECOSYSTEM_ARCHITECTURE.md` and `ECOSYSTEM.json` for the machine-readable media shard inventory (`EV-008`), persona crosswalk (`Omar Haddad` / `Marian Mansour` / `Mariam & Ahmed`), and adjacent Future Horizon reference repositories (`Cred-bridge`, `WorkWorld`, `workflow-pilot-evidence`, `Venture4ward`).

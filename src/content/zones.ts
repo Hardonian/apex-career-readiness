@@ -37,7 +37,7 @@ export const ZONES: Zone[] = [
     reality: 'current', accent: '#4FB8B0', position: [6, -18],
     capabilities: [
       { label: 'Film room with three recordings', state: 'verified', note: 'Observed on the live site: narrated rehearsal, illustrated archive, presentation cutaways.' },
-      { label: 'Original video files in this repository', state: 'blocked', note: 'Not retrieved; hosted experience is the authoritative source.' },
+      { label: 'Original video files in this repository', state: 'blocked', note: 'Omitted from this app bundle; mirrored verbatim with SHA-256 hashes in Hardonian/hct-ametros-fieldwork (demonstration only, unvalidated).' },
       { label: 'Live adaptive API integration', state: 'blocked', note: 'No authorized API integration or credentials available.' },
       { label: 'Local scripted simulation', state: 'illustrative', note: 'Not implemented; scripted replies must never be presented as live AI.' },
     ],

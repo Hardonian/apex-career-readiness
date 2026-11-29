@@ -2,7 +2,7 @@ import { EVIDENCE, isCurrent } from '../content/evidence';
 import { ZONES } from '../content/zones';
 import { DECISION, STRATEGIC_QUESTIONS, PATHWAYS, EXPANSION_MARKETS, INTEGRATION_LAYERS } from '../content/strategy';
 import { GATE_BASELINE } from '../content/gates';
-import { REPOS } from '../content/repos';
+import { REPOS, ADJACENT_REPOS } from '../content/repos';
 import { DO_NOT_SAY, PRESENTER_OPENING, TALKING_POINTS } from '../content/presenter';
 import type { ModeId, Reality, ZoneId } from '../content/types';
 import type { CommercialInputs, ScenarioId } from '../lib/commercial';
@@ -171,6 +171,7 @@ function Demo({
         <a href={LIVE + '/campus/#cinema'} target="_blank" rel="noreferrer">Film room · authentic recordings ↗</a>
         <a href={LIVE + '/campus/files/Fieldwork-Presentation.zip'} target="_blank" rel="noreferrer">Portable presentation ZIP ↗</a>
         <a href={LIVE + '/workspace'} target="_blank" rel="noreferrer">Pilot readiness workspace ↗</a>
+        <a href="https://github.com/Hardonian/hct-ametros-fieldwork" target="_blank" rel="noreferrer">Source mirror &amp; rehearsal pack ↗</a>
       </div>
       <div className="notice">
         <strong>Use the authentic footage.</strong> Recordings are hosted on the live site. This repository does not copy, re-encode or
@@ -208,7 +209,7 @@ function EvidenceRegister({ reality }: { reality: Reality }) {
   );
 }
 
-function SourceRepositories() {
+function SourceRepositories({ reality }: { reality: Reality }) {
   return (
     <section className="work-panel">
       <div className="work-panel__head">
@@ -227,6 +228,29 @@ function SourceRepositories() {
           </article>
         ))}
       </div>
+      {reality === 'horizon' && (
+        <>
+          <div className="work-panel__head subhead">
+            <div>
+              <span className="eyebrow">Future horizon only</span>
+              <h2>Adjacent reference repositories (not current HCT pilot)</h2>
+            </div>
+          </div>
+          <div className="qa-grid">
+            {ADJACENT_REPOS.map((r) => (
+              <article className="qa-card" key={r.id}>
+                <h3>{r.name}</h3>
+                <p>{r.role}</p>
+                <div className="qa-card__refs">
+                  <span>{r.visibility}</span>
+                  <span>{r.note}</span>
+                </div>
+                {r.url && <a className="outline-link" href={r.url} target="_blank" rel="noreferrer">Open repository ↗</a>}
+              </article>
+            ))}
+          </div>
+        </>
+      )}
     </section>
   );
 }
@@ -253,7 +277,7 @@ function Technical({ reality }: { reality: Reality }) {
       </section>
       <GateBoard />
       <EvidenceRegister reality={reality} />
-      <SourceRepositories />
+      <SourceRepositories reality={reality} />
     </>
   );
 }

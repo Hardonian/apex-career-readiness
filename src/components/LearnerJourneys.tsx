@@ -77,7 +77,11 @@ export function LearnerJourneys() {
 
       <div className="link-row">
         <a href="https://hct-ametros-readiness.hardonia.chatgpt.site/campus/#cinema" target="_blank" rel="noreferrer">Open authentic film room ↗</a>
+        <a href="https://github.com/Hardonian/hct-ametros-fieldwork" target="_blank" rel="noreferrer">Open Fieldwork mirror &amp; fictional rehearsal pack ↗</a>
       </div>
+      <p className="assumption-note">
+        Fictional Omar Haddad and Marian Mansour PDFs in <code>hct-ametros-fieldwork</code> are public demonstration exhibits only and do not satisfy <code>DOC-01</code>–<code>DOC-06</code> in the private vault.
+      </p>
     </section>
   );
 }

@@ -5,7 +5,7 @@ import { ZONES } from '../content/zones';
 import { JOURNEYS, DOCUMENTS, VAULT_RECEIPT } from '../content/learners';
 import { PATHWAYS } from '../content/strategy';
 import { MODES } from '../content/modes';
-import { REPOS } from '../content/repos';
+import { REPOS, ADJACENT_REPOS } from '../content/repos';
 import { PRESENTER_OPENING, TALKING_POINTS, DO_NOT_SAY } from '../content/presenter';
 
 describe('evidence integrity', () => {
@@ -73,6 +73,12 @@ describe('evidence integrity', () => {
     expect(REPOS).toHaveLength(3);
     expect(REPOS.filter((r) => r.visibility === 'public' && r.url !== null)).toHaveLength(2);
     expect(REPOS.find((r) => r.id === 'vault')?.url).toBeNull();
+  });
+
+  it('keeps adjacent Hardonian reference repositories in horizon-only illustrative state without leaking private URLs', () => {
+    expect(ADJACENT_REPOS.length).toBeGreaterThanOrEqual(4);
+    expect(ADJACENT_REPOS.every((r) => r.reality === 'horizon' && r.state === 'illustrative')).toBe(true);
+    expect(ADJACENT_REPOS.filter((r) => r.visibility === 'private').every((r) => r.url === null)).toBe(true);
   });
 
   it('separates current-reality states from horizon-only states consistently', () => {
