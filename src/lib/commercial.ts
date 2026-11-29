@@ -33,42 +33,52 @@ export interface CommercialResult {
   yearTwoNetRevenue: number;
 }
 
-const clampRate = (n: number) => Math.min(1, Math.max(0, n));
+const clampRate = (n: number): number => (Number.isFinite(n) ? Math.min(1, Math.max(0, n)) : 0);
+const nonNeg = (n: number): number => (Number.isFinite(n) ? Math.max(0, n) : 0);
 
 export function calculate(input: CommercialInputs): CommercialResult {
+  const institutions = nonNeg(input.institutions);
+  const eligiblePerInstitution = nonNeg(input.eligiblePerInstitution);
   const adoption = clampRate(input.adoptionRate);
   const active = clampRate(input.activeRate);
+  const revenuePerActiveLearner = nonNeg(input.revenuePerActiveLearner);
+  const licensePerInstitution = nonNeg(input.licensePerInstitution);
   const share = clampRate(input.partnerRevenueShare);
+  const implementationPerInstitution = nonNeg(input.implementationPerInstitution);
+  const supportPerActiveLearner = nonNeg(input.supportPerActiveLearner);
+  const localizationCost = nonNeg(input.localizationCost);
+  const infrastructureCost = nonNeg(input.infrastructureCost);
   const renewal = clampRate(input.renewalRate);
 
-  const eligibleLearners = input.institutions * input.eligiblePerInstitution;
+  const eligibleLearners = institutions * eligiblePerInstitution;
   const adoptedLearners = eligibleLearners * adoption;
   const activeLearners = adoptedLearners * active;
 
-  const learnerRevenue = activeLearners * input.revenuePerActiveLearner;
-  const licenseRevenue = input.institutions * input.licensePerInstitution;
+  const learnerRevenue = activeLearners * revenuePerActiveLearner;
+  const licenseRevenue = institutions * licensePerInstitution;
   const grossRevenue = learnerRevenue + licenseRevenue;
   const partnerRevenue = grossRevenue * share;
   const netRevenue = grossRevenue - partnerRevenue;
 
-  const implementationCost = input.institutions * input.implementationPerInstitution;
-  const supportCost = activeLearners * input.supportPerActiveLearner;
-  const totalCost = implementationCost + supportCost + input.localizationCost + input.infrastructureCost;
+  const implementationCost = institutions * implementationPerInstitution;
+  const supportCost = activeLearners * supportPerActiveLearner;
+  const totalCost = implementationCost + supportCost + localizationCost + infrastructureCost;
 
   const contributionMargin = netRevenue - totalCost;
   const marginPct = grossRevenue > 0 ? contributionMargin / grossRevenue : 0;
 
-  const pilotCost = input.implementationPerInstitution + input.supportPerActiveLearner * 1 + input.localizationCost;
+  const singleInstitutionActive = eligiblePerInstitution * adoption * active;
+  const pilotCost = implementationPerInstitution + singleInstitutionActive * supportPerActiveLearner + localizationCost;
   const costPerActiveLearner = activeLearners > 0 ? totalCost / activeLearners : null;
 
   const perInstitutionNet =
-    input.eligiblePerInstitution * adoption * active * input.revenuePerActiveLearner * (1 - share) +
-    input.licensePerInstitution * (1 - share);
+    eligiblePerInstitution * adoption * active * revenuePerActiveLearner * (1 - share) +
+    licensePerInstitution * (1 - share);
   const perInstitutionCost =
-    input.eligiblePerInstitution * adoption * active * input.supportPerActiveLearner +
-    input.implementationPerInstitution;
+    eligiblePerInstitution * adoption * active * supportPerActiveLearner +
+    implementationPerInstitution;
   const contributionPerInstitution = perInstitutionNet - perInstitutionCost;
-  const fixedCost = input.localizationCost + input.infrastructureCost;
+  const fixedCost = localizationCost + infrastructureCost;
   const breakEvenInstitutions =
     contributionPerInstitution > 0 ? Math.ceil(fixedCost / contributionPerInstitution) : null;
 
@@ -92,7 +102,6 @@ export function calculate(input: CommercialInputs): CommercialResult {
     yearTwoNetRevenue: netRevenue * renewal,
   };
 }
-
 
 export const ASSUMPTION_NOTE =
   'All inputs are editable assumptions, not verified market research. No commercial term in the source materials is confirmed.';
@@ -148,6 +157,18 @@ export const SCENARIOS: Record<ScenarioId, CommercialInputs> = {
   },
 };
 
+export function matchesScenario(inputs: CommercialInputs, target: CommercialInputs): boolean {
+  return (Object.keys(target) as (keyof CommercialInputs)[]).every((k) => inputs[k] === target[k]);
+}
+
+export function detectScenario(inputs: CommercialInputs): ScenarioId | 'unresolved' | 'custom' {
+  if (matchesScenario(inputs, BASE_INPUTS)) return 'unresolved';
+  for (const id of Object.keys(SCENARIOS) as ScenarioId[]) {
+    if (matchesScenario(inputs, SCENARIOS[id])) return id;
+  }
+  return 'custom';
+}
+
 export const FORMULAS: { label: string; expression: string }[] = [
   { label: 'Eligible learners', expression: 'institutions × eligible_per_institution' },
   { label: 'Adopted learners', expression: 'eligible × adoption_rate' },
@@ -160,5 +181,6 @@ export const FORMULAS: { label: string; expression: string }[] = [
   { label: 'Total cost', expression: 'implementation + support + localisation + infrastructure' },
   { label: 'Contribution margin', expression: 'net_revenue − total_cost' },
   { label: 'Cost per active learner', expression: 'total_cost ÷ active_learners' },
+  { label: 'Pilot cost (1 institution)', expression: 'implementation_per_institution + (eligible_per_institution × adoption_rate × active_rate × support_per_active_learner) + localisation' },
   { label: 'Break-even institutions', expression: 'fixed_cost ÷ (net_revenue_per_institution − cost_per_institution), rounded up' },
 ];

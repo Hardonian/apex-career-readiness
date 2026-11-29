@@ -7,13 +7,32 @@ import { Workbench } from './components/Workbench';
 import { MODES } from './content/modes';
 import { GATE_BASELINE } from './content/gates';
 import { EVIDENCE } from './content/evidence';
+import { ZONES } from './content/zones';
+import { VAULT_RECEIPT } from './content/learners';
 import { SCENARIOS, type CommercialInputs, type ScenarioId } from './lib/commercial';
 import type { ModeId, Reality, ZoneId } from './content/types';
 
+const VALID_MODES = new Set<ModeId>(MODES.map((m) => m.id));
+const VALID_ZONES = new Set<ZoneId>(ZONES.map((z) => z.id));
+
+function readInitialState(): { mode: ModeId; reality: Reality; zone: ZoneId } {
+  if (typeof window === 'undefined') return { mode: 'executive', reality: 'current', zone: 'arrival' };
+  const params = new URLSearchParams(window.location.search);
+  const rawMode = params.get('mode') as ModeId | null;
+  const rawReality = params.get('reality') as Reality | null;
+  const rawZone = params.get('zone') as ZoneId | null;
+  const reality: Reality = rawReality === 'horizon' ? 'horizon' : 'current';
+  const mode: ModeId = rawMode && VALID_MODES.has(rawMode) ? rawMode : 'executive';
+  let zone: ZoneId = rawZone && VALID_ZONES.has(rawZone) ? rawZone : 'arrival';
+  if (reality === 'current' && zone === 'future') zone = 'arrival';
+  return { mode, reality, zone };
+}
+
 export function App() {
-  const [mode, setMode] = useState<ModeId>('executive');
-  const [reality, setReality] = useState<Reality>('current');
-  const [activeZone, setActiveZone] = useState<ZoneId>('arrival');
+  const initial = readInitialState();
+  const [mode, setMode] = useState<ModeId>(initial.mode);
+  const [reality, setReality] = useState<Reality>(initial.reality);
+  const [activeZone, setActiveZone] = useState<ZoneId>(initial.zone);
   const [reducedMotion, setReducedMotion] = useState(() =>
     typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
   const [quality, setQuality] = useState<'high' | 'low'>('high');
@@ -26,6 +45,51 @@ export function App() {
   useEffect(() => {
     if (!webglReady) setTextMode(true);
   }, [webglReady]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    params.set('mode', mode);
+    params.set('reality', reality);
+    params.set('zone', activeZone);
+    const nextUrl = `${window.location.pathname}?${params.toString()}${window.location.hash}`;
+    window.history.replaceState(null, '', nextUrl);
+  }, [mode, reality, activeZone]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      const idx = Number(e.key);
+      if (idx >= 1 && idx <= ZONES.length) {
+        const target = ZONES[idx - 1];
+        if (reality === 'current' && target.reality === 'horizon') return;
+        setActiveZone(target.id);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [reality]);
+
+  const handleReality = (next: Reality) => {
+    setReality(next);
+    if (next === 'current' && activeZone === 'future') {
+      setActiveZone('arrival');
+    }
+  };
+
+  const handleMode = (next: ModeId) => {
+    setMode(next);
+    if (next === 'future' && reality === 'horizon') {
+      setActiveZone('future');
+    }
+  };
+
+  const handleReset = () => {
+    setActiveZone('arrival');
+    setResetToken((n) => n + 1);
+  };
 
   const handleScenario = (s: ScenarioId) => {
     setScenario(s);
@@ -40,16 +104,16 @@ export function App() {
       <a className="skip-link" href="#workbench">Skip to content</a>
       <TopBar
         mode={mode} reality={reality} reducedMotion={reducedMotion} textMode={textMode} quality={quality}
-        onMode={setMode} onReality={setReality}
+        onMode={handleMode} onReality={handleReality}
         onReducedMotion={() => setReducedMotion((v) => !v)}
         onTextMode={() => setTextMode((v) => !v)}
         onQuality={() => setQuality((q) => (q === 'high' ? 'low' : 'high'))}
-        onReset={() => setResetToken((n) => n + 1)}
+        onReset={handleReset}
       />
 
       <main className="stage">
         {textMode || !webglReady ? (
-          <TextFallback reality={reality} onSelect={setActiveZone} />
+          <TextFallback activeZone={activeZone} reality={reality} onSelect={setActiveZone} />
         ) : (
           <>
             <div className="stage__world">
@@ -61,7 +125,7 @@ export function App() {
               </Suspense>
               <div className="world-caption">
                 <span className="eyebrow">Campus · {modeLabel}</span>
-                <p>Drag to orbit · scroll to zoom · arrow keys rotate · click a marker to open a zone</p>
+                <p>Drag to orbit · scroll to zoom · keys 1–6 jump stations · click building or marker to open zone</p>
               </div>
             </div>
             <ZonePanel zoneId={activeZone} reality={reality} onSelect={setActiveZone} />
@@ -75,15 +139,16 @@ export function App() {
           <p>{MODES.find((m) => m.id === mode)?.purpose}</p>
         </div>
         <Workbench
-          mode={mode} reality={reality} inputs={inputs} scenario={scenario}
-          onInputs={setInputs} onScenario={handleScenario}
+          mode={mode} reality={reality} activeZone={activeZone} inputs={inputs} scenario={scenario}
+          onInputs={setInputs} onScenario={handleScenario} onSelectZone={setActiveZone} onReality={handleReality}
         />
       </div>
 
       <footer className="statusbar">
-        <span>APEX · v0.1.0</span>
+        <span>APEX · v0.2.0</span>
         <span>Pilot gates <strong>{GATE_BASELINE.verified}/{GATE_BASELINE.total}</strong> verified</span>
         <span>Evidence records <strong>{GATE_BASELINE.recordsVerified}/{GATE_BASELINE.recordsTotal}</strong> verified</span>
+        <span>Vault PDFs <strong>{VAULT_RECEIPT.present}/{VAULT_RECEIPT.required}</strong> present</span>
         <span>Register states <strong>{verifiedEvidence}/{EVIDENCE.length}</strong> verified in this build</span>
         <span>Baseline {GATE_BASELINE.asOf} · production readiness not assessed</span>
       </footer>

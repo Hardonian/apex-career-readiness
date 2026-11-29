@@ -26,10 +26,15 @@ src/tests/     integrity and calculation tests.
 ## Runtime behaviour
 
 - Camera: constrained spherical orbit with damped interpolation, wheel zoom, arrow keys, plus/minus zoom.
-- Picking: raycaster against zone groups; hover changes emissive intensity; markers are real focusable buttons.
+- Picking: raycaster against visible zone groups (hover highlights, click selects zone); markers are real focusable buttons.
+- Keyboard & deep-links: keys `1`–`6` jump stations; `?mode=...&reality=...&zone=...` URL parameters stay synchronized via `history.replaceState`.
 - Reduced motion disables interpolation and idle rotation; graphics toggle disables shadows and caps DPR at 1.
-- WebGL creation is caught; failure switches to the equivalent text view. Text mode is always user-selectable.
+- WebGL creation is caught; failure switches to the equivalent text view. Text mode is always user-selectable and filters by `isCurrent` identically to 3D mode.
 - Core interaction is keyboard operable; a skip link targets the workbench.
+
+## Cross-repo evidence receipt architecture
+
+Source PDFs (`DOC-01`–`DOC-06`) live exclusively in the private companion repository `Hardonian/apex-readiness-evidence`. `scripts/sync-evidence-receipt.mjs` validates an incoming `verification.json` against a strict key allowlist (rejecting any text or learner PII fields) and writes `src/content/vaultVerification.json`, which drives `DOCUMENTS` and `VAULT_RECEIPT` in `src/content/learners.ts`.
 
 ## Deployment and rollback
 

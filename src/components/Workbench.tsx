@@ -1,8 +1,9 @@
-import { EVIDENCE, STATE_LABEL, isCurrent } from '../content/evidence';
+import { EVIDENCE, isCurrent } from '../content/evidence';
 import { ZONES } from '../content/zones';
 import { DECISION, STRATEGIC_QUESTIONS, PATHWAYS, EXPANSION_MARKETS, INTEGRATION_LAYERS } from '../content/strategy';
 import { GATE_BASELINE } from '../content/gates';
-import type { ModeId, Reality } from '../content/types';
+import { DO_NOT_SAY, PRESENTER_OPENING, TALKING_POINTS } from '../content/presenter';
+import type { ModeId, Reality, ZoneId } from '../content/types';
 import type { CommercialInputs, ScenarioId } from '../lib/commercial';
 import { CommercialSimulator } from './CommercialSimulator';
 import { GateBoard } from './GateBoard';
@@ -14,13 +15,16 @@ const LIVE = 'https://hct-ametros-readiness.hardonia.chatgpt.site';
 interface Props {
   mode: ModeId;
   reality: Reality;
+  activeZone: ZoneId;
   inputs: CommercialInputs;
   scenario: ScenarioId;
   onInputs: (i: CommercialInputs) => void;
   onScenario: (s: ScenarioId) => void;
+  onSelectZone: (z: ZoneId) => void;
+  onReality: (r: Reality) => void;
 }
 
-function Executive({ reality, inputs, scenario, onInputs, onScenario }: Omit<Props, 'mode'>) {
+function Executive({ reality, inputs, scenario, onInputs, onScenario }: Pick<Props, 'reality' | 'inputs' | 'scenario' | 'onInputs' | 'onScenario'>) {
   return (
     <>
       <section className="work-panel decision-panel">
@@ -82,21 +86,86 @@ function Executive({ reality, inputs, scenario, onInputs, onScenario }: Omit<Pro
   );
 }
 
-function Demo() {
+function Demo({
+  activeZone,
+  reality,
+  onSelectZone,
+  onReality,
+}: {
+  activeZone: ZoneId;
+  reality: Reality;
+  onSelectZone: (z: ZoneId) => void;
+  onReality: (r: Reality) => void;
+}) {
+  const availableStations = ZONES.filter((z) => reality === 'horizon' || z.reality !== 'horizon');
+  const currentIdx = Math.max(0, availableStations.findIndex((z) => z.id === activeZone));
+  const activeStation = availableStations[currentIdx] ?? availableStations[0];
+
+  const stepStation = (delta: number) => {
+    const nextIdx = (currentIdx + delta + availableStations.length) % availableStations.length;
+    onSelectZone(availableStations[nextIdx].id);
+  };
+
+  const focusStation = (zId: ZoneId, zReality: Reality) => {
+    if (zReality === 'horizon' && reality === 'current') {
+      onReality('horizon');
+    }
+    onSelectZone(zId);
+  };
+
   return (
     <section className="work-panel">
       <div className="work-panel__head">
-        <div><span className="eyebrow">Presenter-led route</span><h2>Six verified stations</h2></div>
-        <a className="outline-link" href={LIVE + '/campus/'} target="_blank" rel="noreferrer">Open live campus ↗</a>
+        <div>
+          <span className="eyebrow">Presenter-led route · interactive</span>
+          <h2>Six stations ({String(activeStation.index).padStart(2, '0')} · {activeStation.station})</h2>
+        </div>
+        <div className="demo-controls">
+          <button type="button" className="mini-control" onClick={() => stepStation(-1)}>← Previous station</button>
+          <button type="button" className="mini-control" onClick={() => stepStation(1)}>Next station →</button>
+          <a className="outline-link" href={LIVE + '/campus/'} target="_blank" rel="noreferrer">Open live campus ↗</a>
+        </div>
       </div>
+
       <ol className="station-route">
-        {ZONES.map((z) => (
-          <li key={z.id}>
-            <span className="station-route__num">{String(z.index).padStart(2, '0')}</span>
-            <div><strong>{z.station}</strong><p>{z.summary}</p></div>
-          </li>
-        ))}
+        {ZONES.map((z) => {
+          const isActive = z.id === activeZone;
+          const isHorizonStation = z.reality === 'horizon';
+          return (
+            <li key={z.id} className={`${isActive ? 'is-active' : ''}${isHorizonStation ? ' is-horizon' : ''}`}>
+              <button type="button" className="station-route__btn" onClick={() => focusStation(z.id, z.reality)}>
+                <span className="station-route__num">{String(z.index).padStart(2, '0')}</span>
+                <div>
+                  <div className="station-route__title">
+                    <strong>{z.station}</strong>
+                    {isHorizonStation && <span className="horizon-pill">Horizon</span>}
+                  </div>
+                  <p>{z.summary}</p>
+                </div>
+              </button>
+            </li>
+          );
+        })}
       </ol>
+
+      <details className="disclosure" open>
+        <summary>Presenter cue card &amp; guardrails</summary>
+        <div className="presenter-grid">
+          <div>
+            <h4>Opening (60 seconds)</h4>
+            <p>{PRESENTER_OPENING}</p>
+          </div>
+          <div>
+            <h4>Talking points</h4>
+            <ul>{TALKING_POINTS.map((pt) => <li key={pt}>{pt}</li>)}</ul>
+          </div>
+          <div>
+            <h4>What not to say</h4>
+            <ul>{DO_NOT_SAY.map((pt) => <li key={pt}>{pt}</li>)}</ul>
+          </div>
+        </div>
+      </details>
+
       <div className="demo-links">
         <a href={LIVE + '/campus/#cinema'} target="_blank" rel="noreferrer">Film room · authentic recordings ↗</a>
         <a href={LIVE + '/campus/files/Fieldwork-Presentation.zip'} target="_blank" rel="noreferrer">Portable presentation ZIP ↗</a>
@@ -111,17 +180,18 @@ function Demo() {
 }
 
 function EvidenceRegister({ reality }: { reality: Reality }) {
+  const visible = EVIDENCE.filter((e) => reality === 'horizon' || isCurrent(e.state));
   return (
     <section className="work-panel">
       <div className="work-panel__head">
         <div><span className="eyebrow">Source integrity</span><h2>Evidence register</h2></div>
-        <span className="count-block"><strong>{EVIDENCE.length}</strong><span>records</span></span>
+        <span className="count-block"><strong>{visible.length}</strong><span>records shown</span></span>
       </div>
       <div className="table-wrap">
         <table className="evidence-table">
           <thead><tr><th>ID</th><th>State</th><th>Claim</th><th>Source</th><th>Detail</th></tr></thead>
           <tbody>
-            {EVIDENCE.filter((e) => reality === 'horizon' || isCurrent(e.state)).map((e) => (
+            {visible.map((e) => (
               <tr key={e.id}>
                 <td><code>{e.id}</code></td>
                 <td><EvidenceBadge state={e.state} compact /></td>
@@ -196,7 +266,7 @@ function Future({ reality }: { reality: Reality }) {
 export function Workbench(p: Props) {
   switch (p.mode) {
     case 'executive': return <Executive {...p} />;
-    case 'demo': return <Demo />;
+    case 'demo': return <Demo activeZone={p.activeZone} reality={p.reality} onSelectZone={p.onSelectZone} onReality={p.onReality} />;
     case 'explore': return <><EvidenceRegister reality={p.reality} /><GateBoard /></>;
     case 'technical': return <Technical reality={p.reality} />;
     case 'learner': return <LearnerJourneys />;

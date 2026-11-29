@@ -1,4 +1,4 @@
-import { DOCUMENTS, JOURNEYS } from '../content/learners';
+import { DOCUMENTS, JOURNEYS, VAULT_RECEIPT } from '../content/learners';
 import { evidenceById } from '../content/evidence';
 import { EvidenceBadge } from './EvidenceBadge';
 
@@ -10,20 +10,37 @@ export function LearnerJourneys() {
           <span className="eyebrow">Authentic learner journeys</span>
           <h2>Preparation → coaching → outcome</h2>
         </div>
+        <div className="count-block">
+          <strong>{VAULT_RECEIPT.present} / {VAULT_RECEIPT.required}</strong>
+          <span>in private vault</span>
+        </div>
       </div>
       <div className="notice notice--warn">
         <strong>No scores are displayed.</strong> The originating request asked for a competency score, but no approved rubric,
         calibration result or source document is available. Every assessment step is therefore shown as source-required rather
         than inventing a percentage.
       </div>
+      <div className="vault-strip">
+        <span>Private vault: <code>{VAULT_RECEIPT.repo}</code></span>
+        <span>Receipt: <code>{VAULT_RECEIPT.verifiedAt.slice(0, 10)}</code></span>
+        <span>Zero-PII boundary: hashes only · {VAULT_RECEIPT.note}</span>
+      </div>
 
       <div className="doc-grid">
         {DOCUMENTS.map((d) => (
-          <div className="doc-slot" key={d.file}>
-            <span className="doc-slot__status">Source required</span>
+          <div className={`doc-slot${d.vaultStatus === 'present' ? ' is-present' : ''}`} key={d.file}>
+            <div className="doc-slot__top">
+              <span className="doc-slot__id">{d.id}</span>
+              <span className="doc-slot__status">
+                {d.vaultStatus === 'present' ? 'Present in vault' : d.vaultStatus === 'missing' ? 'Source required' : d.vaultStatus}
+              </span>
+            </div>
             <strong>{d.label}</strong>
             <code>{d.file}</code>
             <p>{d.use}</p>
+            <span className="doc-slot__hash">
+              {d.sha256 ? `SHA-256 ${d.sha256.slice(0, 12)}…${d.hashLocked ? ' · locked' : ''}` : 'SHA-256: awaiting source PDF'}
+            </span>
           </div>
         ))}
       </div>

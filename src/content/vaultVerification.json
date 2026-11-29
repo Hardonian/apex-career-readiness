@@ -1,0 +1,64 @@
+{
+  "project": "APEX / HCT x Ametros career readiness",
+  "verified_at": "2026-11-29T02:17:57.633972+00:00",
+  "present": 0,
+  "required": 6,
+  "unexpected_files": [],
+  "documents": [
+    {
+      "id": "DOC-01",
+      "file": "01_Pre_Job_Description.pdf",
+      "status": "missing",
+      "bytes": null,
+      "sha256": null,
+      "modified": null,
+      "hash_locked": false
+    },
+    {
+      "id": "DOC-02",
+      "file": "02_Pre_Resume.pdf",
+      "status": "missing",
+      "bytes": null,
+      "sha256": null,
+      "modified": null,
+      "hash_locked": false
+    },
+    {
+      "id": "DOC-03",
+      "file": "03_Post_Resume.pdf",
+      "status": "missing",
+      "bytes": null,
+      "sha256": null,
+      "modified": null,
+      "hash_locked": false
+    },
+    {
+      "id": "DOC-04",
+      "file": "04_Post_Placement_Report.pdf",
+      "status": "missing",
+      "bytes": null,
+      "sha256": null,
+      "modified": null,
+      "hash_locked": false
+    },
+    {
+      "id": "DOC-05",
+      "file": "05_Presenter_Cue_Card.pdf",
+      "status": "missing",
+      "bytes": null,
+      "sha256": null,
+      "modified": null,
+      "hash_locked": false
+    },
+    {
+      "id": "DOC-06",
+      "file": "06_Facilitator_Run_Sheet.pdf",
+      "status": "missing",
+      "bytes": null,
+      "sha256": null,
+      "modified": null,
+      "hash_locked": false
+    }
+  ],
+  "note": "Presence and hash only. Does not establish assessment validity or pass pilot gate G-05."
+}

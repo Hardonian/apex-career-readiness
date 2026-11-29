@@ -15,17 +15,26 @@ This repository is the IDE-first source of truth for an experience that currentl
 - No competency score, improvement percentage or assessment result is invented.
 - No live Yuta API integration or credentials are present. Recorded material is labelled as demonstration.
 - No commercial figure is presented as verified market research. Every model input is an explicit, editable assumption.
-- No source PDF is bundled. The six named documents are tracked as required sources in `src/content/evidence.ts`.
+- No source PDF is bundled. The six named documents (`DOC-01`–`DOC-06`) live in the private companion vault [`Hardonian/apex-readiness-evidence`](https://github.com/Hardonian/apex-readiness-evidence) and are reflected here strictly via a zero-PII SHA-256 receipt (`src/content/vaultVerification.json`).
 
 ## Run locally
 
 ```bash
 npm install
 npm run dev        # http://localhost:5173
+npm run sync:evidence -- --verify
 npm run typecheck
 npm test
 npm run build
 ```
+
+When approved source PDFs are verified in `Hardonian/apex-readiness-evidence`, sync only the generated `verification.json` receipt (never PDFs or PII):
+
+```bash
+npm run sync:evidence -- ../apex-readiness-evidence/verification.json
+```
+
+URL deep-linking is supported via `?mode=<executive|demo|explore|technical|learner|future>&reality=<current|horizon>&zone=<arrival|learner|yuta-lab|workplace|enterprise|future>`. Keys `1`–`6` jump directly between campus stations.
 
 ## Architecture
 

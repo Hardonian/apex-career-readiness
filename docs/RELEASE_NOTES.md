@@ -1,5 +1,13 @@
 # Release notes
 
+## v0.2.0 — vault receipt bridge, gate DAG analysis & security upgrade
+
+- **Security & toolchain upgrade**: Upgraded to `vite` 8.4, `@vitejs/plugin-react` 6.3, and `vitest` 5.1 on Node 22, eliminating all 6 npm audit vulnerabilities (`tinypool`, `@vitest/mocker`, `esbuild`, `vite`) and resolving Dependabot CI resolution errors. Added `npm audit` and vault receipt verification to CI plus an opt-in manual GitHub Pages deploy workflow.
+- **Cross-repo zero-PII vault bridge**: Added `scripts/sync-evidence-receipt.mjs` and `src/content/vaultVerification.json` paired with `Hardonian/apex-readiness-evidence` (upgraded with `--lock`, `--check-manifest`, `%PDF-` validation, unexpected-file detection, unit tests, `GATE_EVIDENCE_PROTOCOL.md`, and CI).
+- **Gate dependency DAG & readiness export**: Added `src/lib/gates.ts` computing transitive downstream blockers (`G-02` transitively gates all 8 remaining gates), dependency filters, and one-click Markdown readiness brief copy/download in `GateBoard`.
+- **Commercial simulator accuracy**: Fixed single-institution `pilotCost` calculation to scale by 1-institution active learners, clamped negative/`NaN` inputs, exposed per-field input steps, added an `unresolved (0)` baseline preset, and tracked custom edits.
+- **3D picking, reality sync & presenter controls**: Added direct 3D building click-picking in `scene.ts`, prevented `ZonePanel` and `TextFallback` from leaking hidden Horizon items in Current Reality, fixed `TextFallback` `isCurrent` parity, added interactive station stepping & presenter guardrails in `Demo` mode, and added `?mode=&reality=&zone=` URL deep-linking plus `1`–`6` station shortcuts.
+
 ## v0.1.0 — initial repository release
 
 - Recovered and preserved the verified structure of the live Fieldwork artifact: six stations, film room, facilitator materials and pilot workspace.
