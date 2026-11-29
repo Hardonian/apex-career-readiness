@@ -17,6 +17,7 @@ import { STRATEGIC_QUESTIONS, DECISION, PATHWAYS, EXPANSION_MARKETS, INTEGRATION
 import { REPOS, ADJACENT_REPOS } from './repos';
 import { FILM_ROOM_MEDIA } from './media';
 import { PILOT_MILESTONES, CONTINUATION_CRITERIA, TIMED_RUN_SHEET, DECISION_OUTCOMES } from './pilotPlaybook';
+import { PILLAR_MILESTONES, GTM_PHASES, STAKEHOLDER_MATRIX } from './gtm';
 import { PRESENTER_OPENING, TALKING_POINTS, DO_NOT_SAY } from './presenter';
 import { ROLE_PACKS } from './rolePacks';
 import {
@@ -67,6 +68,11 @@ export const APEX_CONTENT = {
     continuationCriteria: CONTINUATION_CRITERIA,
     timedRunSheet: TIMED_RUN_SHEET,
     decisionOutcomes: DECISION_OUTCOMES,
+  },
+  gtm: {
+    milestones: PILLAR_MILESTONES,
+    phases: GTM_PHASES,
+    stakeholders: STAKEHOLDER_MATRIX,
   },
   presenter: { opening: PRESENTER_OPENING, talkingPoints: TALKING_POINTS, doNotSay: DO_NOT_SAY },
   rolePacks: ROLE_PACKS,

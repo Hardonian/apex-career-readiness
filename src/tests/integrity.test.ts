@@ -8,6 +8,7 @@ import { PATHWAYS } from '../content/strategy';
 import { MODES } from '../content/modes';
 import { REPOS, ADJACENT_REPOS } from '../content/repos';
 import { PRESENTER_OPENING, TALKING_POINTS, DO_NOT_SAY } from '../content/presenter';
+import { PILLAR_MILESTONES, GTM_PHASES, STAKEHOLDER_MATRIX } from '../content/gtm';
 import { FILM_ROOM_MEDIA } from '../content/media';
 import { ROLE_PACKS } from '../content/rolePacks';
 import { getEvidenceUsage } from '../lib/evidenceGraph';
@@ -164,6 +165,23 @@ describe('recovered shipped-pack facts', () => {
 
     const mariamStage1 = JOURNEYS.find((j) => j.id === 'mariam')?.stages[0];
     expect(mariamStage1?.description).toContain('Fieldwork mirror');
+  });
+
+  it('covers all six program pillars and keeps GTM phases proposed without invented scores', () => {
+    expect(PILLAR_MILESTONES.map((m) => m.pillar)).toEqual([
+      'Technical',
+      'Strategy',
+      'Content',
+      'Design',
+      'Infra',
+      'GTM',
+    ]);
+    PILLAR_MILESTONES.forEach((m) =>
+      m.evidenceIds.forEach((id) => expect(evidenceById(id), `${m.id} -> ${id}`).toBeDefined()),
+    );
+    expect(GTM_PHASES.every((p) => p.state === 'proposed')).toBe(true);
+    expect(STAKEHOLDER_MATRIX.length).toBeGreaterThanOrEqual(5);
+    expect(JSON.stringify({ GTM_PHASES, STAKEHOLDER_MATRIX })).not.toMatch(/score\s*[:=]\s*\d/i);
   });
 });
 

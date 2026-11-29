@@ -7,6 +7,7 @@ import { REPOS, ADJACENT_REPOS } from '../content/repos';
 import { DO_NOT_SAY, PRESENTER_OPENING, TALKING_POINTS } from '../content/presenter';
 import { FILM_ROOM_MEDIA } from '../content/media';
 import { CONTINUATION_CRITERIA, PILOT_MILESTONES, TIMED_RUN_SHEET } from '../content/pilotPlaybook';
+import { GTM_PHASES, PILLAR_MILESTONES, STAKEHOLDER_MATRIX } from '../content/gtm';
 import type { ModeId, Reality, ZoneId } from '../content/types';
 import type { CommercialInputs, ScenarioId } from '../lib/commercial';
 import type { AvatarPersona, BoardHudSummary } from '../lib/kpis';
@@ -140,6 +141,70 @@ function Executive({
               <p>{c.detail}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="work-panel">
+        <div className="work-panel__head">
+          <div>
+            <span className="eyebrow">Technical · Strategy · Content · Design · Infra · GTM</span>
+            <h2>Six-pillar milestone &amp; GTM launch readiness</h2>
+          </div>
+          <span className="count-block">
+            <strong>{PILLAR_MILESTONES.filter((m) => m.status === 'complete').length} / {PILLAR_MILESTONES.length}</strong>
+            <span>pillars delivered</span>
+          </span>
+        </div>
+        <div className="qa-grid">
+          {PILLAR_MILESTONES.map((m) => (
+            <article className="qa-card" key={m.id}>
+              <div className="playbook-card__head">
+                <strong>{m.pillar}</strong>
+                <EvidenceBadge state={m.state} compact />
+              </div>
+              <h3>{m.title}</h3>
+              <span className="playbook-card__owner">{m.ownerRole} · {m.status === 'complete' ? 'Delivered' : 'External gate'}</span>
+              <p>{m.detail}</p>
+              <div className="qa-card__refs">{m.evidenceIds.map((id) => <EvidenceChip key={id} id={id} onInspect={onInspectEvidence} compact />)}</div>
+            </article>
+          ))}
+        </div>
+
+        <div className="work-panel__head subhead">
+          <div><h3>GTM phased rollout (LMS-first; CONNECT evaluated separately)</h3></div>
+        </div>
+        <ol className="playbook-grid">
+          {GTM_PHASES.filter((p) => reality === 'horizon' || p.reality !== 'horizon').map((p) => (
+            <li key={p.id} className="playbook-card">
+              <div className="playbook-card__head">
+                <strong>{p.phase}</strong>
+                <EvidenceBadge state={p.state} compact />
+              </div>
+              <h3>{p.title}</h3>
+              <span className="playbook-card__owner">Gates: {p.gateDependency}</span>
+              <p>{p.focus}</p>
+              <p className="assumption-note">Exit signal: {p.exitSignal}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div className="work-panel__head subhead">
+          <div><h3>Stakeholder proof &amp; guardrail matrix</h3></div>
+        </div>
+        <div className="table-wrap">
+          <table>
+            <thead><tr><th>Audience</th><th>Value proposition</th><th>Proof required</th><th>Guardrail</th></tr></thead>
+            <tbody>
+              {STAKEHOLDER_MATRIX.map((s) => (
+                <tr key={s.id}>
+                  <td><strong>{s.audience}</strong></td>
+                  <td>{s.valueProp}</td>
+                  <td>{s.proofRequired}</td>
+                  <td>{s.guardrail}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
 
