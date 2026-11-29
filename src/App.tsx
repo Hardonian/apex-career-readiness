@@ -160,18 +160,6 @@ export function App() {
     }
   };
 
-  const handleAvatarChange = (next: AvatarPersona) => {
-    setAvatar(next);
-    setBoardHud((prev) => (prev.persona === next ? prev : defaultBoardHudSummary(next)));
-    soundRef.current?.playClick();
-  };
-
-  const handleOpenLifeBoard = () => {
-    handleMode('learner');
-    setOpenBoardToken((n) => n + 1);
-    document.getElementById('workbench')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
-  };
-
   const handleReset = () => {
     setActiveZone('arrival');
     setCameraMode('orbit');
