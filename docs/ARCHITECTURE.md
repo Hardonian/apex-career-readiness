@@ -6,10 +6,10 @@ Vite + React + TypeScript front end. Three.js is the only runtime 3D dependency.
 
 ```
 src/content/   typed single source of truth (evidence, zones, gates, learners, rolePacks, rehearsalStudio, lifeBoard, infraDesignGtm, media, pilotPlaybook, strategy, modes, repos).
-src/lib/       pure functions (commercial model, GTM & FinOps engine, gate DAG, rehearsal studio engine, Career Life Board Sims engine, KPI & M1-M9 milestone evaluator, Web Audio synth, formatting). Unit tested.
+src/lib/       pure functions (commercial model, GTM & FinOps engine, Horizon CLR/WorkWorld/Real-Options engine, gate DAG, rehearsal studio engine, Career Life Board Sims engine, KPI & M1-M12 milestone evaluator, Web Audio synth, formatting). Unit tested.
 src/world/     procedural island campus, batched zone geometry, sky/PMREM lighting, instanced scenery, articulated Plumbob avatar, 8-way octile A* navigation, multi-camera rig, Adaptive DRS, raycasting, DOM markers, ResizeObserver.
-src/components/React shell, spatial HUD & minimap, KPI & milestone modal, six modes, InfraBlueprintPanel, GtmPlaybookPanel, evidence drawer, role-pack comparator, bilingual studio, CareerLifeBoard, simulator, gate board.
-src/tests/     integrity, commercial, gate DAG, content-contract, infra/design/GTM, rehearsal studio, Career Life Board, spatial navigation, and engine KPI tests.
+src/components/React shell, spatial HUD & minimap, KPI & milestone modal, six modes, InfraBlueprintPanel, GtmPlaybookPanel, HorizonLabPanel, evidence drawer, role-pack comparator, bilingual studio, CareerLifeBoard, simulator, gate board.
+src/tests/     integrity, commercial, gate DAG, content-contract, infra/design/GTM, horizon derivatives, rehearsal studio, Career Life Board, spatial navigation, and engine KPI tests.
 ```
 
 ## Why these choices

@@ -1,5 +1,13 @@
 # Release notes
 
+## v1.4.0 — long-term horizon strategy & executable derivative sandboxes (`M10`–`M12`)
+
+Turns the `H1`–`H3` strategic roadmap into interactive, unit-tested derivative sandboxes lazy-loaded in `06 Future horizon` mode while preserving `0 / 9` HCT institutional pilot gates verbatim:
+
+- **`M10` Portable CLR 2.0 Competency Wallet & SHA-256 Tamper Verifier (`src/lib/horizonDerivatives.ts`, `HorizonLabPanel.tsx`)**: Mints illustrative W3C/CLR 2.0 JSON-LD specimens directly from `STUDIO_PERSONAS`, fails closed on `IE`-rated domains (automatically excluding Marian's unverified domain), attaches optional zero-PII supervisor hashes, computes synchronous FIPS 180-4 SHA-256 digests, and proves live tamper detection.
+- **`M11` Stateful WorkWorld Operational Sandbox**: Models multi-table ledger reconciliation (`Omar` partner counts) and queue exception escalation (`Marian` Dubai dispatch) across 4 operational invariants rather than conversational style alone.
+- **`M12` Staged Gate Real-Options & Workforce Skill-Gap Intelligence**: Prices `G-09` gate optionality (`killSwitchOptionValueUsd`) against blind multi-year lock-in, tracks template-reuse cost curves, visualizes k-anonymous (`k ≥ 25`) regional 7-domain skill gaps, and exports `.md` / `.csv` / `.clr.json` artifacts.
+
 ## v1.3.0 — complete infrastructure blueprint, dual-theme design system & end-to-end GTM playbook (`M7`–`M9`)
 
 Completes infrastructure, design governance, and go-to-market milestones `M7`–`M9` while preserving `0 / 9` HCT institutional pilot gates verbatim and keeping initial JS gzip below `120 kB`:

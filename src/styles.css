@@ -1412,3 +1412,74 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   }
   .work-panel { break-inside: avoid; }
 }
+
+/* v1.4.0 Horizon Derivative Sandboxes (M10-M12) */
+.horizon-lab,
+.horizon-lab__section,
+.work-ledger,
+.skill-gap-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.clr-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+.clr-status.is-valid {
+  border-color: rgba(127, 176, 105, 0.55);
+  background: rgba(127, 176, 105, 0.08);
+}
+.clr-status.is-tampered {
+  border-color: rgba(217, 83, 79, 0.7);
+  background: rgba(217, 83, 79, 0.12);
+}
+.clr-status p { margin: 4px 0 0; font-size: 12px; color: var(--ink-2); }
+.clr-hashes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+}
+
+.mini-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.invariant-list,
+.options-tree-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.invariant-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+}
+.invariant-card.is-pass { border-color: rgba(127, 176, 105, 0.45); }
+.invariant-card.is-fail { border-color: rgba(217, 83, 79, 0.55); }
+.invariant-card__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+}
+.invariant-card small { font-size: 11px; color: var(--ink-2); }
+.skill-gap-row { display: flex; flex-direction: column; gap: 4px; }

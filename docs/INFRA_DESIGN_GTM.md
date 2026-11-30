@@ -27,3 +27,9 @@ Three progressive environments are modeled in [`src/content/infraDesignGtm.ts`](
 - **Gate-Governed Rollout (`W0`–`W3`)**: Sequencing moves strictly from faculty rehearsal (`W0`) → bounded 16-week single cohort pilot (`W1`) → multi-campus institutional renewal (`W2`) → regional GCC / NA / ANZ McGraw Hill channel scale (`W3`).
 - **Operating RACI**: Preserves HCT academic/rubric authority (`A`), Ametros coaching simulation responsibility (`R`), McGraw Hill commercial scaling leadership post-`G-09` (`A`), and joint security sign-off (`G-07`).
 - **3-Year Funnel & Deal Desk**: Editable institution pipeline conversion, illustrative packaging presets (`pilot-pack`, `campus-licence`, `channel-enterprise`), upfront payback estimator, and formula-safe CSV + Markdown brief exports.
+
+## 4. Long-Term Horizon Strategy & Executable Derivative Sandboxes (`M10`–`M12`, `v1.4.0`)
+
+1. **`M10` · Portable CLR 2.0 / Open Badges 3.0 Wallet**: Mints illustrative JSON-LD competency claims anchored in [`src/lib/horizonDerivatives.ts`](../src/lib/horizonDerivatives.ts), with fail-closed `IE` domain exclusion, advisory framework tags (`NACE`, `VALUE`, `QFEmirates`) without score conversion, and live FIPS 180-4 SHA-256 tamper verification.
+2. **`M11` · Stateful WorkWorld Operational Ledger**: Grades Omar and Marian scenarios against four discrete operational invariants (discrepancy reconciliation, escalation authority boundary, zero-PII redaction, and callback owner timestamp).
+3. **`M12` · Staged Gate Real-Options & Workforce Skill Graph**: Quantifies the financial option value of gated pilot exit discipline (`G-09` kill-switch protection vs unstaged multi-year lock-in), models `≥70%` programme template reuse savings, and exposes k-anonymous (`k ≥ 25`) regional 7-domain demand-vs-rehearsal gaps.

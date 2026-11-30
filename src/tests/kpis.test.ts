@@ -50,8 +50,8 @@ describe('engine KPIs and engineering development milestones', () => {
     }
   });
 
-  it('tracks engineering milestones M1-M9 without promoting HCT institutional pilot gates', () => {
-    expect(DEV_MILESTONES.map((m) => m.id)).toEqual(['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8', 'M9']);
+  it('tracks engineering milestones M1-M12 without promoting HCT institutional pilot gates', () => {
+    expect(DEV_MILESTONES.map((m) => m.id)).toEqual(['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8', 'M9', 'M10', 'M11', 'M12']);
     for (const milestone of DEV_MILESTONES) {
       expect(milestone.status).toBe('complete');
       expect(milestone.verification.length).toBeGreaterThan(0);

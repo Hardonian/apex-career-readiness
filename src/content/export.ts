@@ -18,7 +18,13 @@ import { REPOS, ADJACENT_REPOS } from './repos';
 import { FILM_ROOM_MEDIA } from './media';
 import { PILOT_MILESTONES, CONTINUATION_CRITERIA, TIMED_RUN_SHEET, DECISION_OUTCOMES } from './pilotPlaybook';
 import { PILLAR_MILESTONES, GTM_PHASES, STAKEHOLDER_MATRIX } from './gtm';
-import { HORIZON_MILESTONES, DERIVATIVE_BET_MATRIX } from './horizon';
+import {
+  DERIVATIVE_BET_MATRIX,
+  HORIZON_MILESTONES,
+  REGIONAL_SKILL_CLUSTERS,
+  STRATEGIC_COMPOUNDING_FLYWHEEL,
+  WORK_SANDBOX_CASES,
+} from './horizon';
 import { PRESENTER_OPENING, TALKING_POINTS, DO_NOT_SAY } from './presenter';
 import { ROLE_PACKS } from './rolePacks';
 import {
@@ -35,7 +41,7 @@ import vaultVerification from './vaultVerification.json';
 
 export const APEX_CONTENT = {
   schemaVersion: '1.0.0',
-  appVersion: '1.3.0',
+  appVersion: '1.4.0',
   sourceRepository: 'Hardonian/apex-career-readiness',
   generatedBy: 'scripts/export-content.mjs',
   rule: 'Single source of truth. A Next.js or any other build must consume this, not duplicate claims.',
@@ -89,6 +95,9 @@ export const APEX_CONTENT = {
   horizon: {
     milestones: HORIZON_MILESTONES,
     derivativeBets: DERIVATIVE_BET_MATRIX,
+    workSandboxCases: WORK_SANDBOX_CASES,
+    regionalSkillClusters: REGIONAL_SKILL_CLUSTERS,
+    flywheel: STRATEGIC_COMPOUNDING_FLYWHEEL,
   },
   infrastructure: { environments: INFRA_ENVIRONMENTS },
   designSystem: DESIGN_SYSTEM_SPEC,

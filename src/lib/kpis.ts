@@ -113,7 +113,7 @@ export function evaluateTelemetryKpis(t: EngineTelemetry): KpiStatusRow[] {
 }
 
 export interface DevMilestone {
-  id: 'M1' | 'M2' | 'M3' | 'M4' | 'M5' | 'M6' | 'M7' | 'M8' | 'M9';
+  id: 'M1' | 'M2' | 'M3' | 'M4' | 'M5' | 'M6' | 'M7' | 'M8' | 'M9' | 'M10' | 'M11' | 'M12';
   title: string;
   status: 'complete';
   deliverables: string;
@@ -187,5 +187,26 @@ export const DEV_MILESTONES: DevMilestone[] = [
     status: 'complete',
     deliverables: 'Four gate-governed rollout waves (W0-W3), 3-year institutional funnel & packaging desk with payback estimator, HCT x Ametros x McGraw Hill RACI, stakeholder objection playbook, and CSV/Markdown exports.',
     verification: 'infraDesignGtm.test.ts + GTM UI E2E QA',
+  },
+  {
+    id: 'M10',
+    title: 'Portable CLR 2.0 Verifiable Competency Wallet & Tamper Verifier (Horizon)',
+    status: 'complete',
+    deliverables: 'Illustrative W3C/CLR 2.0 JSON-LD minting with fail-closed IE exclusion, zero-PII supervisor SHA-256 commitment, FIPS 180-4 SHA-256 verification, and interactive tamper simulation.',
+    verification: 'horizonDerivatives.test.ts + HorizonLabPanel E2E',
+  },
+  {
+    id: 'M11',
+    title: 'Stateful WorkWorld Operational Ledger & Invariant Sandbox (Horizon)',
+    status: 'complete',
+    deliverables: 'Operational state machine for Omar (partner workbook denominator normalization) and Marian (Dubai dispatch queue exceptions) grading four business-state invariants.',
+    verification: 'horizonDerivatives.test.ts + HorizonLabPanel E2E',
+  },
+  {
+    id: 'M12',
+    title: 'Staged Gate Real-Options Valuation & K-Anonymous Skill-Gap Graph (Horizon)',
+    status: 'complete',
+    deliverables: 'G-09 kill-switch option pricing vs multi-year lock-in, template-reuse onboarding savings curve, k >= 25 regional 7-domain skill-gap intelligence, and Horizon strategic dossier exports.',
+    verification: 'horizonDerivatives.test.ts + HorizonLabPanel E2E',
   },
 ];

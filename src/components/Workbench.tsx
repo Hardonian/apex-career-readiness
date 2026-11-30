@@ -23,6 +23,7 @@ import { FrameworkPanel } from './FrameworkPanel';
 
 const GtmPlaybookPanel = lazy(() => import('./GtmPlaybookPanel').then((m) => ({ default: m.GtmPlaybookPanel })));
 const InfraBlueprintPanel = lazy(() => import('./InfraBlueprintPanel').then((m) => ({ default: m.InfraBlueprintPanel })));
+const HorizonLabPanel = lazy(() => import('./HorizonLabPanel').then((m) => ({ default: m.HorizonLabPanel })));
 
 const LIVE = 'https://hct-ametros-readiness.hardonia.chatgpt.site';
 
@@ -492,10 +493,12 @@ function Technical({
 function Future({
   reality,
   inputs,
+  onReality,
   onInspectEvidence,
 }: {
   reality: Reality;
   inputs: CommercialInputs;
+  onReality: (r: Reality) => void;
   onInspectEvidence: (id: string) => void;
 }) {
   const futureCaps = ZONES.flatMap((z) => z.capabilities.filter((c) => c.state === 'illustrative' || c.state === 'planned').map((c) => ({ zone: z.title, ...c })));
@@ -568,6 +571,14 @@ function Future({
 
         {reality === 'current' && <div className="notice">Switch to Future horizon in the top bar to explore these alongside the current reality.</div>}
       </section>
+      <Suspense fallback={<div className="notice">Loading Horizon derivative R&amp;D sandboxes…</div>}>
+        <HorizonLabPanel
+          reality={reality}
+          inputs={inputs}
+          onEnableHorizon={() => onReality('horizon')}
+          onInspectEvidence={onInspectEvidence}
+        />
+      </Suspense>
       {reality === 'horizon' && (
         <Suspense fallback={<div className="notice">Loading GTM rollout horizon…</div>}>
           <GtmPlaybookPanel inputs={inputs} compactHorizonOnly onInspectEvidence={onInspectEvidence} />
@@ -615,7 +626,7 @@ export function Workbench(p: Props) {
             />
           </>
         );
-      case 'future': return <Future reality={p.reality} inputs={p.inputs} onInspectEvidence={p.onInspectEvidence} />;
+      case 'future': return <Future reality={p.reality} inputs={p.inputs} onReality={p.onReality} onInspectEvidence={p.onInspectEvidence} />;
     }
   })();
 
