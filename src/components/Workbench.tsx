@@ -4,9 +4,15 @@ import { ZONES } from '../content/zones';
 import { MODES } from '../content/modes';
 import { DECISION, STRATEGIC_QUESTIONS, PATHWAYS, EXPANSION_MARKETS, INTEGRATION_LAYERS } from '../content/strategy';
 import { GATE_BASELINE } from '../content/gates';
-import { REPOS, ADJACENT_REPOS } from '../content/repos';
+import {
+  ADJACENT_REPOS,
+  DOCUMENT_CROSSWALK,
+  PERSONA_CROSSWALK,
+  REPOS,
+  TECHNICAL_READINESS_SURFACES,
+} from '../content/repos';
 import { DO_NOT_SAY, PRESENTER_OPENING, TALKING_POINTS } from '../content/presenter';
-import { FILM_ROOM_MEDIA } from '../content/media';
+import { FIELDWORK_PAGES_URLS, FILM_ROOM_MEDIA } from '../content/media';
 import { CONTINUATION_CRITERIA, PILOT_MILESTONES, TIMED_RUN_SHEET } from '../content/pilotPlaybook';
 import { GTM_PHASES, PILLAR_MILESTONES, STAKEHOLDER_MATRIX } from '../content/gtm';
 import { HORIZON_MILESTONES, DERIVATIVE_BET_MATRIX } from '../content/horizon';
@@ -265,6 +271,7 @@ function Demo({
           <button type="button" className="mini-control" onClick={() => stepStation(-1)}>← Previous station</button>
           <button type="button" className="mini-control" onClick={() => stepStation(1)}>Next station →</button>
           <a className="outline-link" href={LIVE + '/campus/'} target="_blank" rel="noreferrer">Open live campus ↗</a>
+          <a className="outline-link" href={FIELDWORK_PAGES_URLS.campus} target="_blank" rel="noreferrer">Open Fieldwork mirror ↗</a>
         </div>
       </div>
 
@@ -341,11 +348,14 @@ function Demo({
             <div className="media-card__files">
               <code>{m.video}</code>
               <code>{m.captions}</code>
+              {m.chapters && <code>{m.chapters}</code>}
               <code>sha256:{m.sha256Prefix}…</code>
             </div>
             <div className="media-card__links">
               <a href={m.liveUrl} target="_blank" rel="noreferrer">Watch in Film Room ↗</a>
-              <a href={m.transcriptUrl} target="_blank" rel="noreferrer">Transcript ({m.transcript}) ↗</a>
+              <a href={m.mirrorCinemaUrl} target="_blank" rel="noreferrer">Mirror Film Room ↗</a>
+              <a href={m.mirrorTranscriptUrl} target="_blank" rel="noreferrer">Raw transcript ({m.transcript}) ↗</a>
+              <a href={m.transcriptUrl} target="_blank" rel="noreferrer">GitHub blob ↗</a>
             </div>
           </article>
         ))}
@@ -353,9 +363,10 @@ function Demo({
 
       <div className="demo-links">
         <a href={LIVE + '/campus/#cinema'} target="_blank" rel="noreferrer">Film room · authentic recordings ↗</a>
-        <a href={LIVE + '/campus/files/Fieldwork-Presentation.zip'} target="_blank" rel="noreferrer">Portable presentation ZIP ↗</a>
-        <a href={LIVE + '/workspace'} target="_blank" rel="noreferrer">Pilot readiness workspace ↗</a>
-        <a href="https://github.com/Hardonian/hct-ametros-fieldwork" target="_blank" rel="noreferrer">Source mirror &amp; rehearsal pack ↗</a>
+        <a href={FIELDWORK_PAGES_URLS.portable} target="_blank" rel="noreferrer">Portable pack (Pages) ↗</a>
+        <a href={FIELDWORK_PAGES_URLS.workspaceSnapshot} target="_blank" rel="noreferrer">Workspace snapshot ↗</a>
+        <a href={FIELDWORK_PAGES_URLS.goLiveRunbookUrl} target="_blank" rel="noreferrer">Go-Live Runbook ↗</a>
+        <a href="https://github.com/Hardonian/hct-ametros-fieldwork" target="_blank" rel="noreferrer">Source mirror repo ↗</a>
       </div>
       <div className="notice">
         <strong>Use the authentic footage.</strong> Recordings are hosted on the live site. This repository does not copy, re-encode or
@@ -408,10 +419,79 @@ function SourceRepositories({ reality }: { reality: Reality }) {
               <span>{r.visibility}</span>
               <span>{r.boundary}</span>
             </div>
-            {r.url && <a className="outline-link" href={r.url} target="_blank" rel="noreferrer">Open repository ↗</a>}
+            <div className="link-row">
+              {r.url && <a className="outline-link" href={r.url} target="_blank" rel="noreferrer">Open repository ↗</a>}
+              {r.liveUrl && <a className="outline-link" href={r.liveUrl} target="_blank" rel="noreferrer">Live host ↗</a>}
+              {r.pagesUrl && <a className="outline-link" href={r.pagesUrl} target="_blank" rel="noreferrer">GitHub Pages ↗</a>}
+            </div>
           </article>
         ))}
       </div>
+
+      <div className="work-panel__head subhead">
+        <div>
+          <span className="eyebrow">Fieldwork ecosystem parity · ECOSYSTEM.json &amp; GO_LIVE_READINESS.md</span>
+          <h3>Technical go-live surfaces, identity separation &amp; vault crosswalk</h3>
+        </div>
+      </div>
+      <div className="table-wrap">
+        <table>
+          <thead><tr><th>Surface</th><th>Status</th><th>Endpoint / Command</th><th>Notes</th></tr></thead>
+          <tbody>
+            {TECHNICAL_READINESS_SURFACES.map((s) => (
+              <tr key={s.id}>
+                <td><strong>{s.surface}</strong></td>
+                <td>{s.status}</td>
+                <td>
+                  {s.url ? (
+                    <a href={s.url} target="_blank" rel="noreferrer">{s.endpointOrCommand} ↗</a>
+                  ) : (
+                    <code>{s.endpointOrCommand}</code>
+                  )}
+                </td>
+                <td>{s.notes}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="work-panel__head subhead">
+        <div>
+          <h3>Authoritative vault slots (DOC-01–DOC-06) vs. fictional Fieldwork exhibits</h3>
+          <p className="muted">Fictional Omar and Marian rehearsal PDFs illustrate workflow only and never satisfy institutional vault slots.</p>
+        </div>
+      </div>
+      <div className="table-wrap">
+        <table>
+          <thead><tr><th>Vault slot</th><th>Required file</th><th>Rehearsal exhibits</th><th>Boundary</th><th>Related gates</th></tr></thead>
+          <tbody>
+            {DOCUMENT_CROSSWALK.map((d) => (
+              <tr key={d.vaultDocId}>
+                <td><strong>{d.vaultDocId}</strong></td>
+                <td><code>{d.vaultFile}</code></td>
+                <td>{d.rehearsalFiles.map((f) => <code key={f}>{f.split('/').pop()} </code>)}</td>
+                <td>{d.rehearsalFictionalOnly && !d.satisfiesVaultSlot ? 'Fictional only · never satisfies vault' : 'Restricted'}</td>
+                <td>{d.relatedGates.join(', ')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="qa-grid">
+        {PERSONA_CROSSWALK.map((p) => (
+          <article className="qa-card" key={p.id}>
+            <div className="playbook-card__head">
+              <strong>{p.displayName}</strong>
+              <span className="horizon-pill">{p.kind}</span>
+            </div>
+            <p>{p.origin}</p>
+            <small className="muted">{p.note}</small>
+          </article>
+        ))}
+      </div>
+
       {reality === 'horizon' && (
         <>
           <div className="work-panel__head subhead">

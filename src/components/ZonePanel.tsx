@@ -1,5 +1,6 @@
 import { ZONES } from '../content/zones';
 import { evidenceById, isCurrent } from '../content/evidence';
+import { FIELDWORK_PAGES_URLS } from '../content/media';
 import type { ModeId, Reality, ZoneId } from '../content/types';
 import { EvidenceBadge } from './EvidenceBadge';
 import { EvidenceChip } from './EvidenceChip';
@@ -78,7 +79,8 @@ export function ZonePanel({
         <h3>Source</h3>
         <div className="link-row">
           <a href={LIVE + '/campus/'} target="_blank" rel="noreferrer">Live campus ↗</a>
-          <a href={LIVE + '/campus/#cinema'} target="_blank" rel="noreferrer">Film room ↗</a>
+          <a href={FIELDWORK_PAGES_URLS.campus} target="_blank" rel="noreferrer">Mirror campus (0-404) ↗</a>
+          <a href={FIELDWORK_PAGES_URLS.portable} target="_blank" rel="noreferrer">Portable pack ↗</a>
           <a href={LIVE + '/workspace'} target="_blank" rel="noreferrer">Pilot workspace ↗</a>
         </div>
       </div>

@@ -113,7 +113,7 @@ export function evaluateTelemetryKpis(t: EngineTelemetry): KpiStatusRow[] {
 }
 
 export interface DevMilestone {
-  id: 'M1' | 'M2' | 'M3' | 'M4' | 'M5' | 'M6' | 'M7' | 'M8' | 'M9' | 'M10' | 'M11' | 'M12';
+  id: 'M1' | 'M2' | 'M3' | 'M4' | 'M5' | 'M6' | 'M7' | 'M8' | 'M9' | 'M10' | 'M11' | 'M12' | 'M13';
   title: string;
   status: 'complete';
   deliverables: string;
@@ -208,5 +208,12 @@ export const DEV_MILESTONES: DevMilestone[] = [
     status: 'complete',
     deliverables: 'G-09 kill-switch option pricing vs multi-year lock-in, template-reuse onboarding savings curve, k >= 25 regional 7-domain skill-gap intelligence, and Horizon strategic dossier exports.',
     verification: 'horizonDerivatives.test.ts + HorizonLabPanel E2E',
+  },
+  {
+    id: 'M13',
+    title: 'Fieldwork Ecosystem, Zero-404 Pages Mirror & Security Hygiene Parity',
+    status: 'complete',
+    deliverables: 'Aligned EV-008 mediaShard 64-char hashes and chapters, DOC-01..DOC-06 and persona crosswalks, GO_LIVE_READINESS.md, SECURITY.md, noindex/Disallow: / policy, and live Fieldwork Pages links.',
+    verification: 'integrity.test.ts + check-interconnect.py + Fieldwork verify.py',
   },
 ];

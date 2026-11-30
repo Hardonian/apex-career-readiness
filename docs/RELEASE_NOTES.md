@@ -1,5 +1,13 @@
 # Release notes
 
+## v1.5.0 — full alignment with advanced `hct-ametros-fieldwork` ecosystem (`M13`)
+
+Synchronizes `apex-career-readiness` end-to-end with the advanced mirror, GitHub Pages publication, go-live runbook, and security/indexing controls shipped in `Hardonian/hct-ametros-fieldwork` (`69b4bd1`), while preserving `0 / 9` HCT institutional pilot gates verbatim:
+
+- **Security & Crawler-Indexing Parity (`SECURITY.md`, `index.html`, `public/robots.txt`, `src/content/infraDesignGtm.ts`)**: Added `<meta name="robots" content="noindex,nofollow" />`, switched `public/robots.txt` to `Disallow: /` (matching `vercel.json` and Fieldwork), authored root `SECURITY.md`, and updated the Static Live environment spec for dual GitHub Pages + Vercel hosting.
+- **Zero-404 Fieldwork Pages & Media Shard Alignment (`src/content/media.ts`, `Workbench.tsx`, `ZonePanel.tsx`, `LearnerJourneys.tsx`, `RolePackReader.tsx`)**: Added full 64-char SHA-256 digests, byte sizes, chapter tracks (`omar-chapters.vtt`, `archive-chapters.vtt`), `publishedDocUrl()`, and `FIELDWORK_PAGES_URLS` so every Film Room card, zone drawer, and role-pack document links directly to both the live host and the zero-404 Fieldwork Pages mirror.
+- **Technical Go-Live & Crosswalk Parity (`src/content/repos.ts`, `src/content/evidence.ts`, `docs/GO_LIVE_READINESS.md`, `docs/REPO-MAP.md`, `docs/KNOWN_LIMITATIONS.md`)**: Mirrored `TECHNICAL_READINESS_SURFACES`, `DOCUMENT_CROSSWALK` (`DOC-01`–`DOC-06` vs fictional `omar-*`/`marian-*` exhibits), and `PERSONA_CROSSWALK` (`Omar Haddad` / `Marian Mansour` / `Mariam & Ahmed`) into Technical mode and `apex-content.json`, synced `EV-008`/`EV-015`/`EV-016`–`EV-020`, resolved stale deployment documentation, and strengthened `scripts/check-interconnect.py` + Vitest assertions (`M13`).
+
 ## v1.4.0 — long-term horizon strategy & executable derivative sandboxes (`M10`–`M12`)
 
 Turns the `H1`–`H3` strategic roadmap into interactive, unit-tested derivative sandboxes lazy-loaded in `06 Future horizon` mode while preserving `0 / 9` HCT institutional pilot gates verbatim:

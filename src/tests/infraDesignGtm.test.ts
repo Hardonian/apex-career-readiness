@@ -76,7 +76,7 @@ describe('infrastructure sizing, design tokens & tri-party GTM playbook', () => 
 
   it('preserves 0/9 institutional gate baseline, zero vault URLs, and schema 1.0.0 in exported contract', () => {
     expect(APEX_CONTENT.schemaVersion).toBe('1.0.0');
-    expect(APEX_CONTENT.appVersion).toBe('1.4.0');
+    expect(APEX_CONTENT.appVersion).toBe('1.5.0');
     expect(GATE_BASELINE.verified).toBe(0);
     expect(GATE_BASELINE.total).toBe(9);
     expect(VAULT_RECEIPT.present).toBe(0);

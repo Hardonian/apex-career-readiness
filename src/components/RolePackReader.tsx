@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ROLE_PACKS, type RolePackDocument } from '../content/rolePacks';
-import { recoveredDocUrl } from '../content/media';
+import { publishedDocUrl, recoveredDocUrl } from '../content/media';
 
 function DocArticle({ doc }: { doc: RolePackDocument }) {
   return (
@@ -28,9 +28,14 @@ function DocArticle({ doc }: { doc: RolePackDocument }) {
       ))}
       <div className="doc-reader__foot">
         <code>{doc.mirrorFile}</code>
-        <a href={recoveredDocUrl(doc.mirrorFile)} target="_blank" rel="noreferrer">
-          Open original PDF in mirror ↗
-        </a>
+        <div className="link-row">
+          <a href={publishedDocUrl(doc.mirrorFile)} target="_blank" rel="noreferrer">
+            Open published PDF (Pages) ↗
+          </a>
+          <a href={recoveredDocUrl(doc.mirrorFile)} target="_blank" rel="noreferrer">
+            GitHub blob ↗
+          </a>
+        </div>
       </div>
     </article>
   );

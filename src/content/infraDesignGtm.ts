@@ -27,9 +27,9 @@ export interface InfraEnvironmentSpec {
 export const INFRA_ENVIRONMENTS: InfraEnvironmentSpec[] = [
   {
     id: 'static-live',
-    name: 'Static Rehearsal Host (Live GitHub Pages)',
+    name: 'Static Rehearsal Host (GitHub Pages + Vercel)',
     badge: 'verified',
-    statusNote: 'Running today in production as a static React + Three.js bundle. Zero PII, zero credentials, zero server state.',
+    statusNote: 'Running live on GitHub Pages & Vercel alongside the zero-404 Fieldwork Pages mirror. Zero PII, zero credentials, zero server state.',
     rtoTarget: '< 5 min CDN rollback',
     rpoTarget: 'Zero server state (Git + browser localStorage)',
     availabilityTarget: '99.9% static CDN SLA (unmeasured locally)',
@@ -37,11 +37,11 @@ export const INFRA_ENVIRONMENTS: InfraEnvironmentSpec[] = [
     monthlyBaseUsd: 0,
     monthlyPerLearnerUsd: 0,
     planes: [
-      { id: 'edge', label: 'Edge & Delivery', spec: 'GitHub Pages global CDN + immutable hashed Vite assets + strict Content Security Policy + PWA manifest.' },
+      { id: 'edge', label: 'Edge & Delivery', spec: 'GitHub Pages + Vercel dual CDN, immutable hashed Vite assets, companion Fieldwork Pages CDN, strict CSP & PWA manifest.' },
       { id: 'identity', label: 'Identity & Auth', spec: 'None. No learner sign-in, no passwords, and no LMS session tokens in this static host.' },
       { id: 'data-residency', label: 'Data & Residency', spec: 'Typed public JSON contract (./apex-content.json) + zero-PII SHA-256 vault receipt; browser-local storage only.' },
-      { id: 'observability', label: 'Observability & Health', spec: 'Public ./health.json endpoint, GitHub Actions CI + Playwright E2E, and 2Hz WebGL FPS/draw/triangle HUD.' },
-      { id: 'security', label: 'Security & Isolation', spec: 'Strict CSP (default-src self), zero runtime npm vulnerabilities, CSV formula injection neutralization.' },
+      { id: 'observability', label: 'Observability & Health', spec: 'Public ./health.json endpoint, GitHub Actions CI + Playwright E2E, cross-repo check-interconnect, and 2Hz WebGL HUD.' },
+      { id: 'security', label: 'Security & Isolation', spec: 'Strict CSP (default-src self), vercel.json security headers, noindex/nofollow + Disallow: / crawler policy, SECURITY.md, zero npm vulns.' },
     ],
   },
   {

@@ -38,7 +38,7 @@ When approved source PDFs are verified in `Hardonian/apex-readiness-evidence`, s
 npm run sync:evidence -- ../apex-readiness-evidence/verification.json
 ```
 
-URL deep-linking is supported via `?mode=<executive|demo|explore|technical|learner|future>&reality=<current|horizon>&zone=<arrival|learner|yuta-lab|workplace|enterprise|future>&ev=<EV-001..EV-024>`. Keys `1`–`6` jump directly between campus stations, `WASD` / arrow keys or click-to-walk move the articulated avatar via octile A* pathfinding, `[E]` interacts at proximity, and clicking any `EV-xxx` chip opens the provenance inspector drawer. The HUD rig provides Orbit/Follow/Tour camera modes, Night/Dusk/Day lighting presets, clickable minimap navigation, Web Audio toggle, Live Career Life Board pill, Dark/Light archival theme toggle, print-brief stylesheet, executable Horizon derivative sandboxes (`M10`–`M12` in `Future horizon`), and KPI / `M1`–`M12` milestone telemetry.
+URL deep-linking is supported via `?mode=<executive|demo|explore|technical|learner|future>&reality=<current|horizon>&zone=<arrival|learner|yuta-lab|workplace|enterprise|future>&ev=<EV-001..EV-024>`. Keys `1`–`6` jump directly between campus stations, `WASD` / arrow keys or click-to-walk move the articulated avatar via octile A* pathfinding, `[E]` interacts at proximity, and clicking any `EV-xxx` chip opens the provenance inspector drawer. The HUD rig provides Orbit/Follow/Tour camera modes, Night/Dusk/Day lighting presets, clickable minimap navigation, Web Audio toggle, Live Career Life Board pill, Dark/Light archival theme toggle, print-brief stylesheet, executable Horizon derivative sandboxes (`M10`–`M12` in `Future horizon`), and KPI / `M1`–`M13` milestone telemetry.
 
 ## Architecture
 
@@ -75,7 +75,12 @@ A persistent **Current Reality / Future Horizon** switch filters every capabilit
 | [hct-ametros-fieldwork](https://github.com/Hardonian/hct-ametros-fieldwork) | Recoverable public mirror of the live Fieldwork site and its shipped presentation pack. Demonstration artifacts, not validation. |
 | `apex-readiness-evidence` (private) | Access-controlled vault for the six named source documents and their SHA-256 verifier. Not linked from the public UI. |
 
-The canonical relationship and trust boundaries are in `docs/REPO-MAP.md`. Verify them with `python3 scripts/check-interconnect.py --app . --fieldwork ../hct-ametros-fieldwork --vault ../apex-readiness-evidence`.
+The canonical relationship, crosswalks, security controls, and go-live handoff sequence live in `docs/REPO-MAP.md`, `docs/GO_LIVE_READINESS.md`, and `SECURITY.md`. Verify all three repos together with:
+
+```bash
+python3 scripts/check-interconnect.py --app . --fieldwork ../hct-ametros-fieldwork --vault ../apex-readiness-evidence
+python3 ../hct-ametros-fieldwork/scripts/verify.py --check-siblings
+```
 
 ## Interoperability
 
@@ -83,8 +88,9 @@ No external Antigravity/Next.js career-readiness repo was found. If one appears,
 
 ## Deployment
 
-Live app: https://hardonian.github.io/apex-career-readiness/
-Live Fieldwork mirror: https://hardonian.github.io/hct-ametros-fieldwork/ (hub, campus, portable pack; workspace is a static snapshot with a documented API limitation).
+- Live app (GitHub Pages): https://hardonian.github.io/apex-career-readiness/
+- Live app (Vercel): https://apex-career-readiness.vercel.app/
+- Live Fieldwork mirror (GitHub Pages, zero local 404s): https://hardonian.github.io/hct-ametros-fieldwork/ (hub, `/site/campus/`, `/campus/`, `/portable/`, `/site/workspace/`, `ECOSYSTEM.json`, `docs/GO_LIVE_READINESS.md`; workspace is a static snapshot with a documented API limitation).
 
 Redeploy from main: `gh workflow run deploy-pages.yml -R Hardonian/apex-career-readiness --ref main`. Rollback: `gh api -X DELETE repos/Hardonian/apex-career-readiness/pages` or revert the commit and redeploy.
 

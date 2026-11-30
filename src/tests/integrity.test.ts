@@ -1,16 +1,24 @@
 import { describe, it, expect } from 'vitest';
 import evidenceRegisterMd from '../../docs/EVIDENCE_REGISTER.md?raw';
+import indexHtmlRaw from '../../index.html?raw';
+import robotsTxtRaw from '../../public/robots.txt?raw';
 import { GATES, GATE_BASELINE, gateCounts } from '../content/gates';
 import { EVIDENCE, evidenceById, isCurrent } from '../content/evidence';
 import { ZONES } from '../content/zones';
 import { JOURNEYS, DOCUMENTS, VAULT_RECEIPT, RECOVERED_DOCUMENTS, ILLUSTRATIVE_ASSESSMENT, DEMO_COUNTS } from '../content/learners';
 import { PATHWAYS } from '../content/strategy';
 import { MODES } from '../content/modes';
-import { REPOS, ADJACENT_REPOS } from '../content/repos';
+import {
+  ADJACENT_REPOS,
+  DOCUMENT_CROSSWALK,
+  PERSONA_CROSSWALK,
+  REPOS,
+  TECHNICAL_READINESS_SURFACES,
+} from '../content/repos';
 import { PRESENTER_OPENING, TALKING_POINTS, DO_NOT_SAY } from '../content/presenter';
 import { PILLAR_MILESTONES, GTM_PHASES, STAKEHOLDER_MATRIX } from '../content/gtm';
 import { HORIZON_MILESTONES, DERIVATIVE_BET_MATRIX } from '../content/horizon';
-import { FILM_ROOM_MEDIA } from '../content/media';
+import { FIELDWORK_PAGES_URLS, FILM_ROOM_MEDIA, publishedDocUrl } from '../content/media';
 import { ROLE_PACKS } from '../content/rolePacks';
 import { getEvidenceUsage } from '../lib/evidenceGraph';
 
@@ -193,6 +201,25 @@ describe('recovered shipped-pack facts', () => {
     expect(HORIZON_MILESTONES.every((h) => h.reality === 'horizon' && h.state === 'illustrative')).toBe(true);
     expect(DERIVATIVE_BET_MATRIX.every((b) => b.reality === 'horizon' && b.state === 'illustrative')).toBe(true);
     expect(JSON.stringify({ HORIZON_MILESTONES, DERIVATIVE_BET_MATRIX })).not.toMatch(/score\s*[:=]\s*\d/i);
+  });
+
+  it('aligns Fieldwork mediaShard hashes, crosswalks, published Pages links, and noindex hygiene', () => {
+    expect(FILM_ROOM_MEDIA.every((m) => /^[0-9a-f]{64}$/.test(m.sha256) && m.sha256.startsWith(m.sha256Prefix))).toBe(true);
+    expect(FILM_ROOM_MEDIA.every((m) => m.mirrorCinemaUrl.startsWith(FIELDWORK_PAGES_URLS.hub))).toBe(true);
+    expect(publishedDocUrl('omar-01-role.pdf')).toBe(
+      'https://hardonian.github.io/hct-ametros-fieldwork/site/campus/files/omar-01-role.pdf',
+    );
+
+    expect(DOCUMENT_CROSSWALK.map((d) => d.vaultDocId)).toEqual(['DOC-01', 'DOC-02', 'DOC-03', 'DOC-04', 'DOC-05', 'DOC-06']);
+    expect(DOCUMENT_CROSSWALK.every((d) => d.rehearsalFictionalOnly && !d.satisfiesVaultSlot)).toBe(true);
+    expect(PERSONA_CROSSWALK.map((p) => p.id)).toEqual(['omar', 'marian', 'mariam-ahmed']);
+    expect(TECHNICAL_READINESS_SURFACES.find((s) => s.id === 'private-vault')?.url).toBeNull();
+    expect(JSON.stringify({ DOCUMENT_CROSSWALK, PERSONA_CROSSWALK, TECHNICAL_READINESS_SURFACES })).not.toContain(
+      'https://github.com/Hardonian/apex-readiness-evidence',
+    );
+
+    expect(indexHtmlRaw.toLowerCase()).toContain('noindex,nofollow');
+    expect(robotsTxtRaw).toContain('Disallow: /');
   });
 });
 

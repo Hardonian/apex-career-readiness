@@ -121,7 +121,7 @@ export const JOURNEYS: LearnerJourney[] = [
     name: 'Marian Mansour',
     context: 'The newly adapted learner in the shipped pack, working a Dubai logistics case. Distinct from Mariam, the avatar guide in the Ahmed archive.',
     language: 'English, with a draft Arabic text exchange',
-    source: 'Hardonian/apex-fieldwork-mirror: marian document set and START_HERE.txt source crosswalk.',
+    source: 'Hardonian/hct-ametros-fieldwork (ECOSYSTEM.json personaCrosswalk & START_HERE.txt): marian document set.',
     stages: [
       {
         id: 'ma1', step: 1, title: 'Role and inputs', state: 'verified',

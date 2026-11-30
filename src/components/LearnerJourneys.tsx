@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { DOCUMENTS, JOURNEYS, VAULT_RECEIPT, RECOVERED_DOCUMENTS, ILLUSTRATIVE_ASSESSMENT, DEMO_COUNTS } from '../content/learners';
-import { FILM_ROOM_MEDIA, recoveredDocUrl } from '../content/media';
+import { FIELDWORK_PAGES_URLS, FILM_ROOM_MEDIA, publishedDocUrl, recoveredDocUrl } from '../content/media';
 import { evidenceById } from '../content/evidence';
 import type { Reality, ZoneId } from '../content/types';
 import type { AvatarPersona, BoardHudSummary } from '../lib/kpis';
@@ -157,7 +157,10 @@ export function LearnerJourneys({
           <div className="doc-slot" key={d.file}>
             <span className="doc-slot__status doc-slot__status--ok">Recovered</span>
             <strong>{d.label}</strong><code>{d.file}</code>
-            <a className="doc-slot__link" href={recoveredDocUrl(d.file)} target="_blank" rel="noreferrer">View in mirror ↗</a>
+            <div className="link-row">
+              <a className="doc-slot__link" href={publishedDocUrl(d.file)} target="_blank" rel="noreferrer">Open published PDF ↗</a>
+              <a className="doc-slot__link" href={recoveredDocUrl(d.file)} target="_blank" rel="noreferrer">GitHub blob ↗</a>
+            </div>
           </div>
         ))}
       </div>
@@ -178,11 +181,14 @@ export function LearnerJourneys({
             <div className="media-card__files">
               <code>{m.video}</code>
               <code>{m.captions}</code>
+              {m.chapters && <code>{m.chapters}</code>}
               <code>sha256:{m.sha256Prefix}…</code>
             </div>
             <div className="media-card__links">
               <a href={m.liveUrl} target="_blank" rel="noreferrer">Watch in Film Room ↗</a>
-              <a href={m.transcriptUrl} target="_blank" rel="noreferrer">Transcript ({m.transcript}) ↗</a>
+              <a href={m.mirrorCinemaUrl} target="_blank" rel="noreferrer">Mirror Film Room ↗</a>
+              <a href={m.mirrorTranscriptUrl} target="_blank" rel="noreferrer">Raw transcript ({m.transcript}) ↗</a>
+              <a href={m.transcriptUrl} target="_blank" rel="noreferrer">GitHub blob ↗</a>
             </div>
           </article>
         ))}
@@ -244,7 +250,9 @@ export function LearnerJourneys({
 
       <div className="link-row">
         <a href="https://hct-ametros-readiness.hardonia.chatgpt.site/campus/#cinema" target="_blank" rel="noreferrer">Open authentic film room ↗</a>
-        <a href="https://github.com/Hardonian/hct-ametros-fieldwork" target="_blank" rel="noreferrer">Open Fieldwork mirror &amp; fictional rehearsal pack ↗</a>
+        <a href={FIELDWORK_PAGES_URLS.cinema} target="_blank" rel="noreferrer">Open zero-404 Fieldwork Film Room (Pages) ↗</a>
+        <a href={FIELDWORK_PAGES_URLS.portable} target="_blank" rel="noreferrer">Open portable rehearsal pack (Pages) ↗</a>
+        <a href="https://github.com/Hardonian/hct-ametros-fieldwork" target="_blank" rel="noreferrer">Fieldwork mirror repo ↗</a>
       </div>
       <p className="assumption-note">
         Recovered fictional Omar Haddad and Marian Mansour PDFs in <code>hct-ametros-fieldwork</code> and byte-exact

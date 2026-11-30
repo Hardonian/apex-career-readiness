@@ -14,8 +14,14 @@ import {
   FRAMEWORKS, NACE_COMPETENCIES, VALUE_RUBRICS, CROSSWALK, UNMAPPED_NACE, LEVEL_NOTE,
 } from './frameworks';
 import { STRATEGIC_QUESTIONS, DECISION, PATHWAYS, EXPANSION_MARKETS, INTEGRATION_LAYERS } from './strategy';
-import { REPOS, ADJACENT_REPOS } from './repos';
-import { FILM_ROOM_MEDIA } from './media';
+import {
+  ADJACENT_REPOS,
+  DOCUMENT_CROSSWALK,
+  PERSONA_CROSSWALK,
+  REPOS,
+  TECHNICAL_READINESS_SURFACES,
+} from './repos';
+import { FIELDWORK_PAGES_URLS, FILM_ROOM_MEDIA } from './media';
 import { PILOT_MILESTONES, CONTINUATION_CRITERIA, TIMED_RUN_SHEET, DECISION_OUTCOMES } from './pilotPlaybook';
 import { PILLAR_MILESTONES, GTM_PHASES, STAKEHOLDER_MATRIX } from './gtm';
 import {
@@ -41,7 +47,7 @@ import vaultVerification from './vaultVerification.json';
 
 export const APEX_CONTENT = {
   schemaVersion: '1.0.0',
-  appVersion: '1.4.0',
+  appVersion: '1.5.0',
   sourceRepository: 'Hardonian/apex-career-readiness',
   generatedBy: 'scripts/export-content.mjs',
   rule: 'Single source of truth. A Next.js or any other build must consume this, not duplicate claims.',
@@ -75,7 +81,16 @@ export const APEX_CONTENT = {
     expansionMarkets: EXPANSION_MARKETS,
     integrationLayers: INTEGRATION_LAYERS,
   },
-  repositories: { linked: REPOS, adjacent: ADJACENT_REPOS },
+  repositories: {
+    linked: REPOS,
+    adjacent: ADJACENT_REPOS,
+    ecosystem: {
+      fieldworkPagesUrls: FIELDWORK_PAGES_URLS,
+      technicalSurfaces: TECHNICAL_READINESS_SURFACES,
+      documentCrosswalk: DOCUMENT_CROSSWALK,
+      personaCrosswalk: PERSONA_CROSSWALK,
+    },
+  },
   media: { filmRoom: FILM_ROOM_MEDIA },
   pilotPlaybook: {
     milestones: PILOT_MILESTONES,

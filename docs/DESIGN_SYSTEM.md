@@ -2,9 +2,10 @@
 
 Source implementation: [`src/styles.css`](../src/styles.css), [`src/world/scene.ts`](../src/world/scene.ts), [`src/components/CareerLifeBoard.tsx`](../src/components/CareerLifeBoard.tsx).
 
-## 1. Visual Tokens & Surface Language
+## 1. Visual Tokens, Dual Themes & Surface Language
 
-- **Dark atmospheric palette:** Deep obsidian/slate ground (`#0B0E12`), layered glassmorphic panels with subtle top specular borders, warm brass accent (`#E0A458`), teal verification/navigation highlights (`#4FB8B0`), sage success (`#7FB069`), and coral warning (`#E07A5F`).
+- **Dark Obsidian (`[data-theme="dark"]`, default stage):** Deep obsidian/slate ground (`#0B0E12`), surface `#11161B`, ink `#E9E5DD` (`15.4:1` contrast), warm brass accent (`#E0A458`), teal verification/navigation highlights (`#4FB8B0`), sage success (`#7FB069`), and coral warning (`#E07A5F`).
+- **Daylight Archival (`[data-theme="light"]`, Executive & Print):** Light paper ground (`#F5F2EB`), elevated white surface (`#FFFFFF`), dark ink `#161C22` (`14.8:1` contrast), amber accent `#9A5F16`, and clean `@media print` brief rules hiding chrome for executive handouts.
 - **Horizon separation:** Future Horizon elements use a distinct cool sky-blue accent (`#7FB8D4`), dedicated badges, and dimmed/hidden visibility in `Current Reality` so exploratory concepts never inherit shipped-product styling.
 
 ## 2. 3D Campus Graphics (`src/world/scene.ts`)

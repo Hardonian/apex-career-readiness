@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "appVersion": "1.4.0",
+  "appVersion": "1.5.0",
   "sourceRepository": "Hardonian/apex-career-readiness",
   "generatedBy": "scripts/export-content.mjs",
   "rule": "Single source of truth. A Next.js or any other build must consume this, not duplicate claims.",
@@ -64,8 +64,8 @@
       "id": "EV-008",
       "claim": "Authentic Yuta demonstration footage is referenced by the live site.",
       "state": "available-unvalidated",
-      "source": "https://hct-ametros-readiness.hardonia.chatgpt.site/campus/ (Film room)",
-      "detail": "The film room exposes three recordings: an English narrated rehearsal, an illustrated Ahmed & Mariam archive, and presentation cutaways. Exact original files were recovered in the public Fieldwork mirror with per-file SHA-256; this app still links to the hosted experience, does not re-encode footage and does not treat a recording as validation.",
+      "source": "https://hct-ametros-readiness.hardonia.chatgpt.site/campus/ (Film room) and https://hardonian.github.io/hct-ametros-fieldwork/site/campus/#cinema",
+      "detail": "The film room exposes three recordings: an English narrated rehearsal, an illustrated Ahmed & Mariam archive, and presentation cutaways. Exact original files (MP4, VTT, chapter tracks and transcripts) were recovered in the public Fieldwork mirror with per-file SHA-256 and published with zero 404s; this app links out, does not re-encode footage and does not treat a recording as validation.",
       "verifiedOn": "2026-11-29"
     },
     {
@@ -116,22 +116,22 @@
       "id": "EV-015",
       "claim": "A recoverable source mirror of the Fieldwork campus and workspace exists with per-file hashes.",
       "state": "verified",
-      "source": "https://github.com/Hardonian/hct-ametros-fieldwork",
-      "detail": "Mirrored 2026-11-29: live campus/workspace, three captioned recordings, the portable presentation pack and a SHA-256 manifest. Browser check: six stations, 21 film-room elements, zero failed subresources.",
+      "source": "https://github.com/Hardonian/hct-ametros-fieldwork and https://hardonian.github.io/hct-ametros-fieldwork/",
+      "detail": "Mirrored and published on GitHub Pages with ECOSYSTEM.json, GO_LIVE_READINESS.md, three captioned recordings, the portable pack and 120 SHA-256 manifested files (zero local 404s; /workspace/ is a read-only static SSR snapshot).",
       "verifiedOn": "2026-11-29"
     },
     {
       "id": "EV-016",
-      "claim": "Live deployment remains out of sync with the repaired source mirror.",
+      "claim": "External ChatGPT.site host remains partially out of sync on download paths.",
       "state": "blocked",
-      "source": "https://github.com/Hardonian/hct-ametros-fieldwork#evidence-gaps-honest-baseline",
-      "detail": "Twelve /campus/downloads/* paths plus simulator.js and world.js return 404 on the ChatGPT-hosted site. Exact copies exist in the mirror, but the live host has no reachable deploy path from these repos; republish is an external action and does not promote a gate."
+      "source": "https://github.com/Hardonian/hct-ametros-fieldwork/blob/main/docs/GO_LIVE_READINESS.md",
+      "detail": "Per GO_LIVE_READINESS.md, the repaired Fieldwork Pages mirror serves all assets with zero 404s, while the twelve /campus/downloads/* paths recorded in MIRROR-MANIFEST.json still return 404 on the external ChatGPT.site host (runtime scripts/files now return 200). Republish on that external host is outside repo deploy control and never promotes a gate."
     },
     {
       "id": "EV-017",
       "claim": "An illustrative worked score of 24 of 28 (85.7%) exists for Omar.",
       "state": "verified",
-      "source": "Hardonian/apex-fieldwork-mirror, omar-07-scorecard.pdf and START_HERE.txt",
+      "source": "Hardonian/hct-ametros-fieldwork (and backup apex-fieldwork-mirror), omar-07-scorecard.pdf and START_HERE.txt",
       "detail": "A documented fictional faculty rehearsal on one sampled criterion in each of seven HCT suggested domains, equally weighted. The source states no Yuta or HCT grade was generated, band decisions are teaching examples, faculty retain assessment authority, and no independent supervisor record exists. This is an illustrative artifact, not an institutional outcome. It does not pass gate G-05.",
       "verifiedOn": "2026-11-29"
     },
@@ -139,7 +139,7 @@
       "id": "EV-018",
       "claim": "The recovered pack explicitly labels its people and figures as fictional.",
       "state": "verified",
-      "source": "Hardonian/apex-fieldwork-mirror, START_HERE.txt",
+      "source": "Hardonian/hct-ametros-fieldwork, START_HERE.txt and ECOSYSTEM.json",
       "detail": "Verbatim: all learner names, employers, assignments, figures and responses in the pack are fictional. No platform-issued score appears in the archive concept.",
       "verifiedOn": "2026-11-29"
     },
@@ -147,7 +147,7 @@
       "id": "EV-019",
       "claim": "Marian Mansour is the adapted learner; Mariam is the archive avatar guide.",
       "state": "verified",
-      "source": "Hardonian/apex-fieldwork-mirror, START_HERE.txt source crosswalk",
+      "source": "Hardonian/hct-ametros-fieldwork, ECOSYSTEM.json personaCrosswalk and START_HERE.txt",
       "detail": "The crosswalk states that in the earlier logistics concept Mariam guides and Ahmed is the learner, while Marian is the newly adapted learner in the pack. The identities must not be merged.",
       "verifiedOn": "2026-11-29"
     },
@@ -155,7 +155,7 @@
       "id": "EV-020",
       "claim": "No independent supervisor record is included in the supplied evidence.",
       "state": "verified",
-      "source": "Hardonian/apex-fieldwork-mirror, START_HERE.txt and omar-07-scorecard.pdf",
+      "source": "Hardonian/hct-ametros-fieldwork, START_HERE.txt and omar-07-scorecard.pdf",
       "detail": "Both sources state the absence of an independent supervisor report, so the illustrative score cannot close gate G-05.",
       "verifiedOn": "2026-11-29"
     },
@@ -1099,7 +1099,7 @@
         "name": "Marian Mansour",
         "context": "The newly adapted learner in the shipped pack, working a Dubai logistics case. Distinct from Mariam, the avatar guide in the Ahmed archive.",
         "language": "English, with a draft Arabic text exchange",
-        "source": "Hardonian/apex-fieldwork-mirror: marian document set and START_HERE.txt source crosswalk.",
+        "source": "Hardonian/hct-ametros-fieldwork (ECOSYSTEM.json personaCrosswalk & START_HERE.txt): marian document set.",
         "stages": [
           {
             "id": "ma1",
@@ -1426,6 +1426,8 @@
         "visibility": "public",
         "role": "Application source of truth: evidence, gates, modes, commercial model.",
         "url": "https://github.com/Hardonian/apex-career-readiness",
+        "liveUrl": "https://apex-career-readiness.vercel.app/",
+        "pagesUrl": "https://hardonian.github.io/apex-career-readiness/",
         "boundary": "Contains no learner documents; filenames only."
       },
       {
@@ -1434,6 +1436,8 @@
         "visibility": "public",
         "role": "Faithful mirror of the live Fieldwork campus/workspace and portable pack.",
         "url": "https://github.com/Hardonian/hct-ametros-fieldwork",
+        "liveUrl": "https://hardonian.github.io/hct-ametros-fieldwork/",
+        "pagesUrl": "https://hardonian.github.io/hct-ametros-fieldwork/site/campus/",
         "boundary": "Demonstration artifacts only; available-unvalidated, never gate-promoting."
       },
       {
@@ -1442,6 +1446,8 @@
         "visibility": "private",
         "role": "Access-controlled vault for the six named source documents and SHA-256 verifier.",
         "url": null,
+        "liveUrl": null,
+        "pagesUrl": null,
         "boundary": "Not linked from public UI; no document leaves the vault without an authorized data owner."
       }
     ],
@@ -1462,7 +1468,7 @@
         "visibility": "public",
         "reality": "horizon",
         "state": "illustrative",
-        "role": "Stateful operational work simulations graded on resulting business state rather than narrative polish.",
+        "role": "Stateful operational work simulation grading resulting business state rather than narrative polish.",
         "url": "https://github.com/Hardonian/WorkWorld",
         "note": "Adjacent simulation engine concept for Future Horizon workplace districts."
       },
@@ -1486,7 +1492,184 @@
         "url": null,
         "note": "Private adjacent LMS project outside the HCT Blackboard / Yuta scope."
       }
-    ]
+    ],
+    "ecosystem": {
+      "fieldworkPagesUrls": {
+        "hub": "https://hardonian.github.io/hct-ametros-fieldwork/",
+        "campus": "https://hardonian.github.io/hct-ametros-fieldwork/site/campus/",
+        "cinema": "https://hardonian.github.io/hct-ametros-fieldwork/site/campus/#cinema",
+        "portable": "https://hardonian.github.io/hct-ametros-fieldwork/portable/",
+        "workspaceSnapshot": "https://hardonian.github.io/hct-ametros-fieldwork/site/workspace/",
+        "ecosystemJson": "https://hardonian.github.io/hct-ametros-fieldwork/ECOSYSTEM.json",
+        "goLiveRunbookUrl": "https://hardonian.github.io/hct-ametros-fieldwork/docs/GO_LIVE_READINESS.md"
+      },
+      "technicalSurfaces": [
+        {
+          "id": "apex-primary",
+          "surface": "Project APEX (Primary Live App)",
+          "status": "Live (Vercel + GitHub Pages)",
+          "endpointOrCommand": "https://apex-career-readiness.vercel.app/ · https://hardonian.github.io/apex-career-readiness/",
+          "url": "https://hardonian.github.io/apex-career-readiness/",
+          "notes": "Built from Hardonian/apex-career-readiness; typecheck, Vitest suites, build, Playwright E2E, and CI green."
+        },
+        {
+          "id": "fieldwork-mirror",
+          "surface": "Fieldwork Mirror & Rehearsal Pack",
+          "status": "Live (GitHub Pages)",
+          "endpointOrCommand": "https://hardonian.github.io/hct-ametros-fieldwork/",
+          "url": "https://hardonian.github.io/hct-ametros-fieldwork/",
+          "notes": "Hub, /campus/ (/site/campus/), /portable/, /workspace/ (/site/workspace/), ECOSYSTEM.json, zero local 404s, CI green."
+        },
+        {
+          "id": "private-vault",
+          "surface": "Private Evidence Vault",
+          "status": "Ready & Armed (PRIVATE)",
+          "endpointOrCommand": "verify_sources.py --lock",
+          "url": null,
+          "notes": "%PDF- validation, zero-PII verification.json handoff, unit tests and CI green; URL intentionally omitted in public UI."
+        },
+        {
+          "id": "integrity-bridge",
+          "surface": "Cross-Repo Integrity Bridge",
+          "status": "Verified",
+          "endpointOrCommand": "scripts/verify.py --check-siblings & check-interconnect.py",
+          "url": null,
+          "notes": "120/120 SHA-256 checksums verified in Fieldwork; zero PII or fictional PDF leakage into vault; 0/9 baseline preserved."
+        },
+        {
+          "id": "offline-server",
+          "surface": "Offline In-Room Rehearsal Server",
+          "status": "Ready",
+          "endpointOrCommand": "python3 scripts/serve.py (127.0.0.1:8080)",
+          "url": null,
+          "notes": "Serves /, /campus/, /portable/, /workspace/, /_next/static/*, /favicon.svg on a single loopback port for air-gapped rooms."
+        },
+        {
+          "id": "chatgpt-artifact",
+          "surface": "Hosted ChatGPT.site Artifact",
+          "status": "External / Partial",
+          "endpointOrCommand": "https://hct-ametros-readiness.hardonia.chatgpt.site/campus/",
+          "url": "https://hct-ametros-readiness.hardonia.chatgpt.site/campus/",
+          "notes": "Live campus modules return HTTP 200; /campus/downloads/* paths still return 404 on that host (tracked by EV-016)."
+        }
+      ],
+      "documentCrosswalk": [
+        {
+          "vaultDocId": "DOC-01",
+          "vaultFile": "01_Pre_Job_Description.pdf",
+          "rehearsalFiles": [
+            "site/campus/files/omar-01-role.pdf",
+            "site/campus/files/marian-01-role.pdf"
+          ],
+          "rehearsalFictionalOnly": true,
+          "satisfiesVaultSlot": false,
+          "relatedGates": [
+            "G-04"
+          ],
+          "note": "Fictional rehearsal role descriptions in hct-ametros-fieldwork illustrate the workflow; DOC-01 awaits the authoritative institutional PDF."
+        },
+        {
+          "vaultDocId": "DOC-02",
+          "vaultFile": "02_Pre_Resume.pdf",
+          "rehearsalFiles": [
+            "site/campus/files/omar-02-pre-resume.pdf",
+            "site/campus/files/marian-02-pre-resume.pdf"
+          ],
+          "rehearsalFictionalOnly": true,
+          "satisfiesVaultSlot": false,
+          "relatedGates": [
+            "G-04"
+          ],
+          "note": "Fictional pre-placement resumes do not substitute for institutional learner baseline submissions."
+        },
+        {
+          "vaultDocId": "DOC-03",
+          "vaultFile": "03_Post_Resume.pdf",
+          "rehearsalFiles": [
+            "site/campus/files/omar-03-post-resume.pdf",
+            "site/campus/files/marian-03-post-resume.pdf"
+          ],
+          "rehearsalFictionalOnly": true,
+          "satisfiesVaultSlot": false,
+          "relatedGates": [
+            "G-04"
+          ],
+          "note": "Fictional post-placement resumes illustrate revision structure only."
+        },
+        {
+          "vaultDocId": "DOC-04",
+          "vaultFile": "04_Post_Placement_Report.pdf",
+          "rehearsalFiles": [
+            "site/campus/files/omar-04-placement-report.pdf",
+            "site/campus/files/marian-04-placement-report.pdf",
+            "site/campus/files/omar-05-partner-brief.pdf",
+            "site/campus/files/omar-06-counts.csv",
+            "site/campus/files/omar-07-scorecard.pdf"
+          ],
+          "rehearsalFictionalOnly": true,
+          "satisfiesVaultSlot": false,
+          "relatedGates": [
+            "G-04",
+            "G-05"
+          ],
+          "note": "Illustrative scorecard (24/28) and reconstructed partner exhibits are teaching examples; Gate G-05 requires an approved HCT rubric and calibration record."
+        },
+        {
+          "vaultDocId": "DOC-05",
+          "vaultFile": "05_Presenter_Cue_Card.pdf",
+          "rehearsalFiles": [
+            "site/campus/files/scott-demo-guide.pdf"
+          ],
+          "rehearsalFictionalOnly": true,
+          "satisfiesVaultSlot": false,
+          "relatedGates": [
+            "G-01",
+            "G-06"
+          ],
+          "note": "Scott's timed rehearsal cue card is public demo guidance; DOC-05 tracks the authorised institutional presenter brief."
+        },
+        {
+          "vaultDocId": "DOC-06",
+          "vaultFile": "06_Facilitator_Run_Sheet.pdf",
+          "rehearsalFiles": [
+            "site/campus/files/career-readiness-demo-pack.zip"
+          ],
+          "rehearsalFictionalOnly": true,
+          "satisfiesVaultSlot": false,
+          "relatedGates": [
+            "G-04",
+            "G-06"
+          ],
+          "note": "Rehearsal pack START_HERE.txt documents workshop procedure; DOC-06 tracks the approved institutional facilitator run sheet."
+        }
+      ],
+      "personaCrosswalk": [
+        {
+          "id": "omar",
+          "displayName": "Omar Haddad",
+          "kind": "fictional-rehearsal-learner",
+          "origin": "Fictional adaptation of the International Development Partnerships Co-op kit (originally named Scott Fraser) at Cedar Quay Partnerships (Toronto / Amman).",
+          "mediaRef": "site/campus/media/omar.mp4",
+          "note": "Used across both the live Fieldwork campus and Project APEX learner journey. The 24/28 (85.7%) scorecard in omar-07-scorecard.pdf is an illustrative teaching example only."
+        },
+        {
+          "id": "marian",
+          "displayName": "Marian Mansour",
+          "kind": "fictional-rehearsal-learner",
+          "origin": "Fictional Dubai logistics dispatch handover learner newly adapted for the Fieldwork portable rehearsal pack.",
+          "mediaRef": null,
+          "note": "Rehearses English/draft Arabic text-mode parity; bilingual reviewer and HCT staging tests remain unverified (Gate G-08)."
+        },
+        {
+          "id": "mariam-ahmed",
+          "displayName": "Mariam (avatar guide) & Ahmed (learner)",
+          "kind": "archive-film-characters",
+          "origin": "Earlier illustrated logistics walkthrough preserved in the Film room archive.",
+          "mediaRef": "site/campus/media/archive.mp4",
+          "note": "Project APEX's second learner journey tracks Mariam from the Film room listing alongside Ahmed; distinct from Marian Mansour in the portable rehearsal pack."
+        }
+      ]
+    }
   },
   "media": {
     "filmRoom": [
@@ -1496,11 +1679,16 @@
         "video": "omar.mp4",
         "captions": "omar.vtt",
         "transcript": "omar.txt",
+        "chapters": "omar-chapters.vtt",
+        "videoBytes": 1797146,
         "sha256Prefix": "2a5bece2fe1e",
+        "sha256": "2a5bece2fe1e1e4e81175d63fb174095e6c95a7823472384aec797d838214110",
         "state": "available-unvalidated",
         "evidenceId": "EV-008",
         "liveUrl": "https://hct-ametros-readiness.hardonia.chatgpt.site/campus/#cinema",
+        "mirrorCinemaUrl": "https://hardonian.github.io/hct-ametros-fieldwork/site/campus/#cinema",
         "transcriptUrl": "https://github.com/Hardonian/hct-ametros-fieldwork/blob/main/portable/media/omar.txt",
+        "mirrorTranscriptUrl": "https://hardonian.github.io/hct-ametros-fieldwork/site/campus/media/omar.txt",
         "role": "Demonstrates role input, adaptive coaching conversation and debrief rehearsal (fictional case)."
       },
       {
@@ -1509,11 +1697,16 @@
         "video": "archive.mp4",
         "captions": "archive.vtt",
         "transcript": "archive.txt",
+        "chapters": "archive-chapters.vtt",
+        "videoBytes": 15190030,
         "sha256Prefix": "6c56c47bc306",
+        "sha256": "6c56c47bc306bb22de08ec8a31bffbf616ea60e4692b266afd41558639e56707",
         "state": "available-unvalidated",
         "evidenceId": "EV-008",
         "liveUrl": "https://hct-ametros-readiness.hardonia.chatgpt.site/campus/#cinema",
+        "mirrorCinemaUrl": "https://hardonian.github.io/hct-ametros-fieldwork/site/campus/#cinema",
         "transcriptUrl": "https://github.com/Hardonian/hct-ametros-fieldwork/blob/main/portable/media/archive.txt",
+        "mirrorTranscriptUrl": "https://hardonian.github.io/hct-ametros-fieldwork/site/campus/media/archive.txt",
         "role": "Earlier logistics concept where Mariam is the avatar guide and Ahmed is the learner."
       },
       {
@@ -1522,11 +1715,16 @@
         "video": "broll.mp4",
         "captions": "broll.vtt",
         "transcript": "broll.txt",
+        "chapters": null,
+        "videoBytes": 1596731,
         "sha256Prefix": "7e3d110c3866",
+        "sha256": "7e3d110c38664a66723742c820a14d4612f7eb12b8f9027e8799c69db518188c",
         "state": "available-unvalidated",
         "evidenceId": "EV-008",
         "liveUrl": "https://hct-ametros-readiness.hardonia.chatgpt.site/campus/#cinema",
+        "mirrorCinemaUrl": "https://hardonian.github.io/hct-ametros-fieldwork/site/campus/#cinema",
         "transcriptUrl": "https://github.com/Hardonian/hct-ametros-fieldwork/blob/main/portable/media/broll.txt",
+        "mirrorTranscriptUrl": "https://hardonian.github.io/hct-ametros-fieldwork/site/campus/media/broll.txt",
         "role": "Silent/ambient visual cutaways from the hosted campus film room."
       }
     ]
@@ -2438,9 +2636,9 @@
     "environments": [
       {
         "id": "static-live",
-        "name": "Static Rehearsal Host (Live GitHub Pages)",
+        "name": "Static Rehearsal Host (GitHub Pages + Vercel)",
         "badge": "verified",
-        "statusNote": "Running today in production as a static React + Three.js bundle. Zero PII, zero credentials, zero server state.",
+        "statusNote": "Running live on GitHub Pages & Vercel alongside the zero-404 Fieldwork Pages mirror. Zero PII, zero credentials, zero server state.",
         "rtoTarget": "< 5 min CDN rollback",
         "rpoTarget": "Zero server state (Git + browser localStorage)",
         "availabilityTarget": "99.9% static CDN SLA (unmeasured locally)",
@@ -2451,7 +2649,7 @@
           {
             "id": "edge",
             "label": "Edge & Delivery",
-            "spec": "GitHub Pages global CDN + immutable hashed Vite assets + strict Content Security Policy + PWA manifest."
+            "spec": "GitHub Pages + Vercel dual CDN, immutable hashed Vite assets, companion Fieldwork Pages CDN, strict CSP & PWA manifest."
           },
           {
             "id": "identity",
@@ -2466,12 +2664,12 @@
           {
             "id": "observability",
             "label": "Observability & Health",
-            "spec": "Public ./health.json endpoint, GitHub Actions CI + Playwright E2E, and 2Hz WebGL FPS/draw/triangle HUD."
+            "spec": "Public ./health.json endpoint, GitHub Actions CI + Playwright E2E, cross-repo check-interconnect, and 2Hz WebGL HUD."
           },
           {
             "id": "security",
             "label": "Security & Isolation",
-            "spec": "Strict CSP (default-src self), zero runtime npm vulnerabilities, CSV formula injection neutralization."
+            "spec": "Strict CSP (default-src self), vercel.json security headers, noindex/nofollow + Disallow: / crawler policy, SECURITY.md, zero npm vulns."
           }
         ]
       },
