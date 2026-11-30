@@ -59,6 +59,8 @@ p { margin: 0 0 10px; }
   padding: 10px 22px;
   background: rgba(9, 12, 16, 0.96);
   border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
@@ -71,7 +73,7 @@ p { margin: 0 0 10px; }
 .brand__text strong { font-size: 16px; letter-spacing: 0.18em; }
 .brand__text small { color: var(--muted); font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .brand__context { font-family: var(--mono); font-size: 10px; color: var(--faint); border-left: 1px solid var(--line); padding-left: 12px; white-space: nowrap; }
-.modes { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.modes { display: flex; gap: 2px; overflow-x: auto; }
 .modes::-webkit-scrollbar { display: none; }
 .mode-tab {
   background: transparent; border: 1px solid transparent; border-radius: var(--radius);
@@ -628,7 +630,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 .hud-group {
   display: flex; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
-  background: rgba(9, 12, 16, 0.86); backdrop-filter: blur(6px);
+  background: rgba(9, 12, 16, 0.86); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
 }
 .hud-group button {
   background: transparent; border: 0; padding: 4px 8px;
@@ -642,7 +644,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   position: absolute; top: 14px; right: 16px; pointer-events: auto;
   display: flex; flex-direction: column; align-items: center; gap: 4px;
   background: rgba(9, 12, 16, 0.88); border: 1px solid var(--line);
-  border-radius: var(--radius); padding: 7px; backdrop-filter: blur(6px);
+  border-radius: var(--radius); padding: 7px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
 }
 .world-minimap svg { width: 112px; height: 112px; display: block; }
 .minimap-island { fill: #182028; stroke: #2c3947; stroke-width: 1; }
@@ -710,6 +712,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(11, 14, 18, 0.86);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   color: var(--ink);
   font-size: 11px;
