@@ -21,12 +21,12 @@ import { calculate, type CommercialInputs, type ScenarioId } from '../lib/commer
 import type { AvatarPersona, BoardHudSummary } from '../lib/kpis';
 import { CommercialSimulator } from './CommercialSimulator';
 import { DecisionNoteBuilder } from './DecisionNoteBuilder';
-import { GateBoard } from './GateBoard';
-import { LearnerJourneys } from './LearnerJourneys';
 import { EvidenceBadge } from './EvidenceBadge';
 import { EvidenceChip } from './EvidenceChip';
-import { FrameworkPanel } from './FrameworkPanel';
 
+const GateBoard = lazy(() => import('./GateBoard').then((m) => ({ default: m.GateBoard })));
+const LearnerJourneys = lazy(() => import('./LearnerJourneys').then((m) => ({ default: m.LearnerJourneys })));
+const FrameworkPanel = lazy(() => import('./FrameworkPanel').then((m) => ({ default: m.FrameworkPanel })));
 const GtmPlaybookPanel = lazy(() => import('./GtmPlaybookPanel').then((m) => ({ default: m.GtmPlaybookPanel })));
 const InfraBlueprintPanel = lazy(() => import('./InfraBlueprintPanel').then((m) => ({ default: m.InfraBlueprintPanel })));
 const HorizonLabPanel = lazy(() => import('./HorizonLabPanel').then((m) => ({ default: m.HorizonLabPanel })));
@@ -562,8 +562,12 @@ function Technical({
           onApplyInfraCost={(annualUsd) => onInputs({ ...inputs, infrastructureCost: annualUsd })}
         />
       </Suspense>
-      <FrameworkPanel onInspectEvidence={onInspectEvidence} />
-      <GateBoard onInspectEvidence={onInspectEvidence} />
+      <Suspense fallback={<div className="notice">Loading framework crosswalk…</div>}>
+        <FrameworkPanel onInspectEvidence={onInspectEvidence} />
+      </Suspense>
+      <Suspense fallback={<div className="notice">Loading pilot gate board…</div>}>
+        <GateBoard onInspectEvidence={onInspectEvidence} />
+      </Suspense>
       <EvidenceRegister reality={reality} onInspectEvidence={onInspectEvidence} />
       <SourceRepositories reality={reality} />
     </>
@@ -677,7 +681,15 @@ export function Workbench(p: Props) {
     switch (p.mode) {
       case 'executive': return <Executive {...p} />;
       case 'demo': return <Demo activeZone={p.activeZone} reality={p.reality} onSelectZone={p.onSelectZone} onReality={p.onReality} onInspectEvidence={p.onInspectEvidence} />;
-      case 'explore': return <><EvidenceRegister reality={p.reality} onInspectEvidence={p.onInspectEvidence} /><GateBoard onInspectEvidence={p.onInspectEvidence} /></>;
+      case 'explore':
+        return (
+          <>
+            <EvidenceRegister reality={p.reality} onInspectEvidence={p.onInspectEvidence} />
+            <Suspense fallback={<div className="notice">Loading pilot gate board…</div>}>
+              <GateBoard onInspectEvidence={p.onInspectEvidence} />
+            </Suspense>
+          </>
+        );
       case 'technical':
         return (
           <Technical
@@ -691,7 +703,7 @@ export function Workbench(p: Props) {
         );
       case 'learner':
         return (
-          <>
+          <Suspense fallback={<div className="notice">Loading learner journeys &amp; studio…</div>}>
             <FrameworkPanel compact onInspectEvidence={p.onInspectEvidence} />
             <LearnerJourneys
               reality={p.reality}
@@ -704,7 +716,7 @@ export function Workbench(p: Props) {
               onLevelUpSound={p.onLevelUpSound}
               onInspectEvidence={p.onInspectEvidence}
             />
-          </>
+          </Suspense>
         );
       case 'future': return <Future reality={p.reality} inputs={p.inputs} onReality={p.onReality} onInspectEvidence={p.onInspectEvidence} />;
     }
